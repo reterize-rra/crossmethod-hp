@@ -390,6 +390,7 @@
       )
       .join("");
 
+    window.FoodCheckout.addQuantityControls(table);
     table
       .querySelectorAll("[data-order-code]")
       .forEach((input) => {

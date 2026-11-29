@@ -356,6 +356,7 @@ function setupOrderModal() {
       <input type="number" min="0" step="1" value="0" data-order-code="${item.code}" aria-label="${item.name}の個数">
     </div>`).join("");
 
+  window.FoodCheckout.addQuantityControls(table);
   table.querySelectorAll("[data-order-code]").forEach((input) => input.addEventListener("input", updateOrderSummary));
   openButton.addEventListener("click", () => { updateOrderSummary(); openModal(modal); });
 

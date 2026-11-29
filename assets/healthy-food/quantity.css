@@ -1,0 +1,42 @@
+#order-table > div {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.food-quantity {
+  display: inline-grid;
+  grid-template-columns: 44px 46px 44px;
+  align-items: center;
+  justify-self: end;
+  gap: 2px;
+}
+.food-quantity button {
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid #7ca9a4;
+  border-radius: 10px;
+  background: #edf7f5;
+  color: #175e57;
+  font: bold 16px/1 system-ui;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#order-table .food-quantity input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 2px;
+  text-align: center;
+  font-size: 16px;
+  appearance: textfield;
+}
+.food-quantity input::-webkit-inner-spin-button,
+.food-quantity input::-webkit-outer-spin-button {
+  appearance: none;
+}
+@media (max-width: 767px) {
+  #order-table > div {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+  #order-table > div > strong {
+    grid-column: 1 / -1;
+  }
+}

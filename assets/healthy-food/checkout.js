@@ -90,5 +90,27 @@
       }
     });
   }
-  window.FoodCheckout = {bind};
+  function addQuantityControls(table) {
+    for (const input of table.querySelectorAll('[data-order-code]')) {
+      const group = document.createElement('div');
+      group.className = 'food-quantity';
+      input.max = '99';
+      input.inputMode = 'numeric';
+      input.before(group);
+      function arrow(direction, symbol, action) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = symbol;
+        button.setAttribute('aria-label', input.getAttribute('aria-label') + 'を' + action);
+        button.addEventListener('click', () => {
+          if (direction > 0) input.stepUp();
+          else input.stepDown();
+          input.dispatchEvent(new Event('input', {bubbles: true}));
+        });
+        return button;
+      }
+      group.append(arrow(-1, '▼', '減らす'), input, arrow(1, '▲', '増やす'));
+    }
+  }
+  window.FoodCheckout = {bind, addQuantityControls};
 })();
