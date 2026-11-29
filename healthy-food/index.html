@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/healthy-food/healthy-food.css?v=20261021-order-details-v2">
+  <link rel="stylesheet" href="/assets/healthy-food/healthy-food.css?v=20261130-food-pay">
 
   <script type="application/ld+json">
   {
@@ -112,7 +112,6 @@
           </div>
 
           <div class="hf-actions">
-            <a class="hf-btn hf-btn-primary" href="/#contact">社食導入を相談する</a>
             <button class="hf-btn hf-btn-secondary" id="hero-order-button" type="button">商品を注文する</button>
           </div>
         </div>
@@ -333,7 +332,6 @@
         <div class="hf-product-grid" id="product-grid" aria-live="polite"></div>
 
         <div class="hf-menu-actions">
-          <a class="hf-btn hf-btn-primary" href="/#contact">社食導入を相談する</a>
           <button class="hf-btn hf-btn-order" id="menu-order-button" type="button">商品を注文する</button>
         </div>
       </div>
@@ -411,7 +409,6 @@
           </p>
 
           <div class="hf-actions hf-actions-center">
-            <a class="hf-btn hf-btn-primary" href="/#contact">社食導入を相談する</a>
             <button class="hf-btn hf-btn-order" id="cta-order-button" type="button">商品を注文する</button>
           </div>
         </div>
@@ -494,7 +491,7 @@
     <div class="hf-modal-panel hf-modal-wide" role="dialog" aria-modal="true" aria-labelledby="order-title">
       <button class="hf-modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
       <p class="hf-section-label">Order</p>
-      <h2 id="order-title">健康食の注文依頼</h2>
+      <h2 id="order-title">健康食の注文</h2>
       <p>商品ごとの個数を入力してください。送料は自動計算されます。</p>
 
       <form id="order-form">
@@ -507,11 +504,12 @@
         </div>
 
         <div class="hf-form-grid">
-          <label>会社名<input name="company" type="text"></label>
+          <label>会社名<input name="company" maxlength="120" type="text"></label>
           <label>お名前<input name="name" type="text" required></label>
           <label>メール<input name="email" type="email" required></label>
-          <label>電話番号<input name="phone" type="tel"></label>
-          <label class="full">配送先住所<textarea name="address" rows="3"></textarea></label>
+          <label>電話番号<input name="phone" autocomplete="tel" type="tel" required></label>
+          <label>郵便番号<input name="postalCode" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{3}-?[0-9]{4}" placeholder="123-4567" required></label>
+          <label class="full">配送先住所<textarea name="address" autocomplete="street-address" required rows="3"></textarea></label>
           <label class="full">支払い方法
             <select name="paymentMethod" required>
               <option value="">選択してください</option>
@@ -519,19 +517,26 @@
               <option value="クレジットカード">クレジットカード</option>
             </select>
           </label>
-          <label class="full">備考<textarea name="message" rows="3"></textarea></label>
+          <label class="full">備考<textarea name="message" maxlength="500" rows="3"></textarea></label>
         </div>
 
-        <button class="hf-btn hf-btn-primary hf-submit-button" type="submit">注文を依頼する</button>
-        <p class="hf-form-note">
-          注文内容を確認後、担当者より金額・配送予定・お支払い方法をご案内します。
-        </p>
+        <p>お支払い確認後、発送準備を開始します。</p>
+        <p role="status" aria-live="polite"></p>
+        <button class="hf-btn hf-btn-primary hf-submit-button" type="submit">注文を確定する</button>
+
       </form>
+      <section id="food-receipt" class="food-receipt" tabindex="-1" hidden>
+        <h3>お振込先</h3><p>注文番号 <span data-number></span></p>
+        <p>お振込金額 <strong data-total></strong></p><p data-bank style="white-space:pre-line"></p>
+        <p>お支払い確認後、発送準備を開始します。</p>
+        <button type="button">新しい注文へ</button>
+      </section>
     </div>
   </div>
 
-  <script src="/assets/security/form-security.js?v=20261021-v1"></script>
-  <script src="/assets/healthy-food/healthy-food.js?v=20261021-order-details-v2"></script>
+  <script src="/assets/healthy-food/checkout.js?v=1"></script>
+<script src="/assets/security/form-security.js?v=20261021-v1"></script>
+  <script src="/assets/healthy-food/healthy-food.js?v=20261130-food-pay"></script>
   <script src="/assets/managed/site-links.js"></script>
 </body>
 </html>

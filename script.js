@@ -359,56 +359,7 @@ function setupOrderModal() {
   table.querySelectorAll("[data-order-code]").forEach((input) => input.addEventListener("input", updateOrderSummary));
   openButton.addEventListener("click", () => { updateOrderSummary(); openModal(modal); });
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (form.dataset.hpSubmitting === 'true') return;
-    const orderItems = getOrderItems();
-    if (orderItems.length === 0) { alert("商品個数を1つ以上入力してください。"); return; }
-    const formData = new FormData(form);
-    /* CROSSMETHOD_PAYMENT_METHOD_V1 */
-    const customer = Object.fromEntries(formData.entries());
-    const paymentMethod = String(customer.paymentMethod || "").trim();
-    if (!paymentMethod) {
-      alert("支払い方法を選択してください。");
-      return;
-    }
-    customer.paymentMethod = paymentMethod;
-    const subtotal = calcSubtotal(orderItems);
-    const shipping = calcShipping(subtotal);
-    const payload = {
-      action: "submitFoodOrder",
-      type: "food_order",
-      items: orderItems,
-      subtotal,
-      shipping,
-      total: subtotal + shipping,
-      customer,
-      paymentMethod,
-      requestId: createRequestId(),
-      createdAt: new Date().toISOString()
-    };
-    if (!SITE_CONFIG.foodOrderGasUrl) {
-      console.log("注文依頼データ", payload);
-      alert("ローカル確認中です。GAS URL設定後、注文内容をスプレッドシート保存＋自動返信メールへ接続できます。");
-      return;
-    }
-    const submitButton = form.querySelector('button[type="submit"]');
-    const buttonText = submitButton?.textContent;
-    form.dataset.hpSubmitting = 'true';
-    try {
-      if (submitButton) { submitButton.disabled = true; submitButton.textContent = '確認して送信しています…'; }
-      await postToGas(SITE_CONFIG.foodOrderGasUrl, payload, "注文依頼を送信しました。", form);
-      window.HPFormSecurity.accepted(form);
-      form.reset();
-      updateOrderSummary();
-      closeAllModals();
-    } catch (error) {
-      // postToGasで表示済み。入力を保持して再送できるようにします。
-    } finally {
-      delete form.dataset.hpSubmitting;
-      if (submitButton) { submitButton.disabled = false; submitButton.textContent = buttonText; }
-    }
-  });
+  window.FoodCheckout.bind(form, getOrderItems, calcShipping, SITE_CONFIG.hpApiUrl);
 }
 
 function getOrderItems() {

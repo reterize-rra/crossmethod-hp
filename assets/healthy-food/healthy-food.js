@@ -456,106 +456,6 @@
     }
   }
 
-  function createRequestId() {
-    if (window.crypto?.randomUUID) {
-      return window.crypto.randomUUID();
-    }
-
-    return (
-      `REQ-${Date.now()}-` +
-      Math.random().toString(36).slice(2, 10)
-    );
-  }
-
-  async function submitOrder(event) {
-    event.preventDefault();
-
-    const form = event.currentTarget;
-    if (form.dataset.hpSubmitting === 'true') return;
-    const submitButton = form.querySelector(
-      'button[type="submit"]'
-    );
-    const items = getOrderItems();
-
-    if (!items.length) {
-      window.alert("商品個数を1つ以上入力してください。");
-      return;
-    }
-
-    const formData = new FormData(form);
-    const customer = Object.fromEntries(formData.entries());
-    const paymentMethod = String(customer.paymentMethod || "").trim();
-    if (!paymentMethod) {
-      window.alert("支払い方法を選択してください。");
-      return;
-    }
-    customer.paymentMethod = paymentMethod;
-    const subtotal = calculateSubtotal(items);
-    const shipping = calculateShipping(subtotal);
-
-    const payload = {
-      action: "submitFoodOrder",
-      type: "food_order",
-      items,
-      subtotal,
-      shipping,
-      total: subtotal + shipping,
-      customer,
-      paymentMethod,
-      requestId: createRequestId(),
-      createdAt: new Date().toISOString()
-    };
-
-    form.dataset.hpSubmitting = 'true';
-    try {
-      if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.textContent = "送信しています…";
-      }
-
-      if (!window.HPFormSecurity) throw new Error('送信前の確認を読み込めませんでした。ページを再読み込みしてください。');
-      const verification = await window.HPFormSecurity.prepare(form, 'food_order', API_URL, payload);
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify({ ...payload, ...verification }),
-        redirect: "follow"
-      });
-
-      const result = await response.json();
-
-      if (!result?.success) {
-        throw new Error(
-          result?.message || "注文依頼を送信できませんでした。"
-        );
-      }
-
-      window.alert(
-        result.message || "注文依頼を送信しました。"
-      );
-
-      window.HPFormSecurity.accepted(form);
-      form.reset();
-      renderOrderTable();
-      closeAllModals();
-    } catch (error) {
-      if (window.HPFormSecurity) window.HPFormSecurity.failed(form, error.message);
-      console.error(error);
-      window.alert(
-        error.message ||
-          "送信中にエラーが発生しました。"
-      );
-    } finally {
-      delete form.dataset.hpSubmitting;
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.textContent = "注文を依頼する";
-      }
-    }
-  }
-
   function openModal(modal) {
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
@@ -600,7 +500,7 @@
 
     const orderForm = $("#order-form");
     if (orderForm) {
-      orderForm.addEventListener("submit", submitOrder);
+      window.FoodCheckout.bind(orderForm, getOrderItems, calculateShipping, API_URL);
     }
   }
 

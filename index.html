@@ -202,7 +202,7 @@
         <a href="/stress-check/">ストレスチェック</a>
         <a href="/healthy-food/">健康食</a>
         <a href="/health-management/#recognition">認定支援</a>
-        
+
         <button type="button" class="nav-consult" data-open-contact="総合相談">相談はこちら</button>
       </nav>
     </div>
@@ -222,7 +222,7 @@
         <a class="mobile-menu-link menu-color-3 drawer-card-4" href="/stress-check/"><span class="mobile-menu-number" aria-hidden="true">04</span><strong>ストレスチェック</strong><span class="mobile-menu-arrow" aria-hidden="true">→</span></a>
         <a class="mobile-menu-link menu-color-6 drawer-card-5" href="/healthy-food/"><span class="mobile-menu-number" aria-hidden="true">05</span><strong>健康食</strong><span class="mobile-menu-arrow" aria-hidden="true">→</span></a>
         <a class="mobile-menu-link menu-color-7 drawer-card-6" href="/health-management/#recognition"><span class="mobile-menu-number" aria-hidden="true">06</span><strong>認定支援</strong><span class="mobile-menu-arrow" aria-hidden="true">→</span></a>
-        
+
         <button type="button" class="mobile-menu-contact" data-open-contact="総合相談">相談はこちら</button>
       </nav>
   </aside>
@@ -519,11 +519,11 @@
       </div>
     </section>
 
-    
 
-    
 
-    
+
+
+
 
 
     <section class="section-pad diagnostics" id="diagnostics" data-section-id="diagnostics">
@@ -541,7 +541,7 @@
           <div class="orbit-center-card">
             <span>Cross Method</span>
             <h3>どの声を<br><span class="center-question">聴きたいですか？</span></h3>
-            
+
           </div>
 
           <a class="orbit-node n01" href="/customer-voice/"><b>1</b>お客様は満足して帰ったか</a>
@@ -666,7 +666,6 @@
         </div>
 
         <div class="food-action-row">
-          <button class="food-shape-button leaf" type="button" data-open-contact="社食導入相談">社食を相談する</button>
           <button class="food-shape-button bento" type="button" id="open-order-modal">注文する</button>
           <a class="food-shape-button food-detail-link" href="/healthy-food/">健康食ページを見る</a>
         </div>
@@ -842,7 +841,7 @@
       </span>
       <span>健康食</span>
     </a>
-    
+
     <button class="mobile-bottom-link mobile-bottom-contact" type="button" data-open-contact="総合相談" data-mobile-target="contact">
       <span class="mobile-bottom-icon" aria-hidden="true">
         <svg viewBox="0 0 32 32">
@@ -866,7 +865,7 @@
     <div class="modal-bg" data-close-modal></div>
     <div class="modal-panel wide">
       <button class="modal-close" type="button" data-close-modal>×</button>
-      <h2>健康食の注文依頼</h2>
+      <h2>健康食の注文</h2>
       <p class="modal-lead">商品コード・商品名の横で個数を変更してください。送料は自動計算されます。</p>
       <form id="order-form">
         <div class="order-table" id="order-table"></div>
@@ -876,24 +875,33 @@
           <div class="total"><span>合計</span><strong id="order-total">0円</strong></div>
         </div>
         <div class="form-grid">
-          <label>会社名<input name="company" type="text"></label>
+          <label>会社名<input name="company" maxlength="120" type="text"></label>
           <label>お名前<input name="name" type="text" required></label>
           <label>メール<input name="email" type="email" required></label>
-          <label>電話番号<input name="phone" type="tel"></label>
-          <label class="full">配送先住所<textarea name="address" rows="3"></textarea></label>
+          <label>電話番号<input name="phone" autocomplete="tel" type="tel" required></label>
+          <label>郵便番号<input name="postalCode" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{3}-?[0-9]{4}" placeholder="123-4567" required></label>
+          <label class="full">配送先住所<textarea name="address" autocomplete="street-address" required rows="3"></textarea></label>
           <label class="full payment-method-field">支払い方法
             <select name="paymentMethod" required>
               <option value="">選択してください</option>
               <option value="口座振込">口座振込</option>
               <option value="クレジットカード">クレジットカード</option>
             </select>
-            <small>口座情報または決済方法は、注文内容確認後にご案内します。</small>
+
           </label>
-          <label class="full">備考<textarea name="message" rows="3"></textarea></label>
+          <label class="full">備考<textarea name="message" maxlength="500" rows="3"></textarea></label>
         </div>
-        <button class="button primary full-button" type="submit">注文を依頼する</button>
-        <p class="mini-note">GAS URL設定後、注文内容をスプレッドシートへ保存し、自動返信メールへ接続できます。</p>
+        <p>お支払い確認後、発送準備を開始します。</p>
+        <p role="status" aria-live="polite"></p>
+        <button class="button primary full-button" type="submit">注文を確定する</button>
+
       </form>
+      <section id="food-receipt" class="food-receipt" tabindex="-1" hidden>
+        <h3>お振込先</h3><p>注文番号 <span data-number></span></p>
+        <p>お振込金額 <strong data-total></strong></p><p data-bank style="white-space:pre-line"></p>
+        <p>お支払い確認後、発送準備を開始します。</p>
+        <button type="button">新しい注文へ</button>
+      </section>
     </div>
   </div>
 
@@ -977,8 +985,9 @@
     </div>
   </div>
 
+<script src="/assets/healthy-food/checkout.js?v=1"></script>
 <script src="/assets/security/form-security.js?v=20261021-v1"></script>
-<script src="script.js?v=20261125-app-nav"></script>
+<script src="script.js?v=20261130-food-pay"></script>
 <script src="/assets/managed/section-visuals.js"></script>
 <script src="/assets/managed/section-ambient.js"></script>
 <script src="/assets/legal/legal-links.js"></script>
