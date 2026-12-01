@@ -15,9 +15,47 @@ async function list(archive=false,cursor=null){
  for(const row of data)panel.append(button(row.order_number+'　'+row.purchaser_name,()=>detail(row,archive)));
  if(data.length===50)panel.append(button('次の50件',()=>list(archive,data.at(-1))));
 }
+function contactForm(row, archive) {
+ const current = reset();
+ const key = 'food-contact:' + owner + ':' + row.id;
+ const retry = sessionStorage.getItem(key);
+ const request = retry || crypto.randomUUID();
+ const form = document.createElement('form');
+ const label = el('label', '本文');
+ const body = document.createElement('textarea');
+ body.required = true;
+ body.maxLength = 4000;
+ label.append(body);
+ const send = el('button', '注文者に送信');
+ send.type = 'submit';
+ form.append(label, send);
+ panel.append(button('‹ 注文詳細', () => detail(row, archive)), el('h2', '業務連絡'), el('p', row.order_number + '　' + row.purchaser_name), form);
+ form.onsubmit = async event => {
+  event.preventDefault();
+  if (send.disabled || !body.value.trim()) return;
+  send.disabled = true;
+  body.readOnly = true;
+  sessionStorage.setItem(key, request);
+  try {
+   const {data, error} = await client.rpc('operator_food_contact', {p_order: row.id, p_request: request, p_body: body.value.trim()});
+   if (error || !data) throw Error();
+   sessionStorage.removeItem(key);
+   if (current === generation) {
+    detail(row, archive);
+    status.textContent = '業務連絡を送信しました。';
+   }
+  } catch {
+   if (current === generation) {
+    status.textContent = '送信結果を確認できませんでした。同じ本文で再送できます。';
+    send.disabled = false;
+   }
+  }
+ };
+}
 function detail(row,archive){
  const current=reset();
  panel.append(button('‹ 一覧へ',()=>list(archive)),el('h2',row.order_number),el('p',row.purchaser_name+'　'+Number(row.total_amount).toLocaleString('ja-JP')+'円'));
+ panel.append(button('業務連絡',()=>contactForm(row,archive)));
  if(archive){panel.append(el('p',row.body||'発送済み'));return;}
  async function run(b,work){
   b.disabled=true;
