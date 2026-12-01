@@ -221,18 +221,23 @@
 }
 .roots-team p { margin: 0; }
 @media (max-width: 900px) {
-  .home-roots-layout { grid-template-columns: minmax(0,1fr); gap: 0; align-items: start; }
-  .home-roots-art {
+  .home-roots-layout {
     position: relative;
-    inset: auto;
-    z-index: auto;
-    width: calc(100% + 42px);
-    height: auto;
-    aspect-ratio: 1.62;
-    margin: 2px -21px -20px;
-    mask-image: linear-gradient(to bottom,transparent,#000 15%,#000 70%,transparent);
+    grid-template-columns: minmax(0,1fr);
+    gap: clamp(28px,6vw,44px);
+    align-items: start;
   }
-  .roots-team { position: relative; }
+  .home-roots-art {
+    grid-area: 2 / 1;
+    inset: -34px calc((100% - 100vw) / 2) auto auto;
+    width: min(100vw,620px);
+    height: auto;
+    opacity: .48;
+    mask-image: linear-gradient(to right,transparent 14%,#000 90%),
+                linear-gradient(to bottom,transparent,#000 20%,#000 66%,transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
 }
 @keyframes cover-arrive { from { scale: 1.045; } to { scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .home-cover-art { animation: none; } }
