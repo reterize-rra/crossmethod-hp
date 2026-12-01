@@ -3,6 +3,7 @@ const panel=document.querySelector('#panel'),status=document.querySelector('#sta
 const explain=text=>{status.textContent=text;};
 function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el;}
 function button(text,open){const el=element('button',text);el.type='button';el.onclick=open;return el;}
+let lastReceipt;
 let client,owner,epoch=0,kind='contact';
 function clear(){epoch++;panel.replaceChildren();explain('');}
 function signedOut(){clear();owner=null;explain('運営管理窓口でログインと追加認証を行ってください。');}
@@ -36,7 +37,23 @@ async function detail(id){
   if(row.requestId!==id||row.kind!==kind)throw Error();
   panel.append(element('h2',row.title),element('p',row.referenceCode),element('p',row.summary));
   for(const reply of row.replies)panel.append(element('h3','返信本文'),element('p',reply.body));
-  if(row.status==='resolved'||!row.requesterUserId)return;
+  if(row.status==='resolved'){
+   const receipt=lastReceipt;
+   if(receipt?.owner===owner && receipt.args.p_request===id){
+    const check=button('送信結果を確認',async()=>{
+     check.disabled=true;
+     try{
+      const {data,error}=await client.rpc('operator_finish_contact_reply',receipt.args);
+      if(current!==epoch)return;
+      if(error||data?.replyId!==receipt.replyId||data.idempotentReplay!==true)throw Error();
+      explain('送信済みの返信を確認しました。');
+     }catch{if(current===epoch){explain('送信結果を確認できませんでした。');check.disabled=false;}}
+    });
+    panel.append(check);
+   }
+   return;
+  }
+  if(!row.requesterUserId)return;
   const form=document.createElement('form'), label=element('label','返信本文'),input=document.createElement('textarea'),send=element('button','返信する');
   input.required=true;input.maxLength=8000;label.append(input);form.append(label,send);panel.append(form);
   const operation=crypto.randomUUID();let pending;
@@ -50,6 +67,7 @@ async function detail(id){
     const {data,error}=await client.rpc('operator_finish_contact_reply',{p_request:id,p_operation:operation,p_body:body});
     if(current!==epoch)return;
     if(error||data?.requestId!==id||!data.replyId)throw Error();
+    lastReceipt={owner,replyId:data.replyId,args:{p_request:id,p_operation:operation,p_body:body}};
     await detail(id);if(owner)explain('返信を送信しました。');
    }catch{if(current===epoch){explain('送信結果を確認できません。同じ返信を再送するか、一覧で確認してください。');send.textContent='同じ返信を再送';}}
    finally{send.disabled=false;}
