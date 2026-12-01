@@ -1,0 +1,68 @@
+import {validateConfig} from '../config-policy.mjs';
+const panel=document.querySelector('#panel'),status=document.querySelector('#status');
+const explain=text=>{status.textContent=text;};
+function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el;}
+function button(text,open){const el=element('button',text);el.type='button';el.onclick=open;return el;}
+let client,owner,epoch=0,kind='contact';
+function clear(){epoch++;panel.replaceChildren();explain('');}
+function signedOut(){clear();owner=null;explain('運営管理窓口でログインと追加認証を行ってください。');}
+async function query(params){
+ const {data,error}=await client.functions.invoke('operator-admin-query',{body:params});
+ if(error||data?.success!==true)throw Error();return data.data;
+}
+async function list(cursor){
+ clear();const current=epoch;
+ for(const [key,name] of [['contact','問い合わせ'],['issue','不具合']]){
+  const b=button(name,()=>{kind=key;void list();});b.disabled=kind===key;panel.append(b);
+ }
+ try{
+  const result=await query({action:'intakes',kind,limit:50,...cursor});
+  if(current!==epoch)return;
+  for(const done of [false,true]){
+   panel.append(element('h2',done?'対応済み':'未対応'));
+   const rows=result.items.filter(row=>(row.status==='resolved')===done);
+   if(!rows.length)panel.append(element('p','0件'));
+   for(const row of rows)panel.append(button(row.title+' ／ '+row.referenceCode,()=>detail(row.requestId)));
+  }
+  if(result.nextCursor)panel.append(button('次の50件',()=>list(result.nextCursor)));
+  if(cursor)panel.append(button('最新の一覧へ',()=>list()));
+ }catch{if(current===epoch){explain('一覧を取得できませんでした。');panel.append(button('再読み込み',()=>list()));}}
+}
+async function detail(id){
+ clear();const current=epoch;panel.append(button('‹ 一覧へ戻る',()=>list()));
+ try{
+  const row=await query({action:'intake',requestId:id});
+  if(current!==epoch)return;
+  if(row.requestId!==id||row.kind!==kind)throw Error();
+  panel.append(element('h2',row.title),element('p',row.referenceCode),element('p',row.summary));
+  for(const reply of row.replies)panel.append(element('h3','返信本文'),element('p',reply.body));
+  if(row.status==='resolved'||!row.requesterUserId)return;
+  const form=document.createElement('form'), label=element('label','返信本文'),input=document.createElement('textarea'),send=element('button','返信する');
+  input.required=true;input.maxLength=8000;label.append(input);form.append(label,send);panel.append(form);
+  const operation=crypto.randomUUID();let pending;
+  form.onsubmit=async event=>{
+   event.preventDefault();if(send.disabled||current!==epoch)return;
+   const body=pending??input.value.trim();if(!body){explain('返信本文を入力してください。');return;}
+   pending=body;input.readOnly=true;send.disabled=true;explain('送信中…');
+   try{
+    const auth=await client.auth.getSession();
+    if(current!==epoch||auth.data.session?.user.id!==owner)return;
+    const {data,error}=await client.rpc('operator_finish_contact_reply',{p_request:id,p_operation:operation,p_body:body});
+    if(current!==epoch)return;
+    if(error||data?.requestId!==id||!data.replyId)throw Error();
+    await detail(id);if(owner)explain('返信を送信しました。');
+   }catch{if(current===epoch){explain('送信結果を確認できません。同じ返信を再送するか、一覧で確認してください。');send.textContent='同じ返信を再送';}}
+   finally{send.disabled=false;}
+  };
+ }catch{if(current===epoch)explain('お問い合わせを取得できませんでした。');}
+}
+try{
+ const url=new URL('../',location.href);
+ if(location.origin!=='https://www.tsunagari-jp.com'||url.pathname!=='/enterprise-operations/')throw Error();
+ const config=validateConfig(await (await fetch('../config.json',{cache:'no-store'})).json(),url.href);
+ client=globalThis.supabase.createClient(config.supabaseUrl,config.anonKey,{auth:{persistSession:true,storage:sessionStorage,storageKey:'enterprise-operations-auth-v1',detectSessionInUrl:false}});
+ const {data}=await client.auth.getSession();owner=data.session?.user.id;
+ const {data:level}=await client.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(!owner||level?.currentLevel!=='aal2')signedOut();
+ else{client.auth.onAuthStateChange((_e,s)=>{if(s?.user.id!==owner)signedOut();});await list();}
+}catch{clear();explain('管理サイトを開けませんでした。');}
