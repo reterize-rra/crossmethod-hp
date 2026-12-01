@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Health Management",
     "title": "健康を、\n個人任せにしない。\n働く力を守る経営へ。",
-    "lead": "健康経営は、健康診断や福利厚生の制度をそろえるだけではありません。心身の不調、疲労、ストレス、治療や介護との両立、管理者の抱え込み、食生活など、働く人の状態を経営課題として捉え、働き続けられる環境へつなげる取り組みです。クロスメソッド™は、数字だけでは見えにくい現場の声を集め、優先して整えるテーマを視える化します。",
+    "lead": "健康経営は、健康診断や福利厚生の制度をそろえるだけではありません。心身の不調、疲労、ストレス、治療や介護との両立、管理者の抱え込み、食生活など、働く人の状態を経営課題として捉え、働き続けられる環境へつなげる取り組みです。外部相談窓口は、数字だけでは見えにくい現場の声を集め、優先して整えるテーマを視える化します。",
     "badge1": "心身の健康",
     "badge2": "働き続けられる環境",
     "badge3": "両立支援",
@@ -26,7 +26,7 @@
       "lead": "方針だけ、施策だけ、認定だけで終わらせず、経営の意思から評価・改善までを一つの流れとして整えます。"
     },
     "voices": {
-      "title": "クロスメソッド™で確認する、\n健康経営につながる声",
+      "title": "外部相談窓口で確認する、\n健康経営につながる声",
       "lead": "健康経営に関係するのは、健康状態だけではありません。働き続けたい気持ち、相談できる空気、管理者の負担、評価や組織の支え方まで確認します。"
     },
     "support": {
@@ -352,7 +352,7 @@
 };
 
   const $ = (selector) => document.querySelector(selector);
-  const BRAND_NAME = "クロスメソッド™";
+  const BRAND_NAME = "外部相談窓口";
 
   const MOBILE_TITLES = {
     "#hero-title": [
@@ -377,7 +377,7 @@
       "5つの視点で整理します。"
     ],
     "#voices-title": [
-      "クロスメソッド™で",
+      "外部相談窓口で",
       "確認する、",
       "健康経営につながる声"
     ],
@@ -421,7 +421,7 @@
 
     return String(value || "").split("\n").filter(Boolean);
   }
-  const BRAND_PATTERN = /クロスメソッド™︎?/g;
+  const BRAND_PATTERN = /外部相談窓口/g;
 
   function setText(selector, value) {
     const el = $(selector);
@@ -475,7 +475,7 @@
   function brandHtml(value) {
     return escapeHtml(value).replace(
       BRAND_PATTERN,
-      '<span class="hm-inline-brand">クロスメソッド™</span>'
+      '<span class="hm-inline-brand">外部相談窓口</span>'
     );
   }
 
@@ -489,7 +489,7 @@
         redirect: "follow"
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const result = await response.json();
+      const result = window.TsunagariBrand.normalize(await response.json());
       if (!result?.success || !result?.data) throw new Error(result?.message || "API error");
       return normalizeLegacyCopy({
         hero: Object.assign({}, DEFAULT_DATA.hero, result.data.hero || {}),

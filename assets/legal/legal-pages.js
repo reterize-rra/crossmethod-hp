@@ -37,7 +37,7 @@
       redirect: "follow"
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
+    return window.TsunagariBrand.normalize(await response.json());
   };
 
   const escapeHtml = (value) => String(value ?? "")

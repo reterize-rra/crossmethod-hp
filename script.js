@@ -1147,7 +1147,7 @@ async function setupNewsSection() {
         cache: "no-store"
       });
       if (!response.ok) throw new Error(`お知らせ取得エラー: ${response.status}`);
-      const payload = await response.json();
+      const payload = window.TsunagariBrand.normalize(await response.json());
       const fetchedItems = normalizeNewsPayload(payload);
       if (fetchedItems.length) items = fetchedItems;
     } catch (error) {
@@ -1504,7 +1504,7 @@ async function setupManagedSite() {
       cache: "no-store",
       redirect: "follow"
     });
-    const result = await response.json();
+    const result = window.TsunagariBrand.normalize(await response.json());
     if (!result?.success || !result.data) {
       throw new Error(result?.message || "HP管理データを取得できませんでした。");
     }
@@ -1581,8 +1581,8 @@ function positionPrioritySections() {
   const main = document.querySelector("main[data-home-approved-layout]");
   if (!main) return;
   const ids = [
-    "hero", "juniku-preview", "evaluation-feature", "news", "evidence", "chat-warning",
-    "diagnostics", "voice-behind", "services", "achievements",
+    "hero", "our-story", "juniku-preview", "news", "evidence", "chat-warning",
+    "field-topics", "diagnostics", "voice-behind", "evaluation-feature", "services", "achievements",
     "healthyfood", "certification", "flow", "business-guides"
   ];
   const sections = new Map(Array.from(main.children, node => [node.dataset.sectionId || node.id, node]));
