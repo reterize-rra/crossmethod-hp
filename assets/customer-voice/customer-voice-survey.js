@@ -99,7 +99,7 @@
     elements.surveyTarget.hidden = !displayLocationName;
     elements.locationMessageText.textContent = locationMessage;
     elements.locationMessage.hidden = !locationMessage;
-    document.title = `${displayLocationName}｜お客様の声｜クロスメソッド™`;
+    document.title = `${displayLocationName}｜お客様の声｜外部相談窓口`;
 
     state.questions = runtime.questions.slice().sort((a, b) => {
       return Number(a.question_order || 0) - Number(b.question_order || 0);

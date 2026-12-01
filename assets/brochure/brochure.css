@@ -545,11 +545,11 @@ body.premium-v6 .contents-grid b{background:linear-gradient(145deg,#0d5164,#0b29
 
 /* v6.1: reduce unused space on short-content pages */
 @media(min-width:721px){
-  body.premium-v6 .brochure-page[data-title="クロスメソッド™へ"] .four-step article{min-height:238px;padding:31px 23px 24px}
-  body.premium-v6 .brochure-page[data-title="クロスメソッド™へ"] .principles{margin-top:3%}
-  body.premium-v6 .brochure-page[data-title="クロスメソッド™へ"] .principles article{min-height:142px;padding:25px 23px}
-  body.premium-v6 .brochure-page[data-title="クロスメソッド™へ"] .principles b{font-size:14px}
-  body.premium-v6 .brochure-page[data-title="クロスメソッド™へ"] .principles span{font-size:10.5px;line-height:1.65}
+  body.premium-v6 .brochure-page[data-title="外部相談窓口へ"] .four-step article{min-height:238px;padding:31px 23px 24px}
+  body.premium-v6 .brochure-page[data-title="外部相談窓口へ"] .principles{margin-top:3%}
+  body.premium-v6 .brochure-page[data-title="外部相談窓口へ"] .principles article{min-height:142px;padding:25px 23px}
+  body.premium-v6 .brochure-page[data-title="外部相談窓口へ"] .principles b{font-size:14px}
+  body.premium-v6 .brochure-page[data-title="外部相談窓口へ"] .principles span{font-size:10.5px;line-height:1.65}
 
   body.premium-v6 .brochure-page[data-title="結果から改善へ"] .four-step article{min-height:225px;padding:29px 22px 23px}
   body.premium-v6 .brochure-page[data-title="結果から改善へ"] .action-support-grid article{min-height:132px;padding:21px 19px}
@@ -572,8 +572,8 @@ body.premium-v6 .contents-grid b{background:linear-gradient(145deg,#0d5164,#0b29
   body.premium-v6 .brochure-page[data-title="料金"] .calculator{min-height:485px}
 }
 @media(min-width:721px){
-  body.premium-v6 .brochure-page[data-title="クロスメソッド™へ"] .four-step article{min-height:265px}
-  body.premium-v6 .brochure-page[data-title="クロスメソッド™へ"] .principles article{min-height:170px;padding:29px 24px}
+  body.premium-v6 .brochure-page[data-title="外部相談窓口へ"] .four-step article{min-height:265px}
+  body.premium-v6 .brochure-page[data-title="外部相談窓口へ"] .principles article{min-height:170px;padding:29px 24px}
 }
 
 /* v7: 診断型伴走支援・段階料金 */

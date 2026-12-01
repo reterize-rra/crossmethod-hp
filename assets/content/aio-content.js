@@ -323,14 +323,14 @@
     section.innerHTML = `
       <div class="aio-about-shell">
         <div class="aio-answer-card">
-          <p class="aio-label">What is Cross Method</p>
+          <p class="aio-label">About the External Consultation Desk</p>
           <h2 id="crossmethod-about-title" class="aio-about-title">
-            <span class="aio-brand-gradient">クロスメソッド™</span>
+            <span class="aio-brand-gradient">外部相談窓口</span>
             <span class="aio-title-suffix">とは</span>
           </h2>
 
           <p class="aio-answer-lead">
-            クロスメソッド™は、お客様・従業員・現場の声を、経営判断に使える形へ変える仕組みです。
+            外部相談窓口は、お客様・従業員・現場の声を、経営判断に使える形へ変える仕組みです。
             声を集めて終わらず、強み・課題・優先順位を視える化し、組織改善、健康経営、人材定着、
             ストレスチェック、健康食、認定支援まで、次の行動へつなげます。
           </p>
@@ -360,7 +360,7 @@
             </article>
           </div>
 
-          <div class="aio-process" aria-label="クロスメソッド™の流れ">
+          <div class="aio-process" aria-label="外部相談窓口の流れ">
             <article>
               <span class="aio-process-index">01</span>
               <h3>声を集める</h3>

@@ -124,7 +124,7 @@
         await resolveRunFromUrl();
       }
 
-      document.title = `${displayTitle()}｜クロスメソッド™`;
+      document.title = `${displayTitle()}｜外部相談窓口`;
       renderStart();
     } catch (error) {
       renderError(error && error.message ? error.message : '診断情報を読み込めませんでした。');
@@ -203,7 +203,7 @@
 
     app.innerHTML = `<div class="stage">
       <div class="card">
-        <div class="pill">クロスメソッド™｜声の確認</div>
+        <div class="pill">外部相談窓口｜声の確認</div>
         <h1 class="hero-title">${escapeHtml(displayTitle())}</h1>
         ${runInfo}
         <p>この確認は、良い・悪いを決めるものではありません。今の状態を整理し、次に確認すべき声を見つけるための入口です。</p>

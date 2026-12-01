@@ -30,7 +30,7 @@
       "lead": "職場ごとの課題に合わせて、必要な声を組み合わせて確認します。"
     },
     "voices": {
-      "title": "クロスメソッド™で確認する、\n組織改善につながる声",
+      "title": "外部相談窓口で確認する、\n組織改善につながる声",
       "lead": "トップページの18項目のうち、組織診断・従業員の声と特に関係するテーマをまとめています。"
     },
     "difference": {
@@ -462,8 +462,8 @@
   ]
 };
   const ICONS = {"silence": "<svg viewBox=\"0 0 64 64\"><path d=\"M10 14h44v30H31L19 54V44h-9z\"/><path d=\"m24 25 16 16M40 25 24 41\"/></svg>", "manager": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"19\" r=\"9\"/><path d=\"M16 52c1-14 7-22 16-22s15 8 16 22\"/><path d=\"M9 39h10M45 39h10M13 34v10M51 34v10\"/></svg>", "idea": "<svg viewBox=\"0 0 64 64\"><path d=\"M20 38c-5-4-8-10-7-17 1-10 9-17 19-17s18 7 19 17c1 7-2 13-7 17-3 2-4 5-4 8H24c0-3-1-6-4-8z\"/><path d=\"M25 52h14M28 58h8\"/></svg>", "evaluation": "<svg viewBox=\"0 0 64 64\"><path d=\"M14 10h36v44H14z\"/><path d=\"M22 23h20M22 32h20M22 41h12\"/><path d=\"m38 47 5 5 9-12\"/></svg>", "newcomer": "<svg viewBox=\"0 0 64 64\"><circle cx=\"25\" cy=\"20\" r=\"8\"/><path d=\"M10 52c1-14 7-22 15-22s14 8 15 22\"/><path d=\"M45 17v26M37 25h16\"/></svg>", "workflow": "<svg viewBox=\"0 0 64 64\"><rect x=\"8\" y=\"12\" width=\"18\" height=\"14\" rx=\"3\"/><rect x=\"38\" y=\"12\" width=\"18\" height=\"14\" rx=\"3\"/><rect x=\"23\" y=\"40\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M26 19h12M17 26v7h15v7M47 26v7H32\"/></svg>", "person": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"19\" r=\"9\"/><path d=\"M16 52c1-14 7-22 16-22s15 8 16 22\"/></svg>", "team": "<svg viewBox=\"0 0 64 64\"><circle cx=\"22\" cy=\"21\" r=\"8\"/><circle cx=\"43\" cy=\"21\" r=\"8\"/><path d=\"M9 52c1-13 6-20 13-20s12 7 13 20M30 52c1-13 6-20 13-20s12 7 13 20\"/></svg>", "company": "<svg viewBox=\"0 0 64 64\"><path d=\"M9 52V18h46v34\"/><path d=\"M18 26h7v7h-7zM39 26h7v7h-7zM24 52V40h16v12M6 52h52\"/></svg>", "smile": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"22\"/><path d=\"M23 27h1M40 27h1M22 38c3 6 9 9 16 6 2-1 4-3 5-6\"/></svg>", "continue": "<svg viewBox=\"0 0 64 64\"><path d=\"M12 32h36\"/><path d=\"m38 20 12 12-12 12\"/><path d=\"M17 19v26\"/></svg>", "conversation": "<svg viewBox=\"0 0 64 64\"><path d=\"M9 13h46v31H32L20 54V44H9z\"/><path d=\"M20 26h24M20 34h16\"/></svg>", "learning": "<svg viewBox=\"0 0 64 64\"><path d=\"M7 20 32 8l25 12-25 12z\"/><path d=\"M16 26v16c8 7 24 7 32 0V26M54 22v18\"/></svg>", "attraction": "<svg viewBox=\"0 0 64 64\"><path d=\"m32 8 7 14 16 2-12 11 3 16-14-8-14 8 3-16L9 24l16-2z\"/></svg>", "care": "<svg viewBox=\"0 0 64 64\"><path d=\"M32 53C21 44 11 37 11 26c0-7 5-12 12-12 4 0 8 2 9 6 2-4 5-6 10-6 7 0 12 5 12 12 0 11-10 18-22 27z\"/><path d=\"M23 34h18\"/></svg>", "service": "<svg viewBox=\"0 0 64 64\"><path d=\"M10 38h44c0 10-8 17-22 17S10 48 10 38z\"/><path d=\"M17 33c0-6 4-8 4-14M31 33c0-6 4-8 4-14M45 33c0-6 4-8 4-14\"/></svg>", "education": "<svg viewBox=\"0 0 64 64\"><path d=\"M8 20 32 8l24 12-24 12z\"/><path d=\"M16 26v17c8 7 24 7 32 0V26\"/></svg>", "business": "<svg viewBox=\"0 0 64 64\"><rect x=\"9\" y=\"18\" width=\"46\" height=\"34\" rx=\"5\"/><path d=\"M23 18v-6h18v6M9 31h46\"/><path d=\"M27 29h10v6H27z\"/></svg>", "multiple": "<svg viewBox=\"0 0 64 64\"><rect x=\"8\" y=\"12\" width=\"20\" height=\"18\" rx=\"3\"/><rect x=\"36\" y=\"12\" width=\"20\" height=\"18\" rx=\"3\"/><rect x=\"22\" y=\"38\" width=\"20\" height=\"18\" rx=\"3\"/><path d=\"M28 21h8M18 30v7h14M46 30v7H32\"/></svg>"};
-  const BRAND_PATTERN = /クロスメソッド™︎?/g;
-  const BRAND_NAME = "クロスメソッド™";
+  const BRAND_PATTERN = /外部相談窓口/g;
+  const BRAND_NAME = "外部相談窓口";
   const $ = (selector) => document.querySelector(selector);
 
   const MOBILE_TITLES = {
@@ -493,7 +493,7 @@
       "主なテーマ"
     ],
     "#voices-title": [
-      "クロスメソッド™で",
+      "外部相談窓口で",
       "確認する、",
       "組織改善につながる声"
     ],
@@ -542,7 +542,7 @@
   function brandHtml(value) {
     return escapeHtml(value).replace(
       BRAND_PATTERN,
-      '<span class="ev-inline-brand">クロスメソッド™</span>'
+      '<span class="ev-inline-brand">外部相談窓口</span>'
     );
   }
 
@@ -618,7 +618,7 @@
 
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-      const result = await response.json();
+      const result = window.TsunagariBrand.normalize(await response.json());
       if (!result?.success || !result?.data) {
         throw new Error(result?.message || "API error");
       }

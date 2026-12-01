@@ -124,7 +124,7 @@
         throw new Error(`HTTP ${response.status}`);
       }
 
-      const result = await response.json();
+      const result = window.TsunagariBrand.normalize(await response.json());
 
       if (!result?.success || !result?.data) {
         throw new Error(result?.message || "商品情報を取得できませんでした。");

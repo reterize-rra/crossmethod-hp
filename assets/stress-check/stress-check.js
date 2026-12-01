@@ -23,7 +23,7 @@
     },
     "difference": {
       "title": "法定ストレスチェックと、\n組織診断は別の仕組みです。",
-      "lead": "クロスメソッド™を含む組織診断を実施しても、それだけで法定ストレスチェックの要件を満たすものではありません。このページでは、法定制度としてのストレスチェック導入支援を案内します。"
+      "lead": "外部相談窓口を含む組織診断を実施しても、それだけで法定ストレスチェックの要件を満たすものではありません。このページでは、法定制度としてのストレスチェック導入支援を案内します。"
     },
     "flow": {
       "title": "導入から実施後まで、\n必要な流れを整理します。",
@@ -269,8 +269,8 @@
       "a": "部署や職場のストレス傾向を確認し、業務量、裁量、職場の支援など、職場環境改善の検討材料にします。"
     },
     {
-      "q": "クロスメソッド™の診断で代用できますか？",
-      "a": "代用できません。クロスメソッド™を含む組織診断と、労働安全衛生法に基づくストレスチェック制度は別の仕組みです。"
+      "q": "外部相談窓口の診断で代用できますか？",
+      "a": "代用できません。外部相談窓口を含む組織診断と、労働安全衛生法に基づくストレスチェック制度は別の仕組みです。"
     },
     {
       "q": "初めての実施でも相談できますか？",
@@ -279,8 +279,8 @@
   ]
 };
   const ICONS = {"awareness": "<svg viewBox=\"0 0 64 64\"><path d=\"M18 49c-5-4-8-10-7-17 1-12 10-21 22-21s21 9 21 21c0 7-3 13-9 17\"/><path d=\"M25 28h16M24 38c3 3 6 5 9 5s6-2 9-5\"/></svg>", "doctor": "<svg viewBox=\"0 0 64 64\"><circle cx=\"24\" cy=\"20\" r=\"8\"/><path d=\"M10 51c1-14 7-22 14-22s13 8 14 22\"/><path d=\"M43 14h12v32H43zM46 24h6M46 32h6\"/></svg>", "workplace": "<svg viewBox=\"0 0 64 64\"><path d=\"M9 52V18h46v34\"/><path d=\"M17 27h8v8h-8zM39 27h8v8h-8z\"/><path d=\"M24 52V41h16v11M6 52h52\"/></svg>", "policy": "<svg viewBox=\"0 0 64 64\"><path d=\"M14 10h36v44H14z\"/><path d=\"M22 22h20M22 31h20M22 40h13\"/><path d=\"m37 46 5 5 9-11\"/></svg>", "notice": "<svg viewBox=\"0 0 64 64\"><path d=\"M11 14h42v30H29L18 54V44h-7z\"/><path d=\"M21 27h22M21 35h15\"/></svg>", "questionnaire": "<svg viewBox=\"0 0 64 64\"><rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"7\"/><path d=\"M22 23h20M22 32h12M22 41h16\"/><path d=\"m39 43 4 4 8-10\"/></svg>", "result": "<svg viewBox=\"0 0 64 64\"><path d=\"M13 50h38\"/><rect x=\"17\" y=\"33\" width=\"7\" height=\"17\" rx=\"2\"/><rect x=\"29\" y=\"23\" width=\"7\" height=\"27\" rx=\"2\"/><rect x=\"41\" y=\"14\" width=\"7\" height=\"36\" rx=\"2\"/></svg>", "analysis": "<svg viewBox=\"0 0 64 64\"><circle cx=\"27\" cy=\"27\" r=\"16\"/><path d=\"m40 40 14 14M19 32l7-8 6 5 8-10\"/></svg>", "record": "<svg viewBox=\"0 0 64 64\"><path d=\"M14 10h28l8 8v36H14z\"/><path d=\"M42 10v10h10M22 31h20M22 40h20\"/></svg>", "company": "<svg viewBox=\"0 0 64 64\"><path d=\"M9 52V18h46v34\"/><path d=\"M18 26h7v7h-7zM39 26h7v7h-7zM24 52V40h16v12M6 52h52\"/></svg>", "implementer": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"19\" r=\"9\"/><path d=\"M16 52c1-14 7-22 16-22s15 8 16 22\"/><path d=\"M24 40h16M32 32v16\"/></svg>", "admin": "<svg viewBox=\"0 0 64 64\"><path d=\"M13 12h38v40H13z\"/><path d=\"M22 23h20M22 32h14M22 41h18\"/><circle cx=\"46\" cy=\"46\" r=\"5\"/></svg>", "vendor": "<svg viewBox=\"0 0 64 64\"><rect x=\"9\" y=\"14\" width=\"46\" height=\"34\" rx=\"5\"/><path d=\"M16 48v6M48 48v6M7 54h50\"/><path d=\"M22 26h20M22 35h13\"/></svg>", "personal": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"19\" r=\"9\"/><path d=\"M16 52c1-14 7-22 16-22s15 8 16 22\"/><path d=\"M45 37h10v14H45z\"/></svg>", "consent": "<svg viewBox=\"0 0 64 64\"><rect x=\"11\" y=\"11\" width=\"42\" height=\"42\" rx=\"8\"/><path d=\"m20 32 8 8 17-19\"/></svg>", "lock": "<svg viewBox=\"0 0 64 64\"><rect x=\"12\" y=\"27\" width=\"40\" height=\"28\" rx=\"6\"/><path d=\"M21 27v-8c0-7 5-12 11-12s11 5 11 12v8\"/><circle cx=\"32\" cy=\"40\" r=\"4\"/></svg>", "protect": "<svg viewBox=\"0 0 64 64\"><path d=\"M32 8 52 16v15c0 13-8 21-20 27C20 52 12 44 12 31V16z\"/><path d=\"m22 32 7 7 14-16\"/></svg>", "calendar": "<svg viewBox=\"0 0 64 64\"><rect x=\"10\" y=\"15\" width=\"44\" height=\"39\" rx=\"6\"/><path d=\"M10 26h44M20 9v12M44 9v12\"/><path d=\"M20 35h7M33 35h7M20 44h7\"/></svg>", "team": "<svg viewBox=\"0 0 64 64\"><circle cx=\"22\" cy=\"21\" r=\"8\"/><circle cx=\"43\" cy=\"21\" r=\"8\"/><path d=\"M9 52c1-13 6-20 13-20s12 7 13 20M30 52c1-13 6-20 13-20s12 7 13 20\"/></svg>", "select": "<svg viewBox=\"0 0 64 64\"><rect x=\"10\" y=\"10\" width=\"44\" height=\"44\" rx=\"8\"/><path d=\"m20 32 8 8 17-19\"/></svg>"};
-  const BRAND_PATTERN = /クロスメソッド™︎?/g;
-  const BRAND_NAME = "クロスメソッド™";
+  const BRAND_PATTERN = /外部相談窓口/g;
+  const BRAND_NAME = "外部相談窓口";
   const $ = (selector) => document.querySelector(selector);
 
   const MOBILE_TITLES = {
@@ -372,7 +372,7 @@
   function brandHtml(value) {
     return escapeHtml(value).replace(
       BRAND_PATTERN,
-      '<span class="sc-inline-brand">クロスメソッド™</span>'
+      '<span class="sc-inline-brand">外部相談窓口</span>'
     );
   }
 
@@ -438,7 +438,7 @@
 
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-      const result = await response.json();
+      const result = window.TsunagariBrand.normalize(await response.json());
       if (!result?.success || !result?.data) {
         throw new Error(result?.message || "API error");
       }

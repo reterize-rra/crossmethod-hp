@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
-  <title>人間OS｜クロスメソッド™</title>
+  <title>人間OS｜外部相談窓口</title>
   <style>
     :root{
       --ink:#0b2234;
@@ -929,15 +929,15 @@
       <span id="companyFallback" class="company-fallback">TSUNAGARI</span>
     </div>
     <div class="header-right">
-      <div class="header-tag">Cross Method</div>
+      <div class="header-tag">External Consultation Desk</div>
       <div class="preview-badge">非公開診断</div>
     </div>
   </header>
 
   <main class="app">
     <div class="brand-row">
-      <img id="crossLogo" class="cross-logo" alt="クロスメソッド™ロゴ">
-      <div class="cross-text">クロスメソッド™</div>
+      <img id="crossLogo" class="cross-logo" alt="外部相談窓口ロゴ">
+      <div class="cross-text">外部相談窓口</div>
     </div>
 
     <section id="screen">
@@ -1073,10 +1073,7 @@
         assets.company_logo_url
       ]);
 
-      const crossLogoCandidates = uniqueValues([
-        assets.crossmethod_logo_data_uri,
-        assets.crossmethod_logo_url
-      ]);
+      const crossLogoCandidates = ["/assets/images/brand/external-consultation-symbol.png"];
 
       loadImageCandidates(
         document.getElementById('humanImage'),

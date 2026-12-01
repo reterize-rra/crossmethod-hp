@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Risk & Safety Management",
     "title": "安全を、個人の注意だけに任せない。\n小さな違和感から、事故を防ぐ仕組みへ。",
-    "lead": "事故やクレームの多くは、突然起きるとは限りません。手順の曖昧さ、報告しにくい空気、引き継ぎ不足、管理者への判断集中など、小さな違和感が重なって表れることがあります。クロスメソッド™は、現場の声から安全上のサインを整理し、初動・記録・共有・再発防止へつなげます。",
+    "lead": "事故やクレームの多くは、突然起きるとは限りません。手順の曖昧さ、報告しにくい空気、引き継ぎ不足、管理者への判断集中など、小さな違和感が重なって表れることがあります。外部相談窓口は、現場の声から安全上のサインを整理し、初動・記録・共有・再発防止へつなげます。",
     "badge1": "ヒヤリ・違和感",
     "badge2": "緊急時の初動",
     "badge3": "記録・情報共有",
@@ -30,7 +30,7 @@
       "lead": "職場や業種に合わせて、必要な安全テーマを組み合わせて確認します。"
     },
     "voices": {
-      "title": "クロスメソッド™で確認する、\n安全管理につながる声",
+      "title": "外部相談窓口で確認する、\n安全管理につながる声",
       "lead": "トップページの18項目のうち、初動、記録、尊厳、相談、再発防止に特に関係する声を整理します。"
     },
     "difference": {
@@ -417,8 +417,8 @@
   ]
 };
   const ICONS = {"manual": "<svg viewBox=\"0 0 64 64\"><path d=\"M14 10h36v44H14z\"/><path d=\"M22 22h20M22 31h20M22 40h13\"/><path d=\"M42 40h8M46 36v8\"/></svg>", "handover": "<svg viewBox=\"0 0 64 64\"><path d=\"M10 18h19v28H10zM35 18h19v28H35z\"/><path d=\"M29 25h6M29 39h6\"/><path d=\"m24 31 5-5 5 5M40 33l-5 5-5-5\"/></svg>", "report": "<svg viewBox=\"0 0 64 64\"><path d=\"M10 14h44v30H31L19 54V44h-9z\"/><path d=\"M21 27h22M21 35h15\"/></svg>", "manager": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"19\" r=\"9\"/><path d=\"M16 52c1-14 7-22 16-22s15 8 16 22\"/><path d=\"M9 39h10M45 39h10M13 34v10M51 34v10\"/></svg>", "facility": "<svg viewBox=\"0 0 64 64\"><path d=\"M9 52V18h46v34\"/><path d=\"M17 27h8v8h-8zM39 27h8v8h-8z\"/><path d=\"M24 52V41h16v11M6 52h52\"/></svg>", "busy": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"22\"/><path d=\"M32 18v15l10 6\"/><path d=\"M12 12l8 8M52 12l-8 8\"/></svg>", "customer": "<svg viewBox=\"0 0 64 64\"><circle cx=\"25\" cy=\"20\" r=\"8\"/><path d=\"M10 52c1-14 7-22 15-22s14 8 15 22\"/><path d=\"M43 25h12v20H43z\"/></svg>", "worker": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"19\" r=\"9\"/><path d=\"M16 52c1-14 7-22 16-22s15 8 16 22\"/><path d=\"M22 12h20\"/></svg>", "data": "<svg viewBox=\"0 0 64 64\"><rect x=\"12\" y=\"27\" width=\"40\" height=\"28\" rx=\"6\"/><path d=\"M21 27v-8c0-7 5-12 11-12s11 5 11 12v8\"/><circle cx=\"32\" cy=\"40\" r=\"4\"/></svg>", "continuity": "<svg viewBox=\"0 0 64 64\"><path d=\"M14 29c2-11 11-18 22-18 7 0 13 3 17 8\"/><path d=\"m44 10 9 9-12 3\"/><path d=\"M50 35c-2 11-11 18-22 18-7 0-13-3-17-8\"/><path d=\"m20 54-9-9 12-3\"/></svg>", "warning": "<svg viewBox=\"0 0 64 64\"><path d=\"M32 8 57 54H7z\"/><path d=\"M32 23v14M32 45h.1\"/></svg>", "emergency": "<svg viewBox=\"0 0 64 64\"><path d=\"M12 52h40\"/><path d=\"M19 42c0-13 5-25 13-25s13 12 13 25\"/><path d=\"M32 9v8M12 23l7 4M52 23l-7 4\"/></svg>", "communication": "<svg viewBox=\"0 0 64 64\"><path d=\"M9 13h46v31H32L20 54V44H9z\"/><path d=\"M20 26h24M20 34h16\"/></svg>", "record": "<svg viewBox=\"0 0 64 64\"><path d=\"M14 10h28l8 8v36H14z\"/><path d=\"M42 10v10h10M22 31h20M22 40h20\"/></svg>", "hygiene": "<svg viewBox=\"0 0 64 64\"><path d=\"M17 43c11 3 24-2 28-15 3 16-8 27-22 27-8 0-14-4-17-10 4 0 8-1 11-2z\"/><path d=\"M43 13h10l-8 10h10\"/></svg>", "dignity": "<svg viewBox=\"0 0 64 64\"><path d=\"M32 53C21 44 11 37 11 26c0-7 5-12 12-12 4 0 8 2 9 6 2-4 5-6 10-6 7 0 12 5 12 12 0 11-10 18-22 27z\"/><path d=\"M23 34h18\"/></svg>", "improve": "<svg viewBox=\"0 0 64 64\"><path d=\"M14 29c2-11 11-18 22-18 7 0 13 3 17 8\"/><path d=\"m44 10 9 9-12 3\"/><path d=\"M50 35c-2 11-11 18-22 18-7 0-13-3-17-8\"/><path d=\"m20 54-9-9 12-3\"/></svg>", "restaurant": "<svg viewBox=\"0 0 64 64\"><path d=\"M10 38h44c0 11-8 18-22 18S10 49 10 38z\"/><path d=\"M18 32c0-6 4-8 4-14M32 32c0-6 4-8 4-14M46 32c0-6 4-8 4-14\"/></svg>", "hotel": "<svg viewBox=\"0 0 64 64\"><path d=\"M8 50V22h48v28M14 36h36M16 22v-8h16v8M32 22v-8h16v8\"/><path d=\"M6 50h52\"/></svg>", "care": "<svg viewBox=\"0 0 64 64\"><path d=\"M11 49V27h42v22\"/><path d=\"M19 27V16h26v11M8 49h48\"/><path d=\"M32 31v12M26 37h12\"/></svg>", "education": "<svg viewBox=\"0 0 64 64\"><path d=\"M8 20 32 8l24 12-24 12z\"/><path d=\"M16 26v17c8 7 24 7 32 0V26\"/></svg>"};
-  const BRAND_PATTERN = /クロスメソッド™︎?/g;
-  const BRAND_NAME = "クロスメソッド™";
+  const BRAND_PATTERN = /外部相談窓口/g;
+  const BRAND_NAME = "外部相談窓口";
   const DELIVERABLE_FALLBACK_ICONS = [
     "data",
     "warning",
@@ -456,7 +456,7 @@
     ],
     "#themes-title": ["確認する主な安全テーマ"],
     "#voices-title": [
-      "クロスメソッド™で確認する、",
+      "外部相談窓口で確認する、",
       "安全管理につながる声"
     ],
     "#difference-title": [
@@ -502,7 +502,7 @@
   function brandHtml(value) {
     return escapeHtml(value).replace(
       BRAND_PATTERN,
-      '<span class="rs-inline-brand">クロスメソッド™</span>'
+      '<span class="rs-inline-brand">外部相談窓口</span>'
     );
   }
 
@@ -578,7 +578,7 @@
 
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-      const result = await response.json();
+      const result = window.TsunagariBrand.normalize(await response.json());
       if (!result?.success || !result?.data) {
         throw new Error(result?.message || "API error");
       }

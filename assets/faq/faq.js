@@ -104,8 +104,8 @@
         fetch(buildUrl("bootstrap"), { cache: "no-store", redirect: "follow" })
       ]);
 
-      const faqResult = await faqResponse.json();
-      const bootstrapResult = await bootstrapResponse.json();
+      const faqResult = window.TsunagariBrand.normalize(await faqResponse.json());
+      const bootstrapResult = window.TsunagariBrand.normalize(await bootstrapResponse.json());
       const managedItems = Array.isArray(faqResult?.data?.items) ? faqResult.data.items : [];
 
       if (faqResult?.success && managedItems.length) {

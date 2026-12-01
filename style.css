@@ -1776,7 +1776,7 @@ p{color:var(--muted)}
 
 /* ===== v14 diagnostics fine-tuning ===== */
 
-/* Cross Method を円の完全中央へ固定 */
+/* External Consultation Desk を円の完全中央へ固定 */
 .orbit-center-card > span {
   display: block !important;
   width: 100% !important;
