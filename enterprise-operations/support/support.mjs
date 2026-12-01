@@ -24,7 +24,8 @@ async function list(cursor={},previous=[]){
   if(!rows.length)panel.append(element('p','該当するケースはありません。'));
   for(const row of rows){
    const level={red:'危険水準',orange:'注意水準'}[row.riskStatus]??'水準未確認';
-   const b=button([level,row.displayName||'氏名未登録',row.enterpriseName].filter(Boolean).join('　'),()=>detail(row));
+   const testLabel=typeof row.thresholdVersion==='string' && row.thresholdVersion.startsWith('運営動作確認 ')?'【動作確認】':'';
+   const b=button([testLabel,level,row.displayName||'氏名未登録',row.enterpriseName].filter(Boolean).join('　'),()=>detail(row));
    b.className='case-row';b.dataset.risk=row.riskStatus;panel.append(b);
   }
   const next=data.data.nextCursor;
