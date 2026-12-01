@@ -1,12 +1,12 @@
 import {validateConfig} from '../config-policy.mjs';
 const panel=document.querySelector('#cases');
 const notice=document.querySelector('#status');
-let client,owner,revision=0;
+let client,owner,accountLabel,revision=0;
 const consent={agreed:'同意済み',unset:'同意待ち',refused:'辞退',withdrawn:'同意撤回',unknown:'同意状態を取得できません'};
 function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el;}
 function button(text,action){const b=element('button',text);b.type='button';b.onclick=action;return b;}
 function reset(){panel.replaceChildren();notice.textContent='';return ++revision;}
-function signout(){owner=null;reset();notice.textContent='運営管理窓口からログインして追加認証を行ってください。';}
+function signout(){owner=null;accountLabel=null;reset();notice.textContent='運営管理窓口からログインして追加認証を行ってください。';}
 async function invoke(name,body){
  const result=await client.functions.invoke(name,{body});
  if(result.error||result.data?.success!==true)throw Error();
@@ -30,7 +30,7 @@ async function list(cursor={},previous=[]){
   }
   const next=data.data.nextCursor;
   if(next?.beforeId&&next.beforeId!==cursor.beforeId)panel.append(button('次の50件',()=>list(next,rows)));
- }catch{if(frame===revision){reset();notice.textContent='専用支援権限と追加認証をご確認ください。';panel.append(button('再読み込み',()=>list()));}}
+ }catch{if(frame===revision){reset();notice.textContent=(accountLabel?'ログイン中：'+accountLabel+'。':'')+'専用支援には支援権限と10分以内の追加認証が必要です。';panel.append(button('再読み込み',()=>list()));}}
 }
 async function detail(row){
  const frame=reset(),id=row.supportCaseId;
@@ -68,7 +68,7 @@ try{
  const parent=new URL('../',location.href);
  const config=validateConfig(await (await fetch('../config.json',{cache:'no-store'})).json(),parent.href);
  client=globalThis.supabase.createClient(config.supabaseUrl,config.anonKey,{auth:{persistSession:true,storage:sessionStorage,storageKey:'enterprise-operations-auth-v1',detectSessionInUrl:false}});
- const {data}=await client.auth.getSession();owner=data.session?.user.id;
+ const {data}=await client.auth.getSession();owner=data.session?.user.id;accountLabel=data.session?.user.email;
  const level=await client.auth.mfa.getAuthenticatorAssuranceLevel();
  if(!owner||level.data?.currentLevel!=='aal2')signout();
  else{client.auth.onAuthStateChange((_event,s)=>{if(s?.user.id!==owner)signout();});await list();}
