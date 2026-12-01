@@ -1,6 +1,7 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://uxsdddejthdpoxghuzca.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>運営管理窓口｜合同会社TSUNAGARI</title><link rel="stylesheet" href="style.css?v=fee7"></head><body><main><header><span class="wordmark">JUN-IKU</span><h1>企業管理窓口</h1><p>外部相談窓口 運営管理</p></header><p id="notice" role="status" aria-live="polite"></p><section id="login"><h2>運営担当ログイン</h2><form id="login-form"><label>メールアドレス<input id="email" type="email" autocomplete="username" required></label><label>パスワード<input id="password" type="password" autocomplete="current-password" required></label><button>ログイン</button></form></section><section id="mfa" hidden><h2>追加認証</h2><p>登録済みの認証アプリのコードを入力してください。旧名MEGURIで登録した項目も使用できます。</p><form id="mfa-form"><label>認証アプリ<select id="factor"></select></label><label>6桁コード<input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label><button>確認する</button></form></section><section id="operations" hidden>
   <nav id="work-nav" aria-label="業務メニュー">
     <a href="inquiries/">お問い合わせ</a>
+    <a id="seminar-link" href="seminars/">セミナー申込</a>
     <a href="food/">健康食注文</a>
     <a href="support/">専用支援</a>
     <button type="button" data-view="companies" aria-current="page">企業台帳</button>
@@ -57,4 +58,4 @@
     <p id="fee-message" role="status"></p>
   </section>
   <details id="security-panel" hidden open><summary>認証・処理結果の確認</summary><button id="reauth" type="button">追加認証を更新</button><button id="inspect-pending" type="button">台帳・監査と保留を照合</button><p role="status" id="pending-result" role="status"></p><label class="check"><input id="resolve-confirm" type="checkbox">照合結果を確認し、この保留だけ解決する</label><button id="resolve-pending" type="button" disabled>確認した保留を解決</button></details>
-</section><button id="logout" hidden type="button">ログアウト</button><footer>台帳登録は契約締結ではありません。契約書・相手の権限・請求条件を担当者が確認してから操作します。外部メールは自動送信しません。</footer></main><script src="vendor/supabase.js"></script><script type="module" src="app.mjs?v=portal8"></script></body></html>
+</section><button id="logout" hidden type="button">ログアウト</button><footer>台帳登録は契約締結ではありません。契約書・相手の権限・請求条件を担当者が確認してから操作します。外部メールは自動送信しません。</footer></main><script src="vendor/supabase.js"></script><script type="module" src="app.mjs?v=seminars1"></script></body></html>

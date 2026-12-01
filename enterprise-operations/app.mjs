@@ -243,6 +243,10 @@ async function refresh(){
  try{
   await ops.refresh();if(g!==generation)return;
   records();renderBills();fields();restoreSelection();viewReady=true;
+  el('seminar-link').textContent='セミナー申込';
+  void client.rpc('operator_seminar_unread').then(({data,error})=>{
+   if(g===generation&&!error&&Number.isInteger(data))el('seminar-link').textContent='セミナー申込　新着'+data+'件';
+  });
   el('submit').disabled=ops.busy||ops.unknown;el('action').disabled=ops.busy||ops.unknown;
  }catch(error){
   if(g===generation&&error.code!=='stale_identity'){
