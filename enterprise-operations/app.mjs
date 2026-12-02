@@ -1,3 +1,4 @@
+import {refreshDashboard} from './dashboard.mjs';
 import {companyReports} from './company-reports.mjs';
 import {feeSettings} from './fee-settings.mjs';
 import {inspect,resolve} from './journal.mjs';
@@ -236,7 +237,7 @@ function fields(){el('fields').replaceChildren();el('confirm').checked=false;con
  if(action==='createEnterprise')el('field-paymentMethod').selectedIndex=-1;
 }
 function clearSensitiveView(){
- feePanel.reset();viewReady=false;el('bill-search').value='';el('bill-status').value='';el('bill-records').replaceChildren();el('records').replaceChildren();el('fields').replaceChildren();el('result').replaceChildren();
+ el('dashboard').replaceChildren();feePanel.reset();viewReady=false;el('bill-search').value='';el('bill-status').value='';el('bill-records').replaceChildren();el('records').replaceChildren();el('fields').replaceChildren();el('result').replaceChildren();
  el('confirm').checked=false;el('submit').disabled=true;el('action').disabled=true;
  el('pending-result').textContent='';el('resolve-confirm').checked=false;el('resolve-pending').disabled=true;
 }
@@ -245,6 +246,7 @@ async function refresh(){
  try{
   await ops.refresh();if(g!==generation)return;
   records();renderBills();fields();restoreSelection();viewReady=true;
+  void refreshDashboard(client,el('dashboard'),()=>g===generation);
   el('seminar-link').textContent='セミナー申込';
   void client.rpc('operator_seminar_unread').then(({data,error})=>{
    if(g===generation&&!error&&Number.isInteger(data))el('seminar-link').textContent='セミナー申込　新着'+data+'件';
@@ -261,7 +263,7 @@ async function sessionChanged(session){const id=session?.user?.id||null,token=se
    pages.company=0;pages.bill=0;
    for(const key of ['company-search','company-status','bill-search','bill-status'])el(key).value='';
    showView('companies');
- }feePanel.reset();sessionIdentity=id;sessionToken=token;viewReady=false;const g=++generation;ops.setIdentity(session?.user?.id||null);el('task').hidden=true;for(const button of choices)button.setAttribute('aria-expanded','false');el('login').hidden=!!session;el('logout').hidden=!session;el('mfa').hidden=true;el('operations').hidden=true;el('records').replaceChildren();el('fields').replaceChildren();el('result').textContent='';el('pending-result').textContent='';el('resolve-confirm').checked=false;el('resolve-pending').disabled=true;el('notice').textContent='';if(!session)return;try{const a=await client.auth.mfa.getAuthenticatorAssuranceLevel();if(g!==generation)return;if(a.error)throw Error();if(a.data.currentLevel!=='aal2'){const fs=await client.auth.mfa.listFactors();if(g!==generation)return;el('factor').replaceChildren();for(const f of fs.data.totp.filter(x=>x.status==='verified')){const o=node('option',f.friendly_name||'認証アプリ');o.value=f.id;el('factor').append(o);}el('mfa').hidden=false;notify('mfa_required');return;}await refresh();if(g===generation){el('operations').hidden=false;if(activeView==='fees')void feePanel.read();}}catch(e){if(g===generation){notify(e.code||'read_failed');if(!el('operations').hidden||!el('login').hidden)return;if(el('notice').textContent.includes('結果を確認できません'))el('notice').textContent='管理画面の読込みに失敗しました。ページを再読み込みしてください。';}}}
+ }el('dashboard').replaceChildren();feePanel.reset();sessionIdentity=id;sessionToken=token;viewReady=false;const g=++generation;ops.setIdentity(session?.user?.id||null);el('task').hidden=true;for(const button of choices)button.setAttribute('aria-expanded','false');el('login').hidden=!!session;el('logout').hidden=!session;el('mfa').hidden=true;el('operations').hidden=true;el('records').replaceChildren();el('fields').replaceChildren();el('result').textContent='';el('pending-result').textContent='';el('resolve-confirm').checked=false;el('resolve-pending').disabled=true;el('notice').textContent='';if(!session)return;try{const a=await client.auth.mfa.getAuthenticatorAssuranceLevel();if(g!==generation)return;if(a.error)throw Error();if(a.data.currentLevel!=='aal2'){const fs=await client.auth.mfa.listFactors();if(g!==generation)return;el('factor').replaceChildren();for(const f of fs.data.totp.filter(x=>x.status==='verified')){const o=node('option',f.friendly_name||'認証アプリ');o.value=f.id;el('factor').append(o);}el('mfa').hidden=false;notify('mfa_required');return;}await refresh();if(g===generation){el('operations').hidden=false;if(activeView==='fees')void feePanel.read();}}catch(e){if(g===generation){notify(e.code||'read_failed');if(!el('operations').hidden||!el('login').hidden)return;if(el('notice').textContent.includes('結果を確認できません'))el('notice').textContent='管理画面の読込みに失敗しました。ページを再読み込みしてください。';}}}
 try{const r=await fetch('config.json',{cache:'no-store'});const cfg=validateConfig(await r.json());project=cfg.supabaseUrl;client=globalThis.supabase.createClient(cfg.supabaseUrl,cfg.anonKey,{auth:{persistSession:true,storage:sessionStorage,storageKey:'enterprise-operations-auth-v1',detectSessionInUrl:false}});for(let i=0;i<sessionStorage.length;i++){const key=sessionStorage.key(i);if(key?.startsWith('operator-pending:')&&!localStorage.getItem(key))localStorage.setItem(key,sessionStorage.getItem(key));}ops=new Operations(adapter(client,cfg.supabaseUrl),localStorage);for(const [v,t] of Object.entries(names)){const o=node('option',t);o.value=v;el('action').append(o);}client.auth.onAuthStateChange((event,session)=>{if(event==='TOKEN_REFRESHED'&&session?.user?.id===ops.identity)return;setTimeout(()=>void sessionChanged(session),0);});await sessionChanged((await client.auth.getSession()).data.session);
  el('login-form').onsubmit=async e=>{e.preventDefault();const password=el('password').value;el('password').value='';const r=await client.auth.signInWithPassword({email:el('email').value,password});if(r.error)notify('login_required');};
  el('mfa-form').onsubmit=async e=>{e.preventDefault();const code=el('code').value;el('code').value='';const r=await client.auth.mfa.challengeAndVerify({factorId:el('factor').value,code});if(r.error)notify('mfa_required');};
