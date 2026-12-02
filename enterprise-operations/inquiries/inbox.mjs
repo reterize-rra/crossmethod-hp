@@ -12,7 +12,7 @@ async function query(params){
 }
 async function list(cursor){
  clear();const current=epoch;
- for(const [key,name] of [['contact','問い合わせ'],['issue','不具合']]){
+ for(const [key,name] of [['contact','問い合わせ'],['issue','不具合'],['enterprise','企業利用のご相談']]){
   const b=button(name,()=>{kind=key;void list();});b.disabled=kind===key;panel.append(b);
  }
  try{
