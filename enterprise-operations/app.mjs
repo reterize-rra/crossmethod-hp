@@ -1,4 +1,5 @@
 import {refreshDashboard} from './dashboard.mjs';
+import {monthlyUsage,usageAssignment} from './owner-usage.mjs';
 import {companyReports} from './company-reports.mjs';
 import {feeSettings} from './fee-settings.mjs';
 import {inspect,resolve} from './journal.mjs';
@@ -104,7 +105,7 @@ function restoreSelection(){if(!ops.identity)return;try{const saved=JSON.parse(s
 const notify=code=>{if(code==='stale_identity')return;el('notice').textContent=({login_required:'ログインを確認してください。',mfa_required:'登録済み認証アプリで追加認証してください。',forbidden:'運営権限を確認できません。',operation_pending:'処理中または結果不明のため停止しています。台帳を確認してください。',state_changed:'請求の状態が変わりました。再取得してください。'}[code]||'結果を確認できません。繰り返し実行せず、台帳と操作結果を確認してください。');};
 function records() {
  const list = el('records');
- list.replaceChildren();
+ list.replaceChildren(monthlyUsage(client));
  const query=normalize(el('company-search').value);
  const status=el('company-status').value;
  const matches=ops.enterprises.filter(c=>(!status||c.contractStatus===status)&&
@@ -127,7 +128,7 @@ function records() {
        document.querySelector('[data-action="editEnterprise"]').click();
        el('field-enterpriseId').value=company.enterpriseId;fillProfile();
      };
-     row.append(edit);
+     row.append(edit,usageAssignment(client,company.enterpriseId));
    }
    row.append(companyReports(client,company.enterpriseId,project));
    list.append(row);
