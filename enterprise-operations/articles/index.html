@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://uxsdddejthdpoxghuzca.supabase.co; base-uri 'none'; form-action 'none'">
+<title>学び・暮らし｜管理サイト</title><link rel="stylesheet" href="../style.css">
+<script defer src="../vendor/supabase.js"></script><script type="module" src="articles.mjs"></script>
+</head><body><main><a href="../">‹ 管理サイト</a><h1>学び・暮らし</h1>
+<div id="list"></div>
+<form id="editor" hidden>
+<label>掲載先<select name="section"><option value="learning">学び</option><option value="life">暮らし</option></select></label>
+<label>タイトル<input name="title" required maxlength="200"></label>
+<label>要約<textarea name="summary" required maxlength="500"></textarea></label>
+<label>本文<textarea name="body" required maxlength="20000" rows="9"></textarea></label>
+<label>画像URL（任意）<input type="url" name="imageUrl" pattern="https://.+" placeholder="https://"></label>
+<label>読了時間（分・任意）<input type="number" min="1" max="120" name="readingMinutes"></label>
+<button type="submit">下書きを保存</button><button type="button" id="back">一覧に戻る</button>
+</form><p id="status" role="status"></p></main></body></html>
