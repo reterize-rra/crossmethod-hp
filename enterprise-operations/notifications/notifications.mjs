@@ -40,10 +40,24 @@ form.onsubmit = async event => {
   if (!title || !body || !audience.value || fields.disabled) return;
   const all = audience.value === 'all';
   const target = audience.selectedOptions[0].textContent;
-  if (!confirm([target+'のベルに配信しますか？',title,body].join('\n\n'))) return;
+  find('destination').textContent = '配信先　' + target;
+  find('subject').textContent = title;
+  find('message').textContent = body;
+  form.hidden = true;
+  find('review').hidden = false;
+  find('edit').onclick = edit;
+  find('send').onclick = () => send({title,body,audienceScope:all?'all_individuals':'enterprise',enterpriseId:all?null:audience.value,status:'draft'});
+};
+function edit() {
+  find('review').hidden = true;
+  form.hidden = false;
+}
+async function send(payload) {
+  if (fields.disabled || find('review').hidden) return;
+  find('send').disabled = find('edit').disabled = true;
   fields.disabled = true;
   try {
-    const payload = {title,body,audienceScope:all?'all_individuals':'enterprise',enterpriseId:all?null:audience.value,status:'draft'};
+
     const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(payload)));
     const key = pendingKey + ':' + Array.from(new Uint8Array(digest)).join('-');
     const clientRequestId = sessionStorage.getItem(key) || crypto.randomUUID();
@@ -53,12 +67,13 @@ form.onsubmit = async event => {
     if (published.status !== 'published') throw Error();
     sessionStorage.removeItem(key);
     form.reset();
+    edit();
     status.textContent = '公開しました。';
     try { await history(); } catch { status.textContent += ' 履歴は再読み込みしてください。'; }
   } catch {
     status.textContent = '公開結果を確認できません。履歴と追加認証を確認してください。';
     await history().catch(()=>{});
-  } finally { fields.disabled = false; }
+  } finally { fields.disabled = find('send').disabled = find('edit').disabled = false; }
 };
 try {
   const cfg = validateConfig(await (await fetch('../config.json',{cache:'no-store'})).json(),new URL('../',location.href).href);

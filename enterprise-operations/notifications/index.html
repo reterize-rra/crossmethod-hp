@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://uxsdddejthdpoxghuzca.supabase.co; base-uri 'none'; form-action 'none'">
 <title>通知配信｜管理サイト</title><link rel="stylesheet" href="../style.css">
-<script defer src="../vendor/supabase.js"></script><script type="module" src="notifications.mjs"></script>
-</head><body><main><a href="../">‹ 管理サイト</a><h1>通知配信</h1>
+<script defer src="../vendor/supabase.js"></script><script type="module" src="notifications.mjs?v=2"></script>
+<link rel="stylesheet" href="notifications.css"></head><body><main><a href="../">‹ 管理サイト</a><h1>通知配信</h1>
 <form><fieldset disabled>
 <label>配信先<select required id="audience"><option value="">選択してください</option></select></label>
 <button type="button" id="template">ひな形を使う</button>
@@ -13,6 +13,8 @@
 <label>本文<textarea id="body" required maxlength="8000" rows="8"></textarea></label>
 <button>内容を確認</button>
 </fieldset></form>
+<section id="review" hidden><h2 id="destination"></h2><h3 id="subject"></h3><p id="message"></p>
+<button id="edit">修正する</button> <button id="send">この内容で配信する</button></section>
 <p role="status" id="status"></p>
 <h2>配信履歴</h2><div id="history"></div>
 </main></body></html>
