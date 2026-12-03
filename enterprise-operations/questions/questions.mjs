@@ -1,0 +1,60 @@
+import {validateConfig} from '../config-policy.mjs';
+
+const byId = id => document.getElementById(id);
+const list = byId('questions'), prompt = byId('prompt'), status = byId('status');
+let client, current, versionId, cursor;
+function busy(value) {
+  list.disabled = value || !list.length;
+  prompt.disabled = byId('save').disabled = value || !current;
+  byId('refresh').disabled = byId('more').disabled = value;
+}
+async function run(action) {
+  busy(true);
+  try { await action(); }
+  catch { status.textContent = '取得・保存を確認できませんでした。再読み込みしてください。'; }
+  finally { busy(false); }
+}
+async function call(name, body) {
+  const {data,error} = await client.functions.invoke(name,{body});
+  if (error || !data?.success) throw Error();
+  return data;
+}
+function show(row) {
+  current = row;
+  prompt.value = row.prompt;
+  list.selectedOptions[0].textContent = row.prompt;
+  status.textContent = row.publicationStatus === 'pending' ? '採点準備中（旧版を配布中）' : '配布中';
+}
+async function read() {
+  current = null;
+  prompt.value = '';
+  const {result} = await call('operator-management-master',{kind:'questions',action:'read',input:{id:list.value,versionId}});
+  show(result);
+}
+async function page() {
+  const {master} = await call('operator-master',{kind:'questions',cursor});
+  versionId = master.versionId;
+  for (const item of master.items) list.add(new Option(item.prompt,item.id));
+  cursor = master.nextCursor;
+  byId('more').hidden = !cursor;
+  if (!current && list.length) await read();
+  if (!list.length) status.textContent = '設問はありません。';
+}
+list.onchange = () => run(read);
+byId('refresh').onclick = () => run(list.length ? read : page);
+byId('more').onclick = () => run(page);
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  if (!current || byId('save').disabled) return;
+  const input = {id:current.id,versionId,revision:current.revision,choices:current.choices,prompt:prompt.value.trim(),requestId:crypto.randomUUID()};
+  run(async () => {
+    const {result} = await call('operator-management-master',{kind:'questions',action:'save',input});
+    show(result);
+  });
+};
+await run(async () => {
+  const cfg = validateConfig(await (await fetch('../config.json',{cache:'no-store'})).json(),new URL('../',location.href).href);
+  client = globalThis.supabase.createClient(cfg.supabaseUrl,cfg.anonKey,{auth:{storage:sessionStorage,storageKey:'enterprise-operations-auth-v1',detectSessionInUrl:false}});
+  cursor = null;
+  await page();
+});

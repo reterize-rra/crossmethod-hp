@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>設問マスター｜管理サイト</title><link rel="stylesheet" href="../style.css"><script defer src="../vendor/supabase.js"></script><script type="module" src="questions.mjs"></script></head>
+<body><main><a href="../">‹ 管理サイト</a><h1>設問マスター</h1>
+<label>設問<select id="questions" disabled></select></label><button type="button" id="more" hidden>続きを読み込む</button>
+<form><label>設問文<textarea id="prompt" required maxlength="2000" rows="4" disabled></textarea></label>
+<p id="status" role="status"></p><button id="save" disabled>変更を保存</button> <button type="button" id="refresh">再読み込み</button></form>
+</main></body></html>
