@@ -32,17 +32,51 @@ async function load(){
   }
   if(!data.reports.length)list.textContent='発行履歴はありません。';
 }
+const issue=form.querySelector('[type=submit]'), approve=form.querySelector('#approve'),
+ refresh=form.querySelector('#refresh'), preview=form.querySelector('#preview'), yearField=form.elements.year;
+let revision;
+function clearReview(){
+ revision=null;issue.disabled=true;approve.hidden=true;preview.replaceChildren();
+}
+yearField.oninput=clearReview;
+refresh.onclick=()=>review();
+approve.onclick=()=>{
+ if(revision && confirm(yearField.value+'年度の集計内容を承認しますか？'))review(revision);
+};
+async function review(expected=null){
+ clearReview();
+ if(!yearField.reportValidity())return;
+ yearField.disabled=refresh.disabled=true;
+ try{
+  const {data,error}=await client.rpc('operator_annual_review',{y:Number(yearField.value),expected});
+  if(error||!data?.revision||!Array.isArray(data.rows))throw Error();
+  const heading=document.createElement('h2');
+  preview.append(heading);
+  if(!data.rows.length){heading.textContent='公開できる集計はありません';return;}
+  heading.textContent=data.approved?'承認済み':'下書き';
+  for(const row of data.rows){
+   const card=document.createElement('article'),title=document.createElement('strong'),value=document.createElement('p');
+   const unit=row.unit==='meter'?'%':'点';
+   const axes={gender:'性別',age:'年代',region:'地域',industry:'業種',worktype:'働き方',size:'企業規模',region_age_gender:'地域・年代・性別'};
+   title.textContent=[axes[row.axis]??row.axis,row.category,row.title].join(' ／ ');
+   value.textContent=row.result+unit+'　'+row.n+'人　前年度 '+(row.previous_result==null?'ー':row.previous_result+unit);
+   card.append(title,value);preview.append(card);
+  }
+  revision=data.revision;approve.hidden=data.approved;issue.disabled=!data.approved;
+ }catch{preview.textContent='集計を再確認してください。承認・発行は保留中です。';}
+ finally{yearField.disabled=refresh.disabled=false;}
+}
 form.onsubmit=async event=>{
   event.preventDefault();
-  const field=form.elements.year, submit=form.querySelector('button');
+  const field=form.elements.year, submit=issue;
   if(submit.disabled)return;
   const year=Number(field.value),key='annual-report:'+identity+':'+year;
   const requestId=sessionStorage.getItem(key)??crypto.randomUUID();
-  sessionStorage.setItem(key,requestId);submit.disabled=true;field.disabled=true;status.textContent='PDFを作成中…';
+  sessionStorage.setItem(key,requestId);refresh.disabled=true;submit.disabled=true;field.disabled=true;status.textContent='PDFを作成中…';
   try{
     await call('juniku-annual-report',{year,requestId});
     await load();sessionStorage.removeItem(key);status.textContent='PDFを発行しました。';
-  }catch{warn();}finally{submit.disabled=false;field.disabled=false;}
+  }catch{warn();}finally{refresh.disabled=false;field.disabled=false;await review();}
 };
 try{
   const cfg=validateConfig(await(await fetch('../config.json',{cache:'no-store'})).json(),new URL('../',location.href).href);
@@ -51,5 +85,5 @@ try{
   const user=await client.auth.getUser();if(!user.data.user)throw Error();identity=user.data.user.id;
   const [year,month]=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit'}).format(new Date()).split('-').map(Number);
   form.elements.year.value=form.elements.year.max=String(year-(month<4?1:0));
-  await load();
+  await load();await review();
 }catch{warn();}
