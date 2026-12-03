@@ -61,3 +61,49 @@ await run(async () => {
   cursor = null;
   await page();
 });
+
+const team = byId('team');
+const scenes = byId('scenes');
+const sceneTitles = {
+  first_reassurance:'最初の安心感', listening:'話を聞く', explanation:'説明',
+  safety:'安全', hospitality:'おもてなし', journey:'利用の流れ',
+  value:'価値', continuity:'継続'
+};
+let readNumber = 0;
+team.ontoggle = async () => {
+  const request = ++readNumber;
+  scenes.replaceChildren();
+  if (!team.open) return;
+  scenes.textContent = '読み込み中…';
+  try {
+    const {data,error} = await client.rpc('operator_scenario_catalog');
+    if (request !== readNumber) return;
+    if (error || !Array.isArray(data)) throw Error();
+    const groups = new Map();
+    for (const row of data) {
+      const key = row.engine_version + '/' + row.experience_id;
+      if (!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(row);
+    }
+    const fragment = document.createDocumentFragment();
+    for (const rows of groups.values()) {
+      const {experience_id,engine_version} = rows[0];
+      const section = document.createElement('details');
+      const title = document.createElement('summary');
+      title.textContent = (sceneTitles[experience_id] ?? experience_id) + '（' + rows.length + '件）';
+      const version = document.createElement('small');
+      version.textContent = engine_version;
+      const items = document.createElement('ol');
+      for (const row of rows) {
+        const item = document.createElement('li');
+        item.textContent = row.prompt;
+        items.append(item);
+      }
+      section.append(title,version,items);
+      fragment.append(section);
+    }
+    scenes.replaceChildren(data.length ? fragment : '登録された場面はありません。');
+  } catch {
+    if (request === readNumber) scenes.textContent = '場面を取得できませんでした。閉じて開き直してください。';
+  }
+};
