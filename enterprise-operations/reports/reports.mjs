@@ -23,7 +23,7 @@ async function load(){
           const doc=await call('operator-admin-query',{action:'administrativeReport',requestId:report.requestId});
           const url=new URL(doc.signedUrl);
           if(doc.requestId!==report.requestId || url.origin!==project || !url.pathname.startsWith('/storage/v1/object/sign/administrative-reports/'))throw Error();
-          location.assign(url.href);
+          await showReport(url,report.fiscalYear);
         }catch{warn();}finally{link.disabled=false;}
       };
       row.append('　',link);
@@ -87,3 +87,55 @@ try{
   form.elements.year.value=form.elements.year.max=String(year-(month<4?1:0));
   await load();await review();
 }catch{warn();}
+
+let closeReader=()=>{};
+async function showReport(url,year){
+ closeReader();
+ const panel=document.querySelector('#reader'), abort=new AbortController();
+ let blobUrl,task,closed=false;
+ const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;};
+ closeReader=()=>{
+  closed=true;abort.abort();task?.destroy();
+  if(blobUrl)URL.revokeObjectURL(blobUrl);
+  panel.replaceChildren();panel.hidden=true;
+ };
+ const note=document.createElement('p'),save=document.createElement('a'),canvas=document.createElement('canvas');
+ const prev=button('前へ',()=>draw(page-1)),next=button('次へ',()=>draw(page+1));
+ let pdf,page=1;
+ prev.hidden=next.hidden=save.hidden=true;
+ canvas.hidden=true;canvas.style.width='100%';canvas.style.height='auto';
+ note.setAttribute('role','status');note.textContent='PDFを読み込んでいます…';
+ panel.replaceChildren(button('閉じる',closeReader),'　',save,note,prev,next,canvas);
+ panel.hidden=false;panel.scrollIntoView({block:'start'});
+ try{
+  const res=await fetch(url,{signal:abort.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!res.ok)throw Error();
+  const data=new Uint8Array(await res.arrayBuffer());
+  if(closed)return;
+  if(String.fromCharCode(...data.slice(0,5))!=='%PDF-')throw Error();
+  blobUrl=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
+  save.href=blobUrl;save.download=year+'年度_匿名集計報告書.pdf';save.textContent='PDFを保存';save.hidden=false;
+  const lib=await import('./pdfjs/pdf.min.mjs');
+  if(closed)return;
+  lib.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.min.mjs',import.meta.url).href;
+  task=lib.getDocument({data,isEvalSupported:false});
+  pdf=await task.promise;
+  if(!closed)await draw(1);
+ }catch{
+  if(!closed)note.textContent=blobUrl?'プレビューを表示できません。PDFを保存して開いてください。':'PDFを取得できませんでした。発行履歴から開き直してください。';
+ }
+ async function draw(n){
+  prev.disabled=next.disabled=true;
+  try{
+   const sheet=await pdf.getPage(n);
+   if(closed)return;
+   const viewport=sheet.getViewport({scale:1440/sheet.getViewport({scale:1}).width});
+   canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+   await sheet.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+   page=n;canvas.hidden=false;note.textContent=n+' / '+pdf.numPages+' ページ';
+   prev.hidden=next.hidden=pdf.numPages===1;
+   prev.disabled=n===1;next.disabled=n===pdf.numPages;
+  }catch{canvas.hidden=true;note.textContent='PDFを保存して開いてください。';}
+ }
+}
+window.addEventListener('pagehide',()=>closeReader());
