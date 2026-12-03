@@ -2,6 +2,9 @@ import {validateConfig} from '../config-policy.mjs';
 
 const byId = id => document.getElementById(id);
 const list = byId('questions'), prompt = byId('prompt'), status = byId('status');
+const testMode = new URLSearchParams(location.search).get('mode') === 'check';
+const testVersion = '12c5821a-d0f8-47fd-9488-eb4a9b33afd7';
+if (testMode) document.querySelector('h1').textContent = '設問マスター（動作確認用）';
 let client, current, versionId, cursor;
 function busy(value) {
   list.disabled = value || !list.length;
@@ -23,7 +26,7 @@ function show(row) {
   current = row;
   prompt.value = row.prompt;
   list.selectedOptions[0].textContent = row.prompt;
-  status.textContent = row.publicationStatus === 'pending' ? '採点準備中（旧版を配布中）' : '配布中';
+  status.textContent = testMode ? (row.publicationStatus === 'pending' ? '採点準備中' : '適用済み（第' + row.revision + '版）') : row.publicationStatus === 'pending' ? '採点準備中（旧版を配布中）' : '配布中';
 }
 async function read() {
   current = null;
@@ -32,7 +35,7 @@ async function read() {
   show(result);
 }
 async function page() {
-  const {master} = await call('operator-master',{kind:'questions',cursor});
+  const {master} = await call('operator-master',{kind:'questions',cursor,...(testMode ? {versionId:testVersion} : {})});
   versionId = master.versionId;
   for (const item of master.items) list.add(new Option(item.prompt,item.id));
   cursor = master.nextCursor;
