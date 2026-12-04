@@ -39,11 +39,22 @@ function slots(){
 function login(){
  panel.replaceChildren();element('h2','主催者ログイン');
  const mail=field('審査用メールアドレス','email'),pass=field('パスワード','password');pass.autocomplete='current-password';
- button('ログイン',async()=>{
- const r=await fetch(base+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:publicKey,'Content-Type':'application/json'},body:JSON.stringify({email:mail.value.trim(),password:pass.value})});
- pass.value='';if(!r.ok)throw Error('メールアドレスとパスワードを確認してください。');
- bearer=(await r.json()).access_token;sessionStorage.setItem(key,bearer);await host();
+ mail.autocomplete='username';mail.autocapitalize='none';mail.spellcheck=false;
+ element('p','Zoom審査専用です。Use the JUN-IKU review account supplied in the testing notes. Sign in to Zoom only on the Zoom authorization page.');
+ button('ログイン / Sign in',async()=>{
+ const email=mail.value.trim();
+ if(!email||!mail.checkValidity()||!pass.value)throw Error('メールとパスワードを入力してください。Enter your review email and password.');
+ let r;
+ try{
+  r=await fetch(base+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:publicKey,'Content-Type':'application/json'},body:JSON.stringify({email,password:pass.value})});
+ }catch{throw Error('通信できません。Check your network and try again.');}
+ const data=await r.json().catch(()=>null);
+ if(r.status===429)throw Error('時間を置いてください。Too many attempts. Please wait before retrying.');
+ if(data?.error_code==='invalid_credentials')throw Error('審査用の登録情報をご確認ください。Check the latest JUN-IKU testing notes. If sign-in still fails, contact us rather than retrying.');
+ if(!r.ok||!data?.access_token)throw Error('ログインを完了できません。Please report the time and status '+r.status+' to support. Do not send passwords.');
+ pass.value='';bearer=data.access_token;sessionStorage.setItem(key,bearer);await host();
  });
+ pass.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)panel.querySelector('button')?.click();});
 }
 async function host(){
  if(!bearer){login();return;}
