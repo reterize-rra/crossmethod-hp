@@ -1,3 +1,4 @@
+import {documentButtons,closeDocument} from './documents.mjs';
 import {refreshDashboard} from './dashboard.mjs';
 import {monthlyUsage,usageAssignment} from './owner-usage.mjs';
 import {companyReports} from './company-reports.mjs';
@@ -22,7 +23,7 @@ const viewActions = {
 let activeView='companies';
 const pages={company:0,bill:0};
 const normalize=value=>String(value??'').normalize('NFKC').trim().toLocaleLowerCase();
-function showView(view) {
+function showView(view) {closeDocument();
  activeView=view;
  feePanel.reset();
  el('fee-panel').hidden=view!=='fees';
@@ -135,7 +136,7 @@ function records() {
  }
  if (!matches.length) list.append(node('p','該当する企業はありません。'));
 }
-function renderBills(){
+function renderBills(){closeDocument();
  const query=el('bill-search').value.trim().toLocaleLowerCase();
  const status=el('bill-status').value;
  const ledger=el('bill-records');ledger.replaceChildren();
@@ -161,7 +162,7 @@ function renderBills(){
      };
      detail.append(button);
    }
-   ledger.append(detail);
+   documentButtons(detail,bill,client,project,()=>viewReady&&activeView==='billing');ledger.append(detail);
  }
  if(!ledger.childElementCount)ledger.append(node('p','該当する請求はありません。'));
 }
@@ -237,7 +238,7 @@ function fields(){el('fields').replaceChildren();el('confirm').checked=false;con
  if(action==='issueBilling'){preferredMethod();el('field-billingMonthId').onchange=preferredMethod;}
  if(action==='createEnterprise')el('field-paymentMethod').selectedIndex=-1;
 }
-function clearSensitiveView(){
+function clearSensitiveView(){closeDocument();
  el('dashboard').replaceChildren();feePanel.reset();viewReady=false;el('bill-search').value='';el('bill-status').value='';el('bill-records').replaceChildren();el('records').replaceChildren();el('fields').replaceChildren();el('result').replaceChildren();
  el('confirm').checked=false;el('submit').disabled=true;el('action').disabled=true;
  el('pending-result').textContent='';el('resolve-confirm').checked=false;el('resolve-pending').disabled=true;
@@ -260,7 +261,7 @@ async function refresh(){
   throw error;
  }
 }
-async function sessionChanged(session){const id=session?.user?.id||null,token=session?.access_token||null;if(id&&id===sessionIdentity&&token===sessionToken&&!el('operations').hidden)return;if(id!==sessionIdentity){
+async function sessionChanged(session){closeDocument();const id=session?.user?.id||null,token=session?.access_token||null;if(id&&id===sessionIdentity&&token===sessionToken&&!el('operations').hidden)return;if(id!==sessionIdentity){
    pages.company=0;pages.bill=0;
    for(const key of ['company-search','company-status','bill-search','bill-status'])el(key).value='';
    showView('companies');
