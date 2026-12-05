@@ -90,7 +90,12 @@ export function documentButtons(host,bill,client,project,current){
       alternate.disabled=false;
      }
     };
-    box.replaceChildren(save,close,alternate,frame);
+    const payment=document.createElement('strong');
+    payment.textContent=bill.status==='paid'?'台帳上は入金済みです。':'台帳上は未入金です。';
+    const note=document.createElement('p');
+    note.append(payment);
+    if(kind==='invoice'&&bill.status==='paid')note.append(' 請求書の「未入金」は発行時点の表示です。再度のお支払いは不要です。');
+    box.replaceChildren(note,save,close,alternate,frame);
     alternate.click();
     box.scrollIntoView({block:'nearest'});
    }catch{if(valid())box.textContent='PDFを開けませんでした。台帳を更新してもう一度お試しください。'}

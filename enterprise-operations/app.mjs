@@ -1,4 +1,4 @@
-import {documentButtons,closeDocument} from './documents.mjs';
+import {documentButtons,closeDocument} from './documents.mjs?v=status1';
 import {refreshDashboard} from './dashboard.mjs';
 import {monthlyUsage,usageAssignment} from './owner-usage.mjs';
 import {companyReports} from './company-reports.mjs';
