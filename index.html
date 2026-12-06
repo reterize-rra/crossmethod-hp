@@ -246,10 +246,72 @@
     color: #211032; box-shadow: 0 0 22px #c391fb50;
   }
   #field-topics .field-topic[data-topic="mimamori"] {
-    --accent: #ffcadf; --accent-hover: #ffe0ed;
-    background: linear-gradient(135deg, #5c2c47ed, #301a34ef);
-    border-color: #ffcadf70; border-top-color: var(--accent);
+    --accent: #ffd3a8; --accent-hover: #ffebd4;
+    background: radial-gradient(ellipse at 92% 1%, #623d4c, transparent 57%),
+                linear-gradient(145deg, #233048, #151d30 73%);
+    border-color: #e7b99668; border-top-color: var(--accent);
+    color: #fff6e7;
   }
+  #field-topics [data-topic="mimamori"] .mimamori-card-brand {
+    display: flex; align-items: center; gap: .4em;
+    color: #fff2de; font: 800 clamp(1.55rem, 3vw, 2.3rem)/1.15 system-ui, sans-serif;
+    letter-spacing: -.055em;
+  }
+  #field-topics .mimamori-card-heart {
+    display: grid; place-items: center; width: 1.65em; height: 1.65em;
+    border-radius: 40%; background: #fae2ed; color: #b63369;
+    font: 800 .74em/1 system-ui, sans-serif; transform: rotate(-8deg);
+  }
+  #field-topics .mimamori-card-word { white-space: nowrap; }
+  #field-topics .mimamori-card-word span:nth-child(1) { color: #a2dfcd; }
+  #field-topics .mimamori-card-word span:nth-child(2) { color: #ed97b7; }
+  #field-topics .mimamori-card-word span:nth-child(3) { color: #f3a18e; }
+  #field-topics .mimamori-card-word span:nth-child(4) { color: #f8d887; }
+  #field-topics .mimamori-card-word span:nth-child(5) { color: #b2d3a3; }
+  #field-topics .mimamori-card-word span:nth-child(6) { color: #baa8e9; }
+  #field-topics .mimamori-card-word span:nth-child(7) { color: #9fbdef; }
+  #field-topics .mimamori-card-word span:nth-child(8) { color: #ec9cbc; }
+  #field-topics .mimamori-card-scene {
+    position: relative; isolation: isolate; overflow: hidden; align-self: stretch;
+    height: clamp(68px, 9vw, 95px); margin: 0 0 16px; border-radius: 12px;
+    background: radial-gradient(ellipse at 76% 6%, #8d565d 0, transparent 55%), #253047;
+  }
+  #field-topics .mimamori-card-scene::after {
+    content: ""; position: absolute; z-index: -1; inset: auto -8% -41% -8%;
+    height: 78%; border-radius: 50% 50% 0 0; background: #161f33;
+    transform: rotate(-4deg);
+  }
+  #field-topics .mimamori-card-moon {
+    position: absolute; top: 13%; right: 16%; width: 23px; aspect-ratio: 1;
+    border-radius: 50%; background: #f8d8af; box-shadow: 0 0 22px #f6c49570;
+  }
+  #field-topics .mimamori-card-path {
+    position: absolute; top: 30%; left: 28%; right: 28%; height: 42%;
+    border-top: 2px dashed #ffd3a894; border-radius: 50%;
+  }
+  #field-topics .mimamori-card-home {
+    position: absolute; bottom: 19%; left: 24%; width: 33px; height: 21px;
+    border-radius: 2px 2px 4px 4px; background: #c49273;
+  }
+  #field-topics .mimamori-card-home::before {
+    content: ""; position: absolute; bottom: 100%; left: -4px; right: -4px;
+    border-bottom: 15px solid #daad9d; border-left: 21px solid transparent;
+    border-right: 20px solid transparent;
+  }
+  #field-topics .mimamori-card-home::after {
+    content: ""; position: absolute; width: 11px; height: 9px; inset: 6px auto auto 11px;
+    border-radius: 2px; background: #ffe2a3; box-shadow: 0 0 11px #ffce78b3;
+  }
+  #field-topics .mimamori-card-home:last-child {
+    right: 25%; left: auto; bottom: 16%; background: #a57975;
+  }
+  #field-topics .field-topic[data-topic="mimamori"] p.mimamori-card-message {
+    margin-bottom: 8px; color: #fff2de; text-wrap: balance;
+    font: 700 clamp(1.13rem, 2.35vw, 1.48rem)/1.5 var(--serif);
+  }
+  #field-topics .mimamori-card-message span,
+  #field-topics .mimamori-card-copy span { display: inline-block; max-width: 100%; }
+  #field-topics [data-topic="mimamori"] a { border-radius: 100px; }
   #field-topics .category { margin: 0 0 8px; color: var(--accent); font-size: .89rem; letter-spacing: .09em; }
   #field-topics .field-topic h3 { margin: 0 0 14px; font: 500 clamp(2.15rem, 4vw, 3.25rem)/1.15 var(--serif); }
   #field-topics .field-topic p:not(.category) {
@@ -606,9 +668,14 @@
       </article>
       <article class="field-topic" data-topic="mimamori">
         <p class="category field-topic-category">家族の見守り</p>
-        <h3>MIMAMORI</h3>
-        <p>見守られる人がQRコードから回答すると、ご家族にメールが届きます。回答がなかったときも通知が届くので、離れて暮らす家族の様子を確認できます。</p>
-        <a href="/mimamori/index.html">MIMAMORIを詳しく見る <span aria-hidden="true">→</span></a>
+        <h3 class="mimamori-card-brand" aria-label="MIMAMORI"><span class="mimamori-card-heart" aria-hidden="true">♥</span><span class="mimamori-card-word" aria-hidden="true"><span>M</span><span>I</span><span>M</span><span>A</span><span>M</span><span>O</span><span>R</span><span>I</span></span></h3>
+        <div class="mimamori-card-scene" aria-hidden="true">
+          <span class="mimamori-card-moon"></span><span class="mimamori-card-path"></span>
+          <span class="mimamori-card-home"></span><span class="mimamori-card-home"></span>
+        </div>
+        <p class="mimamori-card-message"><span>「ただいま」も、</span><span>「元気だよ」も。</span></p>
+        <p class="mimamori-card-copy"><span>お子さまの帰宅も、</span><span>離れて暮らすご家族の安否も。</span><span>ご本人のひと押しがメールで届き、</span><span>回答がないときもお知らせします。</span></p>
+        <a href="/mimamori/index.html" aria-label="MIMAMORIを詳しく見る">特設ページを見る <span aria-hidden="true">→</span></a>
       </article>
       </div>
     </div>
