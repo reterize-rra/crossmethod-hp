@@ -184,6 +184,22 @@ p,dd{text-wrap:pretty;text-wrap:balance}
   .places{gap:10%}
   .place b{font-size:.78rem}
 }
+.start-action{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.actions:has(>.brochure-button){gap:10px}
+.brochure-button{color:#25594e;background:#f4faf5;border:1px solid #649381;white-space:nowrap}
+.brochure-button:hover{background:#e1efe7;filter:none}
+.brochure-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.hero-copy .brochure-button,.lead .brochure-button,.closing .brochure-button{color:#fff1e5;background:#ffffff0e;border-color:#fff1e5a6}
+.hero-copy .brochure-button:hover,.lead .brochure-button:hover,.closing .brochure-button:hover{background:#ffffff24}
+.hero-copy .start-button{width:auto;min-width:min(100%,220px)}
+.hero-copy .brochure-button{min-height:66px}
+@media(max-width:540px){
+  .start-action,.actions:has(>.brochure-button){gap:8px}
+  .start-action>.start-button,.actions>.start-button,.brochure-button{min-width:0;padding-inline:11px;font-size:.875rem}
+  .hero-copy .start-button,.hero-copy .brochure-button{min-width:0;min-height:56px;padding-inline:11px}
+  .hero-copy .start-button{flex:1}
+  .hero-copy .brochure-button{flex:1}
+}
 </style>
 </head>
 <body>
@@ -192,7 +208,7 @@ p,dd{text-wrap:pretty;text-wrap:balance}
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
 <div class="bound hero-grid">
-<div class="hero-copy"><h1 id="hero-title"><strong>「ただいま」も、</strong><strong>「元気だよ」も。</strong></h1><p>学校から帰ったお子さまも、<span class="type-phrase">離れて暮らすご家族も。</span>ご本人のひと押しがメールで届く、家族のための見守りサービスです。</p><div class="actions"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a></div></div>
+<div class="hero-copy"><h1 id="hero-title"><strong>「ただいま」も、</strong><strong>「元気だよ」も。</strong></h1><p>学校から帰ったお子さまも、<span class="type-phrase">離れて暮らすご家族も。</span>ご本人のひと押しがメールで届く、家族のための見守りサービスです。</p><div class="actions"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a><a class="pill brochure-button" href="./MIMAMORI.pdf" type="application/pdf" target="_blank" rel="noopener">パンフレットを印刷</a></div></div>
 <div class="scene" data-phase="ready" aria-label="見守り通知の体験">
 <div class="moon" aria-hidden="true"></div><div class="hill" aria-hidden="true"></div><div class="ground" aria-hidden="true"></div><span class="star s1" aria-hidden="true"></span><span class="star s2" aria-hidden="true"></span><span class="star s3" aria-hidden="true"></span><span class="star s4" aria-hidden="true"></span>
 <div class="places"><div class="place"><div class="house home1" aria-hidden="true"><span class="window"></span></div><b id="scene-origin">見守られるご本人</b></div><div class="place"><div class="house home2" aria-hidden="true"><span class="window"></span></div><b>離れた場所の家族</b></div><div class="path" aria-hidden="true"><span class="spark"></span></div></div>
@@ -200,7 +216,7 @@ p,dd{text-wrap:pretty;text-wrap:balance}
 <div class="scene-controls"><div class="demo-buttons"><button class="pill" id="send" data-demo="arrival" type="button">「ただいま」を届ける</button><button class="pill" data-demo="well" type="button">「元気だよ」を届ける</button></div><p id="scene-status" role="status">どちらかのボタンで、家族に届く通知を体験できます。</p></div>
 </div></div>
 </section>
-<section class="lead"><div class="bound"><h2><span class="type-phrase">忙しい日も、</span><span class="type-phrase">離れていても、</span><br><span class="type-phrase">家族の様子が</span><span class="type-phrase">わかる。</span></h2><p>帰宅の報告も、今日の調子も、届いたメールで確認できます。いつもの時間に回答がなければ、家族が連絡を取るきっかけになります。</p><div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="lead"><div class="bound"><h2><span class="type-phrase">忙しい日も、</span><span class="type-phrase">離れていても、</span><br><span class="type-phrase">家族の様子が</span><span class="type-phrase">わかる。</span></h2><p>帰宅の報告も、今日の調子も、届いたメールで確認できます。いつもの時間に回答がなければ、家族が連絡を取るきっかけになります。</p><div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a><a class="pill brochure-button" href="./MIMAMORI.pdf" type="application/pdf" target="_blank" rel="noopener">パンフレットを印刷</a></div></div></section>
 <section class="story bound" id="stories" aria-labelledby="stories-title">
 <div class="story-header"><h2 class="section-title" id="stories-title">暮らしのなかの<br>３つの見守り</h2><p>ご本人は、いつもの端末で専用画面を開いて操作します。家族は届いたお知らせを、自分のスマホで確認できます。</p></div>
 <div class="story-list">
@@ -217,7 +233,7 @@ p,dd{text-wrap:pretty;text-wrap:balance}
 <div class="story-copy"><h3 id="story-missed-title">回答がないとき</h3><p class="story-headline">いつもの時間に届かない。<br><span class="type-phrase">そのとき、</span><span class="type-phrase">家族へお知らせ。</span></p><p>決めておいた時間までに回答がないと、ご家族へメールが届きます。電話などで様子を確認し、その結果をお知らせメールから記録できます。</p><p class="story-note">再通知の設定もできます。予定のある日や時間帯は通知を休めます。</p></div>
 </article>
 </div>
-<div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a></div></section>
+<div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a><a class="pill brochure-button" href="./MIMAMORI.pdf" type="application/pdf" target="_blank" rel="noopener">パンフレットを印刷</a></div></section>
 <section class="customize" id="customize" aria-labelledby="custom-title"><div class="bound">
 <div class="story-header"><h2 class="section-title" id="custom-title">見守り方は、<br><span class="type-phrase">家族ごとに</span><span class="type-phrase">決められる。</span></h2><p>学校と習い事で帰宅時間が違う。朝が得意な人も、夕方に落ち着く人もいる。MIMAMORIは、見守る方の生活に合わせて、時間も、聞くことも、画面も設定できます。</p></div>
 <div class="schedule">
@@ -232,10 +248,10 @@ p,dd{text-wrap:pretty;text-wrap:balance}
  <div><dt><span class="type-phrase">通知を休む</span><span class="type-phrase">日・時間</span></dt><dd>旅行や通院、家族がそばにいる日は、カレンダーで終日または時間帯を指定して通知を休めます。</dd></div>
  <div><dt>知らせる家族</dt><dd>通知先は複数登録できます。離れて暮らすきょうだいにも、日々のお知らせを共有できます。</dd></div>
 </dl>
-<div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a></div></div></section>
+<div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a><a class="pill brochure-button" href="./MIMAMORI.pdf" type="application/pdf" target="_blank" rel="noopener">パンフレットを印刷</a></div></div></section>
 <section class="how" id="how"><div class="bound how-grid"><div><h2 class="section-title">家族のペースで、<br>はじめられます。</h2><p>専用アプリのインストールは不要です。旅行や外出の日は、カレンダーで通知を休めます。</p></div>
 <ol class="steps"><li><div><h3>家族が見守りの予定を決める</h3><p>見守る方ごとに、通知を受け取るご家族や、確認する曜日・時間を登録します。</p></div></li><li><div><h3>ご本人が専用QRやリンクを開く</h3><p>帰宅ボタンを押したり、設定された質問に答えたりします。専用リンクを端末のホーム画面にも置けます。</p></div></li><li><div><h3>家族がメールで様子を確認する</h3><p>帰宅・回答・未回答のお知らせが届きます。確認の結果は通知メールから記録でき、過去の通知は家族管理の受信箱から見返せます。</p></div></li></ol>
-</div><div class="bound"><div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a></div></div></section>
+</div><div class="bound"><div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a><a class="pill brochure-button" href="./MIMAMORI.pdf" type="application/pdf" target="_blank" rel="noopener">パンフレットを印刷</a></div></div></section>
 <section class="professional" id="care" aria-labelledby="care-title"><div class="bound">
  <div class="care-header"><p class="care-audience">医療・介護・福祉の専門職の皆さまへ</p><h2 class="section-title" id="care-title">訪問で見えたことを、<br><span class="type-phrase">次の支援者と、</span><span class="type-phrase">遠方の家族へ。</span></h2><p>訪問看護、訪問介護、ケアマネジャーなど、関わる事業者が本人ごとの連絡ノートに記入できます。同意を得た関係者が経過を確認でき、離れて暮らすご家族も家族管理画面から読めます。</p></div>
  <div class="care-grid">
@@ -251,7 +267,7 @@ p,dd{text-wrap:pretty;text-wrap:balance}
    <div><h3>共有は本人の同意から</h3><p>ご家族が必要な同意を確認し、共有する支援者へ事業者用QRまたはURLと閲覧コードを渡します。</p></div>
   </div>
  </div>
-<div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a></div></div></section>
+<div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a><a class="pill brochure-button" href="./MIMAMORI.pdf" type="application/pdf" target="_blank" rel="noopener">パンフレットを印刷</a></div></div></section>
 <section class="price-section bound" id="price">
 <div class="price-grid"><div><h2 class="section-title">ご利用料金</h2><p class="fee">550円 <small>／月（税込）</small></p><p>見守る方1名につき</p></div><div class="price-copy"><p>初月分はお申し込み時にお支払いいただきます。月の途中からのご利用も月額料金は同じです。</p><p>翌月以降は毎月1日に当月分をお支払いいただきます。2名を見守る場合は月額1,100円（税込）です。</p></div></div>
 <div class="faq"><h2>よくあるご質問</h2>
@@ -259,8 +275,8 @@ p,dd{text-wrap:pretty;text-wrap:balance}
 <details><summary>旅行や帰宅時間が違う日はどうしますか？</summary><p>家族管理のカレンダーで、通知が不要な日や時間帯を設定できます。</p></details>
 <details><summary>回答が届かなかったときは、どうすればよいですか？</summary><p>届いたメールを確認し、必要に応じてご本人へ直接ご連絡ください。連絡した結果はメール内のリンクから記録できます。</p></details>
 <details><summary>支援者と日々の状況を共有できますか？</summary><p>ご本人の同意を確認したうえで連絡ノートを利用できます。閲覧に必要な情報は、ご家族から支援者へ共有します。</p></details>
-</div><div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a></div></section>
-<section class="closing"><div class="bound"><h2><span class="type-phrase">ご家族の見守りを</span><span class="type-phrase">はじめる</span></h2><div class="actions"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a><a class="pill secondary" href="https://mimamori.tsunagari-jp.com/#login">ご家族ログイン ↗</a></div></div></section>
+</div><div class="start-action"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a><a class="pill brochure-button" href="./MIMAMORI.pdf" type="application/pdf" target="_blank" rel="noopener">パンフレットを印刷</a></div></section>
+<section class="closing"><div class="bound"><h2><span class="type-phrase">ご家族の見守りを</span><span class="type-phrase">はじめる</span></h2><div class="actions"><a class="pill start-button" href="https://mimamori.tsunagari-jp.com/#register">今すぐ始める <span aria-hidden="true">↗</span></a><a class="pill brochure-button" href="./MIMAMORI.pdf" type="application/pdf" target="_blank" rel="noopener">パンフレットを印刷</a><a class="pill secondary" href="https://mimamori.tsunagari-jp.com/#login">ご家族ログイン ↗</a></div></div></section>
 </main>
 <footer class="footer"><div class="bound"><span>MIMAMORI運営局 ／ 合同会社TSUNAGARI</span><a href="#main">ページの先頭へ ↑</a></div></footer>
 <script>
