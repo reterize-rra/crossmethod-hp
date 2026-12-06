@@ -312,6 +312,9 @@
   #field-topics .mimamori-card-message span,
   #field-topics .mimamori-card-copy span { display: inline-block; max-width: 100%; }
   #field-topics [data-topic="mimamori"] a { border-radius: 100px; }
+  @media (max-width: 680px) {
+    #field-topics [data-topic="mimamori"] a { gap: 8px; padding-inline: 12px; font-size: .875rem; white-space: nowrap; }
+  }
   #field-topics .category { margin: 0 0 8px; color: var(--accent); font-size: .89rem; letter-spacing: .09em; }
   #field-topics .field-topic h3 { margin: 0 0 14px; font: 500 clamp(2.15rem, 4vw, 3.25rem)/1.15 var(--serif); }
   #field-topics .field-topic p:not(.category) {
@@ -675,7 +678,7 @@
         </div>
         <p class="mimamori-card-message"><span>「ただいま」も、</span><span>「元気だよ」も。</span></p>
         <p class="mimamori-card-copy"><span>お子さまの帰宅も、</span><span>離れて暮らすご家族の安否も。</span><span>ご本人のひと押しがメールで届き、</span><span>回答がないときもお知らせします。</span></p>
-        <a href="/mimamori/index.html" aria-label="MIMAMORIを詳しく見る">特設ページを見る <span aria-hidden="true">→</span></a>
+        <a href="/mimamori/index.html">MIMAMORIを詳しく見る <span aria-hidden="true">→</span></a>
       </article>
       </div>
     </div>
