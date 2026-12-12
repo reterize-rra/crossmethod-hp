@@ -1,3 +1,4 @@
+import {watchAccess} from './access-watch.mjs';
 import {documentButtons,closeDocument} from './documents.mjs?v=status1';
 import {refreshDashboard} from './dashboard.mjs';
 import {monthlyUsage,usageAssignment} from './owner-usage.mjs';
@@ -239,6 +240,9 @@ function fields(){el('fields').replaceChildren();el('confirm').checked=false;con
  if(action==='createEnterprise')el('field-paymentMethod').selectedIndex=-1;
 }
 function clearSensitiveView(){closeDocument();
+ pages.company=pages.bill=0;
+ for(const key of ['company','bill'])el(key+'-pages').replaceChildren();
+ el('company-search').value='';el('company-status').value='';
  el('dashboard').replaceChildren();feePanel.reset();viewReady=false;el('bill-search').value='';el('bill-status').value='';el('bill-records').replaceChildren();el('records').replaceChildren();el('fields').replaceChildren();el('result').replaceChildren();
  el('confirm').checked=false;el('submit').disabled=true;el('action').disabled=true;
  el('pending-result').textContent='';el('resolve-confirm').checked=false;el('resolve-pending').disabled=true;
@@ -256,7 +260,7 @@ async function refresh(){
   el('submit').disabled=ops.busy||ops.unknown;el('action').disabled=ops.busy||ops.unknown;
  }catch(error){
   if(g===generation&&error.code!=='stale_identity'){
-   clearSensitiveView();
+   if(error.code==='forbidden')closeRevokedLedger();else clearSensitiveView();
   }
   throw error;
  }
@@ -309,3 +313,18 @@ try{const r=await fetch('config.json',{cache:'no-store'});const cfg=validateConf
  const g=generation;el('submit').disabled=true;el('action').disabled=true;el('refresh').disabled=true;el('notice').textContent='送信中です…';try{const receipt=await ops.execute(body);if(g!==generation)return;el('notice').textContent='';el('result').dataset.view=activeView;el('result').hidden=false;el('result').replaceChildren(node('p','操作を受け付けました。最新の台帳を確認してください。'));const invitation=receipt?.initialAdministratorInvitation || (receipt?.inviteCode?receipt:null);if(invitation){const label=node('label','招待コード（担当者が確認済みの相手へ安全に案内）'),v=document.createElement('input');v.readOnly=true;v.value=invitation.inviteCode;label.append(v);el('result').append(label,node('p','外部メールは自動送信していません。招待の有効期限：'+invitation.expiresAt));}el('task').hidden=true;for(const button of choices)button.setAttribute('aria-expanded','false');requestId=crypto.randomUUID();await refresh();}catch(e){if(g===generation){if(['login_required','mfa_required','forbidden','invalid_response'].includes(e.code))clearSensitiveView();notify(e.code);}}finally{if(g===generation){el('submit').disabled=!viewReady||ops.busy||ops.unknown;el('action').disabled=!viewReady||ops.busy||ops.unknown;el('refresh').disabled=ops.busy;}}};
  el('logout').onclick=async()=>{if(ops.identity)sessionStorage.removeItem(selectionKey(ops.identity));await sessionChanged(null);try{await client.auth.signOut({scope:'local'});}finally{sessionStorage.removeItem('enterprise-operations-auth-v1');el('email').value='';el('password').value='';el('code').value='';el('factor').replaceChildren();}};
 }catch(e){notify(e.code);el('login-form').querySelector('button').disabled=true;}
+
+function closeRevokedLedger(){
+ ++generation;
+ ops.setIdentity(null);
+ clearSensitiveView();
+ el('seminar-link').textContent='セミナー申込';
+ el('operations').hidden=true;
+ el('task').hidden=true;
+ notify('forbidden');
+}
+watchAccess({
+ active:()=>viewReady && !el('operations').hidden ? generation : null,
+ read:signal=>client.functions.invoke('enterprise-registry',{body:{action:'enterprises',limit:1},signal}),
+ denied:closeRevokedLedger
+});
