@@ -79,3 +79,9 @@ main { max-width:1120px; }
 #dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.6rem;margin:1rem 0}
 #dashboard>*{padding:.85rem;border:1px solid #b9d5ce;border-radius:.8rem;background:#f2faf7;color:#174b43;font-weight:600}
 #dashboard strong{display:block;font-size:1.45rem;margin-top:.2rem}
+dialog.quarter-reader{width:min(94vw,860px);max-width:96vw;max-height:95dvh;padding:0;border:0;border-radius:14px;background:#edf3f1}
+.quarter-reader::backdrop{background:#102d30aa}
+.quarter-reader>div:first-child{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px;background:white}
+.quarter-reader>div:first-child button{width:auto;margin:0;padding:9px 13px}
+.quarter-reader>div:last-child{overflow:auto;max-height:74dvh}
+.quarter-reader canvas{display:block;width:100%;height:auto}
