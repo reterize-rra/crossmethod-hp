@@ -1,0 +1,4 @@
+.case-row{display:block;width:100%;text-align:left;background:#fff8e5;color:#442f12;border:1px solid #ad801d}
+.case-row[data-risk="red"]{background:#fff0f3;color:#7c173d;border-color:#c05272}
+textarea{display:block;box-sizing:border-box;width:100%;padding:.8rem;min-height:8rem;font:inherit}
+p{white-space:pre-wrap;overflow-wrap:anywhere}

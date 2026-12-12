@@ -1,0 +1,58 @@
+// Only the latest successful registry read may populate the counters.
+export function createCounts(panel, link, render) {
+  let revision = 0;
+  function clear() {
+    ++revision;
+    panel.replaceChildren();
+    link.textContent = 'セミナー申込';
+  }
+  async function load(client, background=false) {
+    if(background) ++revision; else clear();
+    const expected = revision;
+    const current = () => revision === expected;
+    async function read(name) {
+      try { return await client.rpc(name) || {error:true}; }
+      catch { return {error:true}; }
+    }
+    // Use the inbox count for both labels, even if the dashboard was read earlier.
+    const [dashboard, inbox] = await Promise.all([
+      read('operator_web_dashboard'), read('operator_seminar_unread')
+    ]);
+    if (!current()) return;
+    const denied = [dashboard,inbox].some(r =>
+      [401,403].includes(r.status) || r.error?.code === '42501');
+    const valid = !denied && !inbox.error && Number.isSafeInteger(inbox.data) && inbox.data >= 0;
+    if(!valid) link.textContent = 'セミナー申込';
+    const data = {
+      ...(!denied && !dashboard.error ? dashboard.data : {}),
+      seminars: valid ? inbox.data : null
+    };
+    await render({rpc:async name => name === 'operator_web_dashboard'
+      ? {data,error:null} : {error:true}}, panel, current);
+    if (current() && valid)
+      link.textContent = 'セミナー申込　新着'+inbox.data.toLocaleString('ja-JP')+'件';
+  }
+  return {clear,load};
+}
+
+// A cached page can receive both visibilitychange and pageshow on return.
+export function refreshOnReturn(win, doc, refresh) {
+  let away = doc.hidden;
+  function resume() {
+    if (!away || doc.hidden) return;
+    away = false;
+    refresh();
+  }
+  win.addEventListener('pagehide', () => { away = true; });
+  win.addEventListener('pageshow', resume);
+  doc.addEventListener('visibilitychange', () => {
+    if (doc.hidden) away = true;
+    else resume();
+  });
+}
+
+// Retry only the failed initial read. Never replay a pending write.
+export function resumeFailedRead(doc) {
+  const retry = doc.getElementById('retry-initial-read');
+  if (!doc.hidden && retry && !retry.disabled) retry.click();
+}

@@ -1,0 +1,4 @@
+fieldset {border:0;padding:0;min-width:0}
+textarea {display:block;width:100%;box-sizing:border-box;font:inherit;padding:1rem;border:1px solid #729b91;border-radius:12px}
+#message, details p {white-space:pre-wrap;overflow-wrap:anywhere}
+#subject,#destination {overflow-wrap:anywhere}
