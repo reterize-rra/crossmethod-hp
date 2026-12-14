@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://uxsdddejthdpoxghuzca.supabase.co; base-uri 'none'; form-action 'none'"><title>予定・TODOの書き込み連携 | JUN-IKU</title>
+<link rel="stylesheet" href="style.css"><main><header>JUN-IKU</header><p>本番アカウント用</p><h1>予定・TODOの書き込み連携</h1>
+<p>BUSINESS STRATEGYから、ご本人の非共有予定と非共有TODOを登録・更新できます。</p>
+<form id="login"><label>メールアドレス<input id="email" type="email" autocomplete="username" required></label><label>パスワード<input id="password" type="password" autocomplete="current-password" required></label><button>ログイン</button></form>
+<form id="factor" hidden><label>認証アプリのコード<input id="code" inputmode="numeric" autocomplete="one-time-code" required></label><button>本人確認</button></form>
+<section id="manage" hidden><p id="account"></p><p id="expiry"></p><button id="issue">書き込みキーを発行</button> <button id="revoke">書き込み連携を解除</button>
+<section id="issued" hidden><p>この接続情報をBUSINESS STRATEGYのシークレットに保管してください。この画面を閉じるとキーの値は再表示できません。</p><textarea id="connection" readonly aria-label="今回の接続情報"></textarea><button id="copy">接続情報をコピー</button></section></section>
+<button id="logout" hidden>ログアウト</button><p id="status" role="status"></p></main>
+<script src="sdk.js"></script><script src="config.js"></script><script src="app.js"></script></html>

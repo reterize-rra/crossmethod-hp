@@ -1,0 +1,1 @@
+window.junIkuConfig={"url": "https://uxsdddejthdpoxghuzca.supabase.co", "anon": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV4c2RkZGVqdGhkcG94Z2h1emNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc4Nzg2MDQsImV4cCI6MjEwMzQ1NDYwNH0.SU5kJuwRw-uTEhnpKN8Zz0Cxmz9eimDf_HcAWoiftFk"};
