@@ -285,7 +285,17 @@ p,dd{text-wrap:pretty;text-wrap:balance}
 #mimamori-video-guide .toc-shared{--wash:#edf0fc;--edge:#caceec;--badge:#dbe2fc;--shade:#374779}
 #mimamori-video-guide .toc-intro{--wash:#fce8ee;--edge:#ebbecd}
 #mimamori-video-guide .toc-start{--wash:#f3f1fb;--edge:#d8cce5}
-#mimamori-video-guide .toc h4{font-size:.96rem;color:var(--shade,#275848);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+#mimamori-video-guide .toc h4{font-size:.96rem;color:var(--shade,#275848);margin:0;display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+#mimamori-video-guide .toc-fold>summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;min-height:44px;padding:4px 2px;text-wrap:pretty;line-break:strict}
+#mimamori-video-guide .toc-fold>summary::-webkit-details-marker{display:none}
+#mimamori-video-guide .toc-fold>summary::marker{content:""}
+#mimamori-video-guide .toc-fold>summary:focus-visible{outline:3px solid #a51e42;outline-offset:2px;border-radius:8px}
+#mimamori-video-guide .toc-fold[open]>summary{margin-bottom:8px}
+#mimamori-video-guide .toc-fold .toc-count{font-size:.78rem;color:var(--shade,#275848);white-space:nowrap;flex:none;font-weight:700}
+#mimamori-video-guide .toc-chevron{width:12px;height:12px;border-right:2px solid var(--shade,#275848);border-bottom:2px solid var(--shade,#275848);transform:rotate(45deg);margin:0 4px 5px 0;flex:none}
+#mimamori-video-guide .toc-fold[open] .toc-chevron{transform:rotate(225deg);margin-top:5px;margin-bottom:0}
+#mimamori-video-guide .toc-heading-label{flex:1;min-width:0;text-wrap:pretty;line-break:strict}
+@media(max-width:820px){#mimamori-video-guide .toc-fold{padding:8px 10px}#mimamori-video-guide .toc-fold>summary{min-height:48px}}
 #mimamori-video-guide .toc-icon{flex:none;display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:var(--badge,#e2eee3);color:var(--shade,#275848)}
 #mimamori-video-guide .toc-icon svg{fill:currentColor;width:16px;height:16px}
 #mimamori-video-guide .brand-name{white-space:nowrap}
@@ -524,6 +534,8 @@ const duration = guide.querySelector('#duration');
 const status = guide.querySelector('#status');
 const topics = guide.querySelector('#topics');
 const options = new Map();
+const compactToc = matchMedia('(max-width:820px)');
+const folds = [];
 let selected;
 function clock(seconds) {
   return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
@@ -551,8 +563,13 @@ for (const [group, label] of [
   ['intro',''], ['start',''], ['child','お子さまの見守り'],
   ['older','高齢のご家族の見守り'], ['shared','どちらの見守りでも使う機能']
 ]) {
-  const card = document.createElement('div');
-  card.className = 'toc-card toc-' + group;
+  const groupClips = clips.filter(item => item.group === group);
+  const card = document.createElement(label ? 'details' : 'div');
+  card.className = 'toc-card toc-' + group + (label ? ' toc-fold' : '');
+  if (label) {
+    card.open = !compactToc.matches;
+    folds.push(card);
+  }
   if (label) {
     const heading = document.createElement('h4');
     const iconUrls = {
@@ -566,11 +583,26 @@ for (const [group, label] of [
     icon.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + iconUrls[group] + '"></path></svg>';
     const headingText = document.createElement('span');
     headingText.textContent = label;
+    headingText.className = 'toc-heading-label';
     heading.append(icon, headingText);
-    card.append(heading);
+    const summary = document.createElement('summary');
+    const count = document.createElement('span');
+    count.className = 'toc-count';
+    count.textContent = groupClips.length + '本';
+    const chevron = document.createElement('span');
+    chevron.className = 'toc-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+    heading.append(count, chevron);
+    summary.append(heading);
+    summary.addEventListener('click', () => {
+      if (compactToc.matches && !card.open) {
+        for (const other of folds) if (other !== card) other.open = false;
+      }
+    });
+    card.append(summary);
   }
   const list = document.createElement('ol');
-  for (const clip of clips.filter(item => item.group === group)) {
+  for (const clip of groupClips) {
     const row = document.createElement('li');
     const button = document.createElement('button');
     const label = document.createElement('span');
@@ -586,6 +618,7 @@ for (const [group, label] of [
     time.dateTime = 'PT' + clip.seconds + 'S';
     button.type = 'button';
     button.className = 'choose';
+    button.setAttribute('aria-label', clip.title + '（' + clock(clip.seconds) + '）');
     button.append(label, time);
     button.addEventListener('click', () => select(clip, true));
     row.append(button);
@@ -595,6 +628,11 @@ for (const [group, label] of [
   card.append(list);
   topics.append(card);
 }
+function syncTocLayout() {
+  for (const card of folds) card.open = !compactToc.matches;
+}
+if (compactToc.addEventListener) compactToc.addEventListener('change', syncTocLayout);
+else compactToc.addListener(syncTocLayout);
 start.addEventListener('click', async () => {
   if (!video.getAttribute('src')) video.src = selected.src;
   video.controls = true;
