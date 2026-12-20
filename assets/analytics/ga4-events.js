@@ -25,6 +25,28 @@
     window.gtag("event", eventName, payload);
   }
 
+  function setupContactStart() {
+    const form = document.getElementById("contact-form");
+    if (!form || form.tagName !== "FORM") return;
+    let started = false;
+    function trackStart(event) {
+      if (started || !event.isTrusted || typeof window.gtag !== "function") return;
+      const field = event.target;
+      if (!field || field.form !== form ||
+          !field.matches("textarea, select, input:not([type=hidden]):not([type=submit]):not([type=button])")) return;
+      started = true;
+      window.gtag("event", "contact_form_start", {
+        page_location: window.location.origin + window.location.pathname,
+        ...(DEBUG_MODE ? {debug_mode: true} : {})
+      });
+    }
+    form.addEventListener("input", trackStart);
+    form.addEventListener("change", trackStart);
+    form.addEventListener("reset", (event) => {
+      if (event.target === form) started = false;
+    });
+  }
+
   function setupClickTracking() {
     document.addEventListener("click", (event) => {
       const target = event.target instanceof Element ? event.target : null;
@@ -232,6 +254,7 @@
   }
 
   function setup() {
+    setupContactStart();
     setupClickTracking();
     setupServiceViewTracking();
     setupSuccessfulSubmitTracking();
