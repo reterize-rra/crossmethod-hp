@@ -389,17 +389,80 @@ function updateOrderSummary() {
 }
 function setText(id, value) { const el = document.getElementById(id); if (el) el.textContent = value; }
 
+function hpTopics(form, enterprise=false) {
+  const choices=['人材育成に力を入れたい','離職に悩んでいる','採用に課題がある','職場の人間関係を改善したい','管理者の負担を減らしたい','従業員の健康を支えたい','福利厚生を充実させたい','業務の効率化を進めたい','お客様満足度を高めたい','AIを導入したい・AIを学びたい','人事評価制度を整えたい','外部ハラスメント相談窓口を設置したい','研修・セミナーを実施したい','従業員との面談やヒヤリングをして欲しい','社外に気軽に相談やアウトプットができる窓口を設置したい','その他・まだ整理できていない'];
+  const el=(tag,text)=>{const n=document.createElement(tag); if(text)n.textContent=text;return n};
+  const group=el('fieldset');
+  group.className='hp-concerns';
+  group.append(el('legend','気になること・お悩み事（複数選択可・任意）'));
+  const list=el('div');
+  const boxes=choices.map(text=>{
+    const item=el('label'), box=el('input');
+    box.type='checkbox';
+    item.append(box,el('span',text));list.append(item);return box;
+  });
+  group.append(list);
+  const style=el('style',`
+  form fieldset.hp-concerns{grid-column:1/-1;padding:0;margin:8px 0;min-width:0;border:0;color:#153e46;container-type:inline-size}
+  form .hp-concerns legend{font-size:16px;font-weight:700;line-height:1.6;padding:0;margin:0 0 10px;max-width:100%;white-space:normal}
+  form .hp-concerns>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr));gap:8px}
+  form .hp-concerns>div>label{box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0;border:1px solid #ccdedc;border-radius:10px;min-height:48px;background:#f8fbfa;cursor:pointer;text-align:left}
+  form .hp-concerns>div>label span{font-size:14px;line-height:1.5;color:#173f49;font-weight:600;letter-spacing:normal}
+  form .hp-concerns>div>label:has(:checked){border-color:#16776b;background:#e4f5f0;box-shadow:inset 0 0 0 1px #16776b}
+  form .hp-concerns label:focus-within{outline:2px solid #146b8c;outline-offset:1px}
+  form .hp-concerns input[type=checkbox]{appearance:auto;accent-color:#10685e;flex:0 0 19px;width:19px;height:19px;padding:0;margin:0}
+  `);
+  document.head.append(style);
+  let message,phone;
+  const mount=()=>{
+    const route=form.querySelector('select[name=type]');
+    if(route){route.closest('label').style.display='none'}
+    message=form.querySelector('textarea[name=message]');
+    if(!message)return;
+    const anchor=message.closest('label')||message;
+    phone=form.querySelector('[name=phone]');
+    if(!phone){
+      const label=el('label','電話番号（任意）');
+      phone=el('input');phone.type='tel';phone.autocomplete='tel';phone.maxLength=32;
+      if(!enterprise)phone.name='phone';
+      label.append(phone);anchor.before(label);
+    }
+    anchor.before(group);
+  };
+  mount();
+  function compose(){
+    const picked=choices.filter((v,i)=>boxes[i].checked);
+    const lines=[];
+    if(form.dataset.inquiryRoute==='認定支援相談'&&form.querySelector('#contact-type')?.value!=='認定支援相談')lines.push('相談の入口：認定支援相談');
+    if(enterprise&&phone.value.trim())lines.push('電話番号：'+phone.value.trim());
+    if(picked.length)lines.push('気になること・お悩み事：',...picked.map(x=>'・'+x));
+    if(message.value||!lines.length)lines.push(message.value);
+    return lines.join('\n');
+  }
+  function validate(){
+    if(!message||!group.isConnected)return false;
+    const length=compose().length;
+    const max=message.maxLength>0?message.maxLength:3000;
+    message.setCustomValidity(length>max?'選択内容を含めて、あと'+(length-max)+'文字短くしてください。':'');
+    return form.reportValidity();
+  }
+  form.addEventListener('input',()=>message?.setCustomValidity(''));
+  form.addEventListener('reset',()=>{delete form.dataset.inquiryRoute;message?.setCustomValidity('')});
+  return {mount,compose,validate};
+}
+
 function setupContactModal() {
   const modal = document.getElementById("contact-modal");
   const form = document.getElementById("contact-form");
 
+  if(form) form.hpTopics=hpTopics(form);
   document.querySelectorAll("[data-open-contact]").forEach((button) => {
     button.addEventListener("click", () => {
       const typeSelect = document.getElementById("contact-type");
       const requestedType = button.dataset.openContact || "";
       if (typeSelect && requestedType) {
         const hasOption = Array.from(typeSelect.options).some((option) => option.value === requestedType);
-        if (hasOption) typeSelect.value = requestedType;
+        if (hasOption) typeSelect.value=requestedType; form.dataset.inquiryRoute=requestedType;
       }
       if (modal) openModal(modal);
     });
@@ -410,7 +473,9 @@ function setupContactModal() {
     event.preventDefault();
     if (form.dataset.hpSubmitting === 'true') return;
     const submitButton = form.querySelector('button[type="submit"]');
+    if(!form.hpTopics.validate())return;
     const formData = new FormData(form);
+    formData.set('message',form.hpTopics.compose());
     const payload = {
       action: "submitInquiry",
       type: "inquiry",
@@ -419,8 +484,7 @@ function setupContactModal() {
       createdAt: new Date().toISOString()
     };
     if (!SITE_CONFIG.inquiryGasUrl) {
-      console.log("相談フォームデータ", payload);
-      alert("ローカル確認中です。GAS URL設定後、問い合わせ内容をHP管理スプレッドシートへ保存できます。");
+      alert("ただいま受付を開始できません。時間をおいてお試しください。");
       return;
     }
     form.dataset.hpSubmitting = 'true';
@@ -1625,7 +1689,12 @@ function renderManagedInquiryForm(config) {
   if (!grid) return;
 
   const fields = config.fields.slice().sort((a, b) => Number(a.order || 9999) - Number(b.order || 9999));
+  if(Array.from(grid.querySelectorAll('input,textarea')).some(x=>x.type==='checkbox'?x.checked:x.value!==x.defaultValue))return;
+  const current=form.dataset.inquiryRoute;
   grid.innerHTML = fields.map((field) => buildManagedInquiryField(field, config.defaultType || "")).join("");
+  const next=grid.querySelector('#contact-type');
+  if(next&&current&&Array.from(next.options).some(o=>o.value===current))next.value=current;
+  form.hpTopics?.mount();
 }
 
 function buildManagedInquiryField(field, defaultType) {
