@@ -72,7 +72,7 @@
   <link rel="stylesheet" href="/assets/managed/site-links.css">
   <link rel="stylesheet" href="/assets/healthy-food/quantity.css">
 <script src="/assets/brand/public-content.js?v=20261202-consultation"></script>
-</head>
+<style>.hf-order-pair{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:100%}.hf-order-pair>button,.hf-order-pair>a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;width:auto;height:auto;max-width:100%;white-space:normal;border-radius:28px;padding:12px 17px;font-size:15px;font-weight:700;line-height:1.45}.hf-order-pair>a{background:#186456;color:white;text-decoration:none}.hf-order-pair>a:hover{background:#13453d}</style></head>
 
 <body>
   <header class="hf-header">
@@ -114,7 +114,7 @@
           </div>
 
           <div class="hf-actions">
-            <button class="hf-btn hf-btn-secondary" id="hero-order-button" type="button">商品を注文する</button>
+            <div class="hf-order-pair"><button class="hf-btn hf-btn-secondary" id="hero-order-button" type="button">個人や１拠点のご注文はこちら</button><a href="/healthy-food/multi/">複数拠点でのご注文はこちら</a></div>
           </div>
         </div>
 
@@ -328,13 +328,13 @@
         <div class="hf-personal-order">
           <div class="hf-personal-order-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="25" cy="20" r="8"/><path d="M10 52c1-14 7-22 15-22s14 8 15 22"/><path d="M42 18h13v28H42z"/><path d="M45 27h7M45 34h7"/></svg></div>
           <div><p class="hf-section-label">For Individual Orders</p><h3>個人でのご注文にも対応しています。</h3><p>職場向けの社食導入だけでなく、ご家庭や個人利用でもご注文いただけます。まずは少量から試したい方にもご利用いただけます。</p></div>
-          <button class="hf-personal-order-button" id="personal-order-button" type="button">個人で注文する<span aria-hidden="true">→</span></button>
+          <div class="hf-order-pair"><button class="hf-personal-order-button" id="personal-order-button" type="button">個人や１拠点のご注文はこちら</button><a href="/healthy-food/multi/">複数拠点でのご注文はこちら</a></div>
         </div>
         <div class="hf-loading" id="product-loading">メニューを読み込んでいます。</div>
         <div class="hf-product-grid" id="product-grid" aria-live="polite"></div>
 
         <div class="hf-menu-actions">
-          <button class="hf-btn hf-btn-order" id="menu-order-button" type="button">商品を注文する</button>
+          <div class="hf-order-pair"><button class="hf-btn hf-btn-order" id="menu-order-button" type="button">個人や１拠点のご注文はこちら</button><a href="/healthy-food/multi/">複数拠点でのご注文はこちら</a></div>
         </div>
       </div>
     </section>
@@ -411,7 +411,7 @@
           </p>
 
           <div class="hf-actions hf-actions-center">
-            <button class="hf-btn hf-btn-order" id="cta-order-button" type="button">商品を注文する</button>
+            <div class="hf-order-pair"><button class="hf-btn hf-btn-order" id="cta-order-button" type="button">個人や１拠点のご注文はこちら</button><a href="/healthy-food/multi/">複数拠点でのご注文はこちら</a></div>
           </div>
         </div>
       </div>

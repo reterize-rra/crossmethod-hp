@@ -1,0 +1,191 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>健康食｜複数拠点のご注文</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173d3b;background:#f6f6ef;font:15px/1.6 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main,header{width:min(1130px,94%);margin:auto}header,.row,.cost,.step,.qty,.top{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:18px 0;font-weight:750;letter-spacing:.03em}.brand{display:flex;align-items:center;gap:10px}.brand svg{width:38px;height:38px}header small,.tag{background:#fff0d8;color:#8b4a19;padding:4px 12px;border-radius:20px;font-weight:700}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #c8d7d2;border-radius:10px;background:white;padding:10px 13px;max-width:100%;min-width:0}button{cursor:pointer;min-height:44px;font-weight:700}button:hover{background:#ebf7f1}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #e7a852;outline-offset:1px}button:disabled{opacity:.45;cursor:default}.main{background:#116355;color:white;border-color:#116355}.main:hover{background:#17493e}.hero{position:relative;background:#113e39;color:#fffdf0;border-radius:22px;overflow:hidden;padding:26px 34px}.hero svg{position:absolute;right:1%;top:-26px;height:225px;width:36%}.hero>div{position:relative}.hero p{margin:3px 0 0;color:#d8ede6}.hero small,.over{font-size:11px;font-weight:bold;letter-spacing:.2em;color:#f6c27b}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,36px);letter-spacing:.03em}h2{font-size:20px}h3{font-size:16px}nav{display:flex;gap:8px;margin:18px 0}nav button{flex:1;border:none;background:#e6ece6;color:#4e6660}nav button[aria-pressed=true]{background:white;box-shadow:inset 0 -3px #157362;color:#125949}
+section{background:white;border:1px solid #dee5da;border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:0 6px 24px #14342805}.pad,.top{padding:20px 24px}.step{justify-content:flex-start}.num{background:#e2f3e8;color:#116355;border-radius:50%;display:inline-grid;place-items:center;width:34px;height:34px;font-size:14px;font-weight:800}.hint,small{color:#546f68;font-size:13px;font-weight:500}.scroll{overflow:auto;overscroll-behavior-x:contain;scrollbar-color:#98b7ae #eff3ee}table{width:100%;border-spacing:0;table-layout:fixed}td,th{text-align:center;padding:10px 16px;border-bottom:1px solid #e2e9e4;border-left:1px solid #e2e9e4}tr>:first-child{position:sticky;left:0;background:#fff;z-index:1;text-align:left;border-left:0;box-shadow:3px 0 5px #10332806}thead th,thead tr>:first-child{background:#ebf4ef}thead th{vertical-align:top;padding:14px 16px}thead th:first-child{vertical-align:middle}thead .code{font-size:12px;color:#126957;letter-spacing:.1em}thead button{padding:0 6px;border:0;background:transparent;font-size:13px;min-height:32px;color:#715447}details{text-align:left;margin-top:4px;font-size:13px}summary{cursor:pointer;line-height:2.1;overflow-wrap:anywhere;color:#256556}input,textarea,select{width:100%;display:block;font-weight:500;padding:9px 11px}textarea{resize:vertical}label{display:block;font-size:14px;font-weight:650}label>*{margin-top:4px}details label{margin-top:7px}th small{display:block}.dish{display:flex;align-items:center;gap:13px}.dish i{font-style:normal;font-size:25px;display:grid;place-items:center;width:49px;height:49px;background:#faf2e4;border-radius:16px}.qty{max-width:175px;margin:auto;gap:4px}.qty button{background:#edf5f1;border:none;color:#126452;font-size:20px;width:44px;flex:none;padding:0}.qty input{font-size:17px;font-weight:700;text-align:center;padding:7px 0}.qty button:hover{background:#d1ecdf}tfoot td,tfoot th{padding-block:6px}tfoot tr:last-child>*{background:#f4f8f1;font-size:17px;font-weight:750;padding-block:12px}.free{color:#137659;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.sum{background:#163f39;color:white;padding:18px 24px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.sum button{background:#ffcf88;color:#302807;border:none;padding:12px 24px}.sum strong{font-size:26px;line-height:1.3}.sum small{color:#cce2da;display:block}#error{color:#983b21;margin:8px 0;font-weight:700}[aria-invalid=true]{border:2px solid #aa4322;background:#fff4ed}main{padding-bottom:44px}dialog{border:none;color:inherit;border-radius:18px;padding:22px;width:min(730px,95%);max-height:90dvh}dialog::backdrop{background:#102d2bbb}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.85 system-ui;color:#203d3a;background:#f6f7f1;padding:16px;border-radius:12px}#mailnav button{font-size:14px}.top .hint{margin:6px 0 0}#reset{border:0;background:none;color:#4b655e;text-decoration:underline;font-size:13px}#single p{margin:12px 0}footer{margin-top:14px}[hidden]{display:none!important}
+@media(max-width:720px){body{font-size:14px}.hero{padding:18px}.hero svg{display:none}.hero p{font-size:13px}header{font-size:14px;padding:12px 0}header small{font-size:11px;padding:4px 8px}nav button span{display:block}nav button{font-size:13px;padding:10px 7px}h2{font-size:17px}.top,.pad,.sum{padding:14px}.top{flex-wrap:wrap}.step{gap:7px}.num{width:28px;height:28px}.top button{font-size:13px;padding:8px}.hint,small{font-size:12px}.grid{grid-template-columns:1fr}td,th,thead th{padding:9px 8px}.dish i{display:none}.dish{font-size:12px;line-break:strict}.qty{gap:3px}.qty button{width:43px}.sum button{width:100%}.sum{gap:9px}input,textarea,select{font-size:16px}tfoot tr:last-child>*{font-size:15px}dialog{padding:14px}.row{flex-wrap:wrap}#reset{padding:0}summary{line-height:1.6;padding:6px 0}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#116355"/><path d="M7 21h26q-3 12-13 12T7 21M19 19Q8 19 10 9q9 0 9 10" fill="#fff4cf"/><path d="M21 19Q20 7 31 7q1 11-10 12" fill="#ffca77"/></svg>外部相談窓口 ｜ 健康食</div><small>複数拠点注文</small></header>
+<main><div class="hero">
+<svg viewBox="0 0 360 230" aria-hidden="true"><g transform="rotate(-12 180 115)"><circle cx="188" cy="110" r="109" fill="#286056"/><rect x="65" y="24" width="238" height="162" rx="26" fill="#cd8651"/><rect x="68" y="18" width="232" height="160" rx="25" fill="#f1bd7e"/><rect x="79" y="29" width="104" height="138" rx="17" fill="#fff8e5"/><circle cx="131" cy="99" r="19" fill="#df7054"/><rect x="191" y="29" width="98" height="83" rx="15" fill="#f9e7b9"/><path d="M196 93Q207 37 263 40L282 62Q258 105 196 93" fill="#ed935f"/><path d="M225 53l12 38m10-49 10 38" stroke="#ffdf9d" stroke-width="5"/><rect x="191" y="120" width="98" height="47" rx="15" fill="#fff0c9"/><g fill="#77a465"><circle cx="210" cy="140" r="15"/><circle cx="227" cy="147" r="14"/><circle cx="233" cy="134" r="11"/></g><path stroke="#edb43d" stroke-width="10" d="M252 132l3 24m13-25 4 23"/></g></svg>
+<div><small>HEALTHY FOOD　/　ご注文</small><h1>拠点ごとに、まとめて注文</h1><p>1拠点につき商品小計5,000円以上で送料無料。5,000円未満は891円です。</p></div></div>
+<div id="multi">
+<section><div class="top"><div><h2 class="step"><span class="num">01</span>配送先と食数</h2><p class="hint">拠点名の下で配送先を編集できます。表は横にスクロールできます。</p></div><button id="add" class="main">＋ 拠点を追加</button></div>
+<div id="scroll" class="scroll" tabindex="0" role="region" aria-label="拠点別の注文表"><table id="orders"></table></div></section>
+<div class="sum" aria-live="polite"><div><small id="summary"></small><strong id="total"></strong></div><div id="detail"></div><button id="preview">注文内容を確認 →</button></div>
+<p id="error" role="alert"></p>
+<section class="pad"><h2 class="step"><span class="num">02</span>注文者情報・お支払い</h2><p class="hint">全拠点分をまとめてお支払いいただきます。</p>
+<div class="grid" id="buyer"><label>会社名・団体名（任意）<input id="company" maxlength="120"></label><label>お名前<input id="buyerName" required maxlength="80"></label><label>メールアドレス<input type="email" id="email" required></label><label>電話番号<input type="tel" id="phone" required></label><label>お支払い方法<select id="pay"><option value="card">クレジットカード</option><option value="bank">口座振込</option></select></label><label>注文者の郵便番号<input id="postal" required></label><label>注文者の住所<input id="address" maxlength="500" required></label><label>備考（任意）<textarea rows="2" id="note" maxlength="500"></textarea></label></div></section>
+<a href="/privacy-policy/">プライバシーポリシー</a></div></main>
+<dialog id="modal"><button id="close">戻る</button><h2>注文内容の確認</h2><pre id="summaryText" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><form id="confirm"><button type="submit" class="main" id="commit"></button></form><div id="status" role="status"></div><section hidden id="receipt" tabindex="-1">受付完了　注文番号 <b data-number></b>　お振込金額 <b data-total></b><pre data-bank></pre></section></dialog>
+<style>.scroll{max-height:66vh}thead th{position:sticky;top:0;z-index:4;background:#f6faf7}thead th:first-child{z-index:6}thead details[open]{max-height:34vh;overflow:auto}dialog{max-height:85vh;overflow:auto}</style>
+<script src="/assets/security/form-security.js?v=20261021-v1"></script>
+<script>const formApi='https://script.google.com/macros/s/AKfycbxuGAYkdygkpMsxFQvxmSdu2TnRs7svrudmgwDVOQg9YKIAa1T-Q-v5YmXOf4b5fQCSJw/exec';
+  async function requestId(payload) {
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(payload)));
+    const fingerprint = Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2, '0')).join('');
+    const key = 'food-order:' + fingerprint;
+    const id = sessionStorage.getItem(key) || crypto.randomUUID();
+    sessionStorage.setItem(key, id);
+    return {id, key};
+  }
+'use strict';
+const $=id=>document.getElementById(id),yen=n=>n.toLocaleString('ja-JP')+'円',unit=660;let catalog=[],items=[];
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const blank=id=>({id,name:'',person:'',phone:'',zip:'',address:'',q:items.map(()=>'0')});
+let sites=[],serial=2;
+const shipping=sub=>sub>0&&sub<5000?891:0;
+function calc(s){
+ if(!s.q.every(v=>/^(0|[1-9]\d{0,1})$/.test(v)))return null;
+ const count=s.q.reduce((a,v)=>a+Number(v),0),sub=count*unit,fee=shipping(sub);
+ return {count,sub,fee,total:sub+fee};
+}
+function render(){
+ const mobile=innerWidth<=720;
+ $('orders').style.minWidth=((mobile?104:214)+sites.length*(mobile?188:260))+'px';
+ const fields=[['person','受取人'],['phone','配送先電話番号'],['zip','郵便番号'],['address','住所・建物名']];
+ $('orders').innerHTML='<colgroup><col style="width:'+(mobile?104:214)+'px">'+sites.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">商品一覧<small>各660円 ／ 食</small><small>税込</small></th>'+sites.map((s,i)=>'<th scope="col"><div class="row"><span class="code">拠点 '+String(i+1).padStart(2,'0')+'</span><button data-del="'+s.id+'" '+(sites.length===2?'disabled':'')+'>削除</button></div><input aria-label="拠点'+(i+1)+' 拠点名" data-id="'+s.id+'" data-field="name" value="'+esc(s.name)+'" placeholder="配送先拠点名" maxlength="80"><details><summary>配送先を編集</summary>'+fields.map(([k,title])=>'<label>'+title+'<input data-id="'+s.id+'" data-field="'+k+'" value="'+esc(s[k])+'" maxlength="'+(k==='address'?180:80)+'"></label>').join('')+'</details></th>').join('')+'</tr></thead><tbody>'+items.map((item,j)=>'<tr><th scope="row"><div class="dish"><i aria-hidden="true">'+String(j+1)+'</i><div>'+item+'<small>660円</small></div></div></th>'+sites.map((s,i)=>'<td><div class="qty"><button data-change="-1" aria-label="拠点'+(i+1)+' '+item+'を減らす">−</button><input aria-label="拠点'+(i+1)+' '+item+'の食数" data-id="'+s.id+'" data-j="'+j+'" inputmode="numeric" value="'+esc(s.q[j])+'"><button data-change="1" aria-label="拠点'+(i+1)+' '+item+'を増やす">＋</button></div></td>').join('')+'</tr>').join('')+'</tbody><tfoot>'+['商品小計','送料','拠点合計'].map((x,j)=>'<tr><th scope="row">'+x+'</th>'+sites.map(s=>'<td id="cost'+s.id+'-'+j+'"></td>').join('')+'</tr>').join('')+'</tfoot>';update();
+}
+function update(){
+ let count=0,sub=0,fee=0,invalid=false,active=0;
+ for(const s of sites){
+ const c=calc(s);if(!c)invalid=true;
+ if(c){count+=c.count;sub+=c.sub;fee+=c.fee;if(c.count)active++}
+ const target=j=>$('cost'+s.id+'-'+j);
+ target(0).textContent=c?yen(c.sub):'数量エラー';
+ target(1).textContent=!c?'—':!c.count?'対象外':c.fee?yen(c.fee):'無料';
+ target(1).className=c?.count&&!c.fee?'free':'';
+ target(2).textContent=c?yen(c.total):'—';
+ }
+ $('summary').textContent=invalid?'食数を確認してください':active+'拠点 ・ '+count+'食 ｜ お支払い総額';
+ $('total').textContent=invalid?'計算保留':yen(sub+fee);
+ $('detail').textContent=invalid?'数量は0〜99の整数です':'商品 '+yen(sub)+' ＋ 送料 '+yen(fee);
+ $('error').textContent='';
+}
+$('orders').oninput=({target:t})=>{
+ const s=sites.find(s=>s.id===+t.dataset.id);if(!s)return;
+ if(t.dataset.j!==undefined){s.q[t.dataset.j]=t.value;t.setAttribute('aria-invalid',String(!/^(0|[1-9]\d{0,1})$/.test(t.value)))}
+ else s[t.dataset.field]=t.value;
+ update();
+};
+$('orders').onclick=({target:t})=>{
+ if(t.dataset.del&&sites.length>2){
+ const s=sites.find(s=>s.id===+t.dataset.del);
+ if((Object.values(s).some(v=>typeof v==='string'&&v)||s.q.some(v=>v!=='0'))&&!confirm('この拠点の配送先と数量を削除しますか？'))return;
+ sites=sites.filter(x=>x!==s);render();
+ }
+ if(t.dataset.change){
+ const el=t.parentNode.querySelector('input');
+ if(!/^\d{1,4}$/.test(el.value))return;
+ el.value=Math.max(0,Math.min(99,Number(el.value)+Number(t.dataset.change)));
+ el.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+};
+$('add').onclick=()=>{if(sites.length>=50)return problem('50拠点までです');sites.push(blank(++serial));render();$('scroll').scrollLeft=$('scroll').scrollWidth;const el=$('orders').querySelector('input[data-id="'+serial+'"]');el.parentNode.querySelector('details').open=true;el.focus({preventScroll:true})};
+function problem(msg,el){
+ $('error').textContent=msg;
+ if(el){const d=el.closest('details');if(d)d.open=true;el.focus();el.scrollIntoView({block:'center',inline:'center'});el.setCustomValidity(msg);el.reportValidity();el.setCustomValidity('')}
+ return false
+}
+function phoneOK(t){return /^[0-9-]+$/.test(t)&&/^0\d{9,10}$/.test(t.replaceAll('-',''))}
+function ready(){
+ let seen=new Set();
+ for(const [i,s] of sites.entries()){
+ const c=calc(s),field=k=>$('orders').querySelector('[data-id="'+s.id+'"][data-field="'+k+'"]');
+ const pre='拠点'+(i+1)+'：';
+ if(!c||!c.count){
+ const bad=c?0:s.q.findIndex(v=>!/^(0|[1-9]\d{0,1})$/.test(v));
+ return problem(pre+(c?'1食以上を入力してください。1拠点のみの場合は個人・１拠点の注文をご利用ください。':'食数は0〜99の整数で入力してください。'),$('orders').querySelector('[data-id="'+s.id+'"][data-j="'+bad+'"]'));
+ }
+ for(const k of ['name','person','phone','zip','address'])if(!s[k].trim())return problem(pre+'配送先の必須欄を入力してください。',field(k));
+ if(!/^\d{3}-?\d{4}$/.test(s.zip))return problem(pre+'郵便番号は7桁です。',field('zip'));
+ if(!phoneOK(s.phone))return problem(pre+'電話番号をご確認ください。',field('phone'));
+ if(!/^.{2,3}[都道府県].{3,}/.test(s.address.trim()))return problem(pre+'都道府県から番地まで入力してください。',field('address'));
+ if(seen.has(s.name.trim()))return problem(pre+'拠点名を区別してください。',field('name'));seen.add(s.name.trim());
+ }
+ for(const id of ['buyerName','phone','email'])if(!$(id).value.trim()||!$(id).checkValidity()||(id==='phone'&&!phoneOK($(id).value)))return problem('注文者の入力をご確認ください。',$(id));
+ return true;
+}
+const val=id=>$(id).value.trim();
+const form=$('confirm'),status=$('status'),receipt=$('receipt');
+let busy=false,payload;
+$('close').onclick=()=>{if(!busy)$('modal').close()};
+$('modal').oncancel=e=>{if(busy)e.preventDefault()};
+$('preview').onclick=()=>{
+ if(!items.length||busy||!ready())return;
+ if(!/^\d{3}-?\d{4}$/.test(val('postal'))||!/^.{2,3}[都道府県].{3,}/.test(val('address')))return problem('注文者の郵便番号・住所を確認してください。',$('postal'));
+ if(items.some((_,i)=>sites.reduce((n,s)=>n+Number(s.q[i]),0)>99))return problem('同一商品は全拠点合計で99食までです。');
+ const expectedTotal=sites.reduce((n,s)=>n+calc(s).total,0);
+ payload={sourceChannel:'web',orderType:'multisite',paymentMethod:val('pay'),deliverySameAsPurchaser:false,expectedTotal,company:val('company'),note:val('note'),
+ purchaser:{name:val('buyerName'),email:val('email'),phone:val('phone'),postalCode:val('postal'),address:val('address')},
+ sites:sites.map(s=>({siteName:s.name.trim(),name:s.person.trim(),phone:s.phone.trim(),address:s.address.trim(),postalCode:s.zip.trim(),items:catalog.flatMap((p,i)=>Number(s.q[i])?[{product_code:p.code,quantity:Number(s.q[i])}]:[])}))};
+ $('summaryText').textContent=[Object.values(payload.purchaser).join('　'),payload.company,payload.note,...sites.map((s,i)=>['【'+(i+1)+'】'+s.name,s.zip+' '+s.address,s.person+' 様　'+s.phone,...catalog.flatMap((p,j)=>Number(s.q[j])?[p.name+' × '+s.q[j]]:[]),'小計 '+yen(calc(s).sub)+'　送料 '+yen(calc(s).fee)+'　合計 '+yen(calc(s).total)].join('\n')),'一括合計 '+yen(expectedTotal)].filter(Boolean).join('\n\n');
+ $('commit').textContent=payload.paymentMethod==='card'?'カード決済へ進む':'口座振込で注文を確定';
+ status.textContent='';$('modal').showModal();$('modal').scrollTop=0;
+};
+function finishOrder(knownKey){
+ const back=$('close');
+ back.disabled=false;back.textContent='健康食トップへ戻る';
+ back.onclick=()=>{if(knownKey)sessionStorage.removeItem(knownKey); location.replace('/healthy-food/')};
+ $('commit').hidden=true;
+ back.scrollIntoView({block:'nearest'});
+}
+form.onsubmit=async e=>{
+ e.preventDefault();if(!payload||busy)return;
+ busy=true;$('close').disabled=true;$('commit').disabled=true;
+ let requested=false;
+ try{
+ const expectedTotal=payload.expectedTotal;
+ const attempt = await requestId(payload);
+        status.textContent = '注文を確認しています…';
+        const verification = await window.HPFormSecurity.prepare(form, 'food_order', formApi, payload);
+        requested=true;const response = await fetch(formApi, {method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'},
+          body:JSON.stringify({action:'checkoutFoodOrder',customer:{email:payload.purchaser.email},order:{...payload,clientRequestId:attempt.id},turnstileToken:verification.turnstileToken})});
+        const result = await response.json();
+        if (!response.ok || !result.success) throw Error(result.message || '注文結果を確認できませんでした。');
+        window.HPFormSecurity.accepted(form);
+        const order = result.order;
+        if (!order?.order_number || order.total !== expectedTotal) throw Error('注文金額を確認できませんでした。');
+        if (payload.paymentMethod === 'card') {
+          if (result.idempotentReplay && !result.checkoutUrl && result.settled) {
+            finishOrder(attempt.key);
+            status.textContent = 'お支払い済みです。注文番号：' + order.order_number; status.scrollIntoView({block:'nearest'});
+            return;
+          }
+          if (!result.checkoutUrl) throw Error('決済画面を開けません。注文番号：' + order.order_number);
+          const url = new URL(result.checkoutUrl);
+          if (url.origin !== 'https://checkout.stripe.com' || url.username || url.password) throw Error('決済先を確認できませんでした。');
+          status.textContent = 'Stripeの決済画面に移動します。';
+          location.assign(url.href);
+          return;
+        }
+        const bank = order.bank_account;
+        if (!bank || !['bank_name','branch_name','account_type','account_number','account_holder'].every(k => typeof bank[k] === 'string' && bank[k].trim())) {
+          throw Error('振込先を取得できませんでした。注文番号：' + order.order_number);
+        }
+        receipt.querySelector('[data-number]').textContent = order.order_number;
+        receipt.querySelector('[data-total]').textContent = yen(order.total);
+        receipt.querySelector('[data-bank]').textContent = [bank.bank_name,bank.branch_name,bank.account_type,bank.account_number,bank.account_holder].join('\n');
+        form.hidden = true;
+        receipt.hidden = false;
+        status.textContent='';finishOrder(attempt.key);receipt.focus();receipt.scrollIntoView({block:'nearest'});
+
+ }catch(e){
+ if(requested){
+ status.textContent='注文結果が確認できません。再注文せず、窓口にお問い合わせください。';
+ finishOrder(null);status.scrollIntoView({block:'nearest'});
+ }else{$('close').disabled=false;busy=false;$('commit').disabled=false;status.textContent='送信前の確認に失敗しました。再度お試しください。'}
+ }
+};
+async function load(){
+ try{
+ const r=await fetch(formApi+'?action=bootstrap',{cache:'no-store'});
+ const data=(await r.json()).data;
+ if(!r.ok||!data.products.length||!data.products.every(p=>p.name&&/^[A-Za-z0-9._-]{1,80}$/.test(p.code)&&Number(p.price)===unit)||new Set(data.products.map(p=>p.code)).size!==data.products.length)throw Error();
+ catalog=data.products;items=catalog.map(p=>esc(p.name));sites=[blank(1),blank(2)];render();$('add').disabled=$('preview').disabled=false;
+ }catch{problem('商品情報を確認できません。時間をおいて再読み込みしてください。')}
+}
+$('add').disabled=$('preview').disabled=true;
+load();
+</script></html>
