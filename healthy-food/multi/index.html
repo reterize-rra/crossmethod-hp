@@ -12,15 +12,19 @@ section{background:white;border:1px solid #dee5da;border-radius:18px;margin-bott
 <div><small>HEALTHY FOOD　/　ご注文</small><h1>拠点ごとに、まとめて注文</h1><p>1拠点につき商品小計5,000円以上で送料無料。5,000円未満は891円です。</p></div></div>
 <div id="multi">
 <section><div class="top"><div><h2 class="step"><span class="num">01</span>配送先と食数</h2><p class="hint">拠点名の下で配送先を編集できます。表は横にスクロールできます。</p></div><button id="add" class="main">＋ 拠点を追加</button></div>
+<div class="availability"><span role="status" id="catalogStatus">最新の商品を確認中です。</span>
+<button hidden id="retryCatalog" type="button">商品を再読み込み</button>
+<button hidden id="reviewCatalog" type="button">変更内容を確認しました</button></div>
 <div id="scroll" class="scroll" tabindex="0" role="region" aria-label="拠点別の注文表"><table id="orders"></table></div></section>
-<div class="sum" aria-live="polite"><div><small id="summary"></small><strong id="total"></strong></div><div id="detail"></div><button id="preview">注文内容を確認 →</button></div>
+<div class="sum" aria-live="polite"><div><small id="summary"></small><strong id="total"></strong></div><div id="detail"></div><button disabled id="preview">注文内容を確認 →</button></div>
 <p id="error" role="alert"></p>
 <section class="pad"><h2 class="step"><span class="num">02</span>注文者情報・お支払い</h2><p class="hint">全拠点分をまとめてお支払いいただきます。</p>
 <div class="grid" id="buyer"><label>会社名・団体名（任意）<input id="company" maxlength="120"></label><label>お名前<input id="buyerName" required maxlength="80"></label><label>メールアドレス<input type="email" id="email" required></label><label>電話番号<input type="tel" id="phone" required></label><label>お支払い方法<select id="pay"><option value="card">クレジットカード</option><option value="bank">口座振込</option></select></label><label>注文者の郵便番号<input id="postal" required></label><label>注文者の住所<input id="address" maxlength="500" required></label><label>備考（任意）<textarea rows="2" id="note" maxlength="500"></textarea></label></div></section>
 <a href="/privacy-policy/">プライバシーポリシー</a></div></main>
-<dialog id="modal"><button id="close">戻る</button><h2>注文内容の確認</h2><pre id="summaryText" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><form id="confirm"><button type="submit" class="main" id="commit"></button></form><div id="status" role="status"></div><section hidden id="receipt" tabindex="-1">受付完了　注文番号 <b data-number></b>　お振込金額 <b data-total></b><pre data-bank></pre></section></dialog>
+<dialog id="modal"><button id="close">戻る</button><h2>注文内容の確認</h2><pre id="summaryText" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><form id="confirm"><button type="submit" class="main" disabled id="commit"></button></form><div id="status" role="status"></div><section hidden id="receipt" tabindex="-1">受付完了　注文番号 <b data-number></b>　お振込金額 <b data-total></b><pre data-bank></pre></section></dialog>
+<style>.availability{padding:8px 16px;background:#e7f4ef;color:#195447;font-size:14px;overflow-wrap:anywhere}.availability button{padding:8px 12px;border:1px solid currentColor;border-radius:14px;margin:4px;background:white;color:inherit}.availability [hidden]{display:none}</style>
 <style>.scroll{max-height:66vh}thead th{position:sticky;top:0;z-index:4;background:#f6faf7}thead th:first-child{z-index:6}thead details[open]{max-height:34vh;overflow:auto}dialog{max-height:85vh;overflow:auto}</style>
-<script src="/assets/security/form-security.js?v=20261021-v1"></script>
+<script defer src="/assets/security/form-security.js?v=20261021-v1"></script>
 <script>const formApi='https://script.google.com/macros/s/AKfycbxuGAYkdygkpMsxFQvxmSdu2TnRs7svrudmgwDVOQg9YKIAa1T-Q-v5YmXOf4b5fQCSJw/exec';
   async function requestId(payload) {
     const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(payload)));
@@ -41,11 +45,13 @@ function calc(s){
  const count=s.q.reduce((a,v)=>a+Number(v),0),sub=count*unit,fee=shipping(sub);
  return {count,sub,fee,total:sub+fee};
 }
-function render(){
+function render(rowsOnly=false){
  const mobile=innerWidth<=720;
  $('orders').style.minWidth=((mobile?104:214)+sites.length*(mobile?188:260))+'px';
+ const rows=items.map((item,j)=>'<tr><th scope="row"><div class="dish"><i aria-hidden="true">'+String(j+1)+'</i><div>'+item+'<small>660円</small></div></div></th>'+sites.map((s,i)=>'<td><div class="qty"><button data-change="-1" aria-label="拠点'+(i+1)+' '+item+'を減らす">−</button><input aria-label="拠点'+(i+1)+' '+item+'の食数" data-id="'+s.id+'" data-j="'+j+'" inputmode="numeric" value="'+esc(s.q[j])+'"><button data-change="1" aria-label="拠点'+(i+1)+' '+item+'を増やす">＋</button></div></td>').join('')+'</tr>').join('');
+ if(rowsOnly){$('orders').tBodies[0].innerHTML=rows;update();return}
  const fields=[['person','受取人'],['phone','配送先電話番号'],['zip','郵便番号'],['address','住所・建物名']];
- $('orders').innerHTML='<colgroup><col style="width:'+(mobile?104:214)+'px">'+sites.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">商品一覧<small>各660円 ／ 食</small><small>税込</small></th>'+sites.map((s,i)=>'<th scope="col"><div class="row"><span class="code">拠点 '+String(i+1).padStart(2,'0')+'</span><button data-del="'+s.id+'" '+(sites.length===2?'disabled':'')+'>削除</button></div><input aria-label="拠点'+(i+1)+' 拠点名" data-id="'+s.id+'" data-field="name" value="'+esc(s.name)+'" placeholder="配送先拠点名" maxlength="80"><details><summary>配送先を編集</summary>'+fields.map(([k,title])=>'<label>'+title+'<input data-id="'+s.id+'" data-field="'+k+'" value="'+esc(s[k])+'" maxlength="'+(k==='address'?180:80)+'"></label>').join('')+'</details></th>').join('')+'</tr></thead><tbody>'+items.map((item,j)=>'<tr><th scope="row"><div class="dish"><i aria-hidden="true">'+String(j+1)+'</i><div>'+item+'<small>660円</small></div></div></th>'+sites.map((s,i)=>'<td><div class="qty"><button data-change="-1" aria-label="拠点'+(i+1)+' '+item+'を減らす">−</button><input aria-label="拠点'+(i+1)+' '+item+'の食数" data-id="'+s.id+'" data-j="'+j+'" inputmode="numeric" value="'+esc(s.q[j])+'"><button data-change="1" aria-label="拠点'+(i+1)+' '+item+'を増やす">＋</button></div></td>').join('')+'</tr>').join('')+'</tbody><tfoot>'+['商品小計','送料','拠点合計'].map((x,j)=>'<tr><th scope="row">'+x+'</th>'+sites.map(s=>'<td id="cost'+s.id+'-'+j+'"></td>').join('')+'</tr>').join('')+'</tfoot>';update();
+ $('orders').innerHTML='<colgroup><col style="width:'+(mobile?104:214)+'px">'+sites.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">商品一覧<small>各660円 ／ 食</small><small>税込</small></th>'+sites.map((s,i)=>'<th scope="col"><div class="row"><span class="code">拠点 '+String(i+1).padStart(2,'0')+'</span><button data-del="'+s.id+'" '+(sites.length===2?'disabled':'')+'>削除</button></div><input aria-label="拠点'+(i+1)+' 拠点名" data-id="'+s.id+'" data-field="name" value="'+esc(s.name)+'" placeholder="配送先拠点名" maxlength="80"><details><summary>配送先を編集</summary>'+fields.map(([k,title])=>'<label>'+title+'<input data-id="'+s.id+'" data-field="'+k+'" value="'+esc(s[k])+'" maxlength="'+(k==='address'?180:80)+'"></label>').join('')+'</details></th>').join('')+'</tr></thead><tbody>'+rows+'</tbody><tfoot>'+['商品小計','送料','拠点合計'].map((x,j)=>'<tr><th scope="row">'+x+'</th>'+sites.map(s=>'<td id="cost'+s.id+'-'+j+'"></td>').join('')+'</tr>').join('')+'</tfoot>';update();
 }
 function update(){
  let count=0,sub=0,fee=0,invalid=false,active=0;
@@ -113,7 +119,7 @@ let busy=false,payload;
 $('close').onclick=()=>{if(!busy)$('modal').close()};
 $('modal').oncancel=e=>{if(busy)e.preventDefault()};
 $('preview').onclick=()=>{
- if(!items.length||busy||!ready())return;
+ if(busy||!currentCatalog()||!items.length||!ready())return;
  if(!/^\d{3}-?\d{4}$/.test(val('postal'))||!/^.{2,3}[都道府県].{3,}/.test(val('address')))return problem('注文者の郵便番号・住所を確認してください。',$('postal'));
  if(items.some((_,i)=>sites.reduce((n,s)=>n+Number(s.q[i]),0)>99))return problem('同一商品は全拠点合計で99食までです。');
  const expectedTotal=sites.reduce((n,s)=>n+calc(s).total,0);
@@ -132,7 +138,7 @@ function finishOrder(knownKey){
  back.scrollIntoView({block:'nearest'});
 }
 form.onsubmit=async e=>{
- e.preventDefault();if(!payload||busy)return;
+ e.preventDefault();if(!payload||busy||!currentCatalog()||!$('modal').open)return;
  busy=true;$('close').disabled=true;$('commit').disabled=true;
  let requested=false;
  try{
@@ -178,14 +184,83 @@ form.onsubmit=async e=>{
  }else{$('close').disabled=false;busy=false;$('commit').disabled=false;status.textContent='送信前の確認に失敗しました。再度お試しください。'}
  }
 };
-async function load(){
- try{
- const r=await fetch(formApi+'?action=bootstrap',{cache:'no-store'});
- const data=(await r.json()).data;
- if(!r.ok||!data.products.length||!data.products.every(p=>p.name&&/^[A-Za-z0-9._-]{1,80}$/.test(p.code)&&Number(p.price)===unit)||new Set(data.products.map(p=>p.code)).size!==data.products.length)throw Error();
- catalog=data.products;items=catalog.map(p=>esc(p.name));sites=[blank(1),blank(2)];render();$('add').disabled=$('preview').disabled=false;
- }catch{problem('商品情報を確認できません。時間をおいて再読み込みしてください。')}
+// Public snapshot for immediate display only. Checkout always requires a fresh catalog.
+const snapshot=[{"code":"03461005","name":"赤魚の麹味噌焼き","price":660},{"code":"03461024","name":"あじ西京焼き","price":660},{"code":"03461008","name":"厚揚げとそぼろの和風煮","price":660},{"code":"03461028","name":"親子煮","price":660},{"code":"03461012","name":"カレイの甘酢生姜ソース","price":660},{"code":"03461001","name":"さばの塩麹焼き","price":660},{"code":"03461003","name":"さわらの黒酢あん","price":660},{"code":"03461022","name":"鮭のちゃんちゃん焼き風","price":660},{"code":"03461023","name":"白身魚トマトソース","price":660},{"code":"03461009","name":"酢豚風炒め","price":660},{"code":"03461046","name":"チキンポトフ風","price":660},{"code":"03461040","name":"チンジャオロース","price":660},{"code":"03461015","name":"トマトソースハンバーグ","price":660},{"code":"03461045","name":"鶏と根菜の甘酢炒め","price":660},{"code":"03461010","name":"鶏肉のネギ塩レモン炒め","price":660},{"code":"03461030","name":"ドライカレー","price":660},{"code":"03461014","name":"バーベキューチキン","price":660},{"code":"03461002","name":"豚肉じゃが","price":660},{"code":"03461021","name":"豚肉とナスの味噌炒め","price":660},{"code":"03461006","name":"ぶりの生姜煮","price":660},{"code":"03461031","name":"ホキの塩麹マスタードソース","price":660},{"code":"03461013","name":"ポークチャップ","price":660},{"code":"03461032","name":"ミートオムレツ","price":660},{"code":"03461039","name":"メバルの照り焼き","price":660},{"code":"03461048","name":"若鶏のバジル焼き","price":660},{"code":"03461007","name":"若鶏の味噌焼き","price":660},{"code":"03461011","name":"麻婆豆腐","price":660},{"code":"03461058","name":"鶏のチリソース炒め","price":660},{"code":"03461004","name":"豚肉とブロッコリーの中華炒め","price":660}];
+let verified=false,checking=false,verifiedAt=0;
+const notice=$('catalogStatus'),retry=$('retryCatalog'),review=$('reviewCatalog');
+function lockCatalog(){
+ verified=false;payload=null;
+ $('preview').disabled=$('commit').disabled=true;
 }
-$('add').disabled=$('preview').disabled=true;
+function unlockCatalog(){
+ verified=true;
+ $('preview').disabled=$('commit').disabled=false;
+ review.hidden=true;
+}
+function reconcile(next){
+ const old=new Map(catalog.map((p,i)=>[p.code,i]));
+ const names=new Map(next.map(p=>[p.code,p.name]));
+ const affected=catalog.filter((p,i)=>names.get(p.code)!==p.name&&sites.some(s=>s.q[i]!=='0'));
+ const changed=next.length!==catalog.length||next.some((p,i)=>p.code!==catalog[i]?.code||p.name!==catalog[i]?.name);
+ if(changed){
+  // Keep delivery inputs mounted, including open panels and Japanese IME composition.
+  for(const s of sites)s.q=next.map(p=>{
+   const i=old.get(p.code);
+   return i!==undefined&&catalog[i].name===p.name?s.q[i]:'0';
+  });
+  catalog=next;items=next.map(p=>esc(p.name));
+  render(true);
+ }
+ verifiedAt=Date.now();
+ if(affected.length){
+  notice.textContent='販売終了・名称変更のため、次の商品を注文から外しました。食数と送料を再確認してください。'+affected.map(p=>p.name).join('、');
+  review.hidden=false;
+  return;
+ }
+ notice.textContent=changed?'最新の品揃えに更新しました。商品と食数をご確認ください。':'最新の商品を確認しました。';
+ unlockCatalog();
+}
+review.onclick=()=>{
+ if(checking||review.hidden||!verifiedAt)return;
+ notice.textContent='最新の商品・食数でお進みください。';
+ unlockCatalog();
+};
+async function load(){
+ if(checking||busy)return;
+ checking=true;lockCatalog();verifiedAt=0;
+ retry.hidden=review.hidden=true;
+ notice.textContent='最新の商品を確認中です。先に配送先や食数を入力できます。';
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),20000);
+ try{
+  const r=await fetch(formApi+'?action=bootstrap',{cache:'no-store',signal:controller.signal});
+  if(!r.ok)throw Error();
+  const result=await r.json(),next=result.data?.products;
+  if(result.success===false||!Array.isArray(next)||!next.length||
+    !next.every(p=>typeof p?.name==='string'&&p.name.trim()&&typeof p.code==='string'&&/^[A-Za-z0-9._-]{1,80}$/.test(p.code))||
+    new Set(next.map(p=>p.code)).size!==next.length)throw Error();
+  if(next.some(p=>!['number','string'].includes(typeof p.price)||Number(p.price)!==unit)){
+   notice.textContent='価格が変わった可能性があるため、表示金額では注文できません。最新情報を再読み込みしてください。';
+   retry.hidden=false;return;
+  }
+  reconcile(next);
+ }catch{
+  notice.textContent='最新の商品を確認できないため注文できません。入力を残したまま再読み込みしてください。';
+  retry.hidden=false;
+ }finally{clearTimeout(timer);checking=false}
+}
+function currentCatalog(){
+ if(!verified)return false;
+ if(Date.now()-verifiedAt>=900000){
+  $('modal').close();load();return false;
+ }
+ return true;
+}
+retry.onclick=load;
+catalog=snapshot;items=catalog.map(p=>esc(p.name));sites=[blank(1),blank(2)];
+render();
 load();
+window.addEventListener('pageshow',e=>{
+ if(e.persisted&&!busy&&review.hidden){$('modal').close();load()}
+});
 </script></html>
