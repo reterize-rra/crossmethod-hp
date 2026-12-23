@@ -124,6 +124,17 @@ async function openSites(ref){
  try{
   const g=await request(null);
   if(!g.id||!g.number)throw Error();
+  const requested=v=>({'8:00-12:00':'午前中','14:00-16:00':'14時-16時','16:00-18:00':'16時-18時','18:00-20:00':'18時-20時','19:00-21:00':'19時-21時','指定なし':'指定なし'}[v]||'未確認');
+  const info=t=>panel.insertBefore(el('p',t),root);
+  info('公式HP　'+g.number+'　注文者 '+g.buyer);
+  info('支払 '+({paid:'入金済み',pending:'未確認',failed:'失敗'}[g.status]||g.status)+' ／ 対応 '+g.fulfillment);
+  if(g.single){
+   info('配送先　〒'+g.postal+' '+g.address);
+   info('希望時間帯（未確定）　'+requested(g.requested));
+   for(const item of g.items)info(item.name+' × '+item.qty);
+   info('メーカー履歴と照合してください。ここから発注は行いません。');return;
+  }
+  for(const site of g.sites)info(site.label+' ／ 希望時間帯（未確定）　'+requested(g.requests?.[site.id]));
   const parent={orderId:g.id,number:g.number};
   panel.insertBefore(el('p','メーカー履歴と各拠点の配送先・商品・数量を照合してから記録してください。発注やメール送信は行いません。'),root);
   if(g.method==='bank'&&g.status==='pending'&&g.fulfillment==='payment_pending'){
