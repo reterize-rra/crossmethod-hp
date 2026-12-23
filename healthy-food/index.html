@@ -512,7 +512,7 @@
           <label>電話番号<input name="phone" autocomplete="tel" type="tel" required></label>
           <label>郵便番号<input name="postalCode" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{3}-?[0-9]{4}" placeholder="123-4567" required></label>
           <label class="full">配送先住所<textarea name="address" autocomplete="street-address" required rows="3"></textarea></label>
-          <label class="full">支払い方法
+          <label class="full">希望時間帯（任意）<select name="requestedDeliveryTimeWindow"><option value="指定なし">指定なし</option><option value="8:00-12:00">午前中</option><option value="14:00-16:00">14時-16時</option><option value="16:00-18:00">16時-18時</option><option value="18:00-20:00">18時-20時</option><option value="19:00-21:00">19時-21時</option></select></label><label class="full">支払い方法
             <select name="paymentMethod" required>
               <option value="">選択してください</option>
               <option value="口座振込">口座振込</option>
@@ -524,7 +524,7 @@
 
         <p>お支払い確認後、発送準備を開始します。</p>
         <p role="status" aria-live="polite"></p>
-        <button class="hf-btn hf-btn-primary hf-submit-button" type="submit">注文を確定する</button>
+        <button class="hf-btn hf-btn-primary hf-submit-button" type="submit" disabled>注文を確定する</button>
 
       </form>
       <section id="food-receipt" class="food-receipt" tabindex="-1" hidden>
@@ -536,9 +536,9 @@
     </div>
   </div>
 
-  <script src="/assets/healthy-food/checkout.js?v=2"></script>
+  <script src="/assets/healthy-food/checkout.js?v=ops6"></script>
 <script src="/assets/security/form-security.js?v=20261021-v1"></script>
-  <script src="/assets/healthy-food/healthy-food.js?v=20261202-consultation"></script>
+  <script src="/assets/healthy-food/healthy-food.js?v=ops6"></script>
   <script src="/assets/managed/site-links.js"></script>
 </body>
 </html>

@@ -145,6 +145,7 @@
 
       if (products.length) {
         state.products = products;
+        if(products.length===result.data.products.length && new Set(products.map(p=>p.code)).size===products.length)state.loadedAt=Date.now();
       }
 
       const settings = result.data.settings || {};
@@ -560,11 +561,21 @@
     setupFaq();
     setupModals();
 
+    state.loadedAt=0;
     await fetchManagedProducts();
 
     updatePriceDisplays();
     renderProducts();
     renderOrderTable();
+    const form=document.getElementById('order-form');
+    if(form){
+      if(state.loadedAt){
+        form.dataset.checked=String(state.loadedAt);
+        form.querySelector('[type=submit]').disabled=false;
+      }else{
+        form.querySelector('[role=status]').textContent='商品を確認できません。ページを再読み込みしてください。';
+      }
+    }
   }
 
   if (document.readyState === "loading") {

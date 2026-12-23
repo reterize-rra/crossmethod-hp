@@ -40,6 +40,10 @@
             postalCode:customer.postalCode.trim(), address:customer.address.trim()},
           deliverySameAsPurchaser:true, expectedTotal, company:customer.company.trim(), note:customer.message.trim(),
           items:items.map(i => ({product_code:i.code, quantity:i.quantity}))};
+        const choice=form.elements.requestedDeliveryTimeWindow;
+        if(!choice || !(Date.now()>=Number(form.dataset.checked)&&Date.now()-Number(form.dataset.checked)<900000))throw Error('最新の商品を確認できません。再読み込みしてください。');
+        payload.requestedDeliveryTimeWindow=choice.value;
+        if(!window.confirm('希望時間帯　'+choice.selectedOptions[0].textContent+'\n合計　'+expectedTotal.toLocaleString('ja-JP')+'円\n注文手続きへ進みますか？'))return;
         const attempt = await requestId(payload);
         status.textContent = '注文を確認しています…';
         const verification = await window.HPFormSecurity.prepare(form, 'food_order', formApi, payload);
@@ -86,7 +90,7 @@
         status.textContent = error instanceof TypeError ? '通信を確認して、同じ内容でもう一度お試しください。' : error.message;
       } finally {
         pending = false;
-        button.disabled = false;
+        button.disabled = !(Date.now()>=Number(form.dataset.checked)&&Date.now()-Number(form.dataset.checked)<900000);
       }
     });
   }
