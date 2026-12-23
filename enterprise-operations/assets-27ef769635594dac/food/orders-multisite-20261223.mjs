@@ -128,6 +128,32 @@ async function openSites(ref){
   const info=t=>panel.insertBefore(el('p',t),root);
   info('公式HP　'+g.number+'　注文者 '+g.buyer);
   info('支払 '+({paid:'入金済み',pending:'未確認',failed:'失敗'}[g.status]||g.status)+' ／ 対応 '+g.fulfillment);
+  if(g.status==='paid'&&g.fulfillment!=='cancelled'){
+   const box=el('section',''),note=el('p','新規HP注文のみ。宛先と内容は運営管理画面内で確認してください。');
+   let timer,version=0;
+   const clear=()=>{version++;clearTimeout(timer);box.replaceChildren();note.textContent='原文は閉じています。'};
+   const hide=()=>{if(document.hidden)clear()};
+   const open=button('注文者宛の自動返信を確認',async()=>{
+    if(open.disabled||current!==generation||sameUser!==owner)return;
+    clear();const v=version;
+    open.disabled=true;note.textContent='注文と送信記録を照合中…';
+    try{
+     const {data:m,error}=await checked(current,()=>client.rpc('operator_hp_original',{p_ref:ref}));
+     if(v!==version||current!==generation||sameUser!==owner||!box.isConnected||document.hidden)return;
+     if(error||!m||m.number!==g.number||m.state!=='MAILAPP_RETURNED'||
+        ![m.subject,m.recipient,m.body].every(t=>typeof t==='string'&&t.trim().length))throw Error();
+     const body=el('pre',m.body);body.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:44vh;overflow:auto';
+     box.append(el('p','宛先　'+m.recipient),el('p','件名　'+m.subject),body,button('原文を閉じる',clear));
+     note.textContent='送信処理の記録です。配達状況は未確認です。2分後に自動で閉じます。';
+     timer=setTimeout(clear,120000);
+    }catch{if(v===version)note.textContent='原本を確認できません。再送は行いません。'}
+    finally{open.disabled=false}
+   });
+   panel.insertBefore(open,root);panel.insertBefore(note,root);panel.insertBefore(box,root);
+   document.addEventListener('visibilitychange',hide);
+   const observer=new MutationObserver(()=>{if(!box.isConnected){clear();document.removeEventListener('visibilitychange',hide);observer.disconnect()}});
+   observer.observe(panel,{childList:true});
+  }
   if(g.single){
    info('配送先　〒'+g.postal+' '+g.address);
    info('希望時間帯（未確定）　'+requested(g.requested));
