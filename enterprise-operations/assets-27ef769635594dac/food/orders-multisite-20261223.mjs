@@ -133,7 +133,7 @@ async function openSites(ref){
    let timer,version=0;
    const clear=()=>{version++;clearTimeout(timer);box.replaceChildren();note.textContent='原文は閉じています。'};
    const hide=()=>{if(document.hidden)clear()};
-   const open=button('注文者宛の自動返信を確認',async()=>{
+   const open=button('注文者宛の自動返信を確認・発送案内を準備',async()=>{
     if(open.disabled||current!==generation||sameUser!==owner)return;
     clear();const v=version;
     open.disabled=true;note.textContent='注文と送信記録を照合中…';
@@ -145,6 +145,13 @@ async function openSites(ref){
      const body=el('pre',m.body);body.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:44vh;overflow:auto';
      box.append(el('p','宛先　'+m.recipient),el('p','件名　'+m.subject),body,button('原文を閉じる',clear));
      note.textContent='送信処理の記録です。配達状況は未確認です。2分後に自動で閉じます。';
+     const valid=()=>current===generation&&owner===sameUser&&v===version&&box.isConnected&&!document.hidden;
+     adviceUI(box,g,m,async(site,action,data)=>{
+      if(!valid())throw Error();
+      const r=await checked(current,()=>client.rpc('operator_hp_advice',{p_ref:ref,p_site:site,p_action:action,p_data:data}));
+      if(!valid()||r.error||!r.data)throw Error();
+      return r.data;
+     },valid);
      timer=setTimeout(clear,120000);
     }catch{if(v===version)note.textContent='原本を確認できません。再送は行いません。'}
     finally{open.disabled=false}
@@ -277,3 +284,78 @@ try{
  const match=/^#hp-sites-([0-9a-f]{24})$/.exec(location.hash);
  if(match)await openSites(match[1]);else await list();}
 }catch{signedOut();}
+
+function adviceUI(host,g,m,rpc,valid){
+ const from='外部相談窓口 <soudan-madoguchi@tsunagari-jp.com>',subject='健康食 発送のご連絡';
+ const slots={'8:00-12:00':'午前中','14:00-16:00':'14時-16時','16:00-18:00':'16時-18時','18:00-20:00':'18時-20時','19:00-21:00':'19時-21時','指定なし':'指定なし'};
+ if(!g.buyer||!m.body||!m.subject||m.number!==g.number||!/^([^\s<>,;@]+)@[^\s<>,;@]+$/.test(m.recipient))return;
+ for(const site of g.single?[{id:1,label:'単拠点'}]:g.sites){
+  const dest=g.single?g:g.delivery.find(x=>x.id===site.id);
+  if(!dest||!dest.address||!dest.postal)continue;
+  const root=el('details',''),title=el('summary','発送案内 ｜ '+site.id+'　'+site.label);
+  root.append(title);host.append(root);
+  const form=el('form',''),msg=el('p',''),out=el('section','');
+  root.append(msg,form,out);
+  const field=(key,label,type='text')=>{
+   const row=el('label',label+'　'),n=el('input','');n.name=key;n.type=type;n.required=true;n.autocomplete='off';row.style.display='block';row.append(n);form.append(row);return n;
+  };
+  const maker=field('maker','メーカー履歴の注文番号');
+  let busy=false;
+  async function run(fn){
+   if(busy||!valid())return;
+   busy=true;
+   try{await fn()}catch{if(valid()){out.replaceChildren();form.hidden=true;msg.textContent='確認を停止しました。再操作せず記録を再確認してください。'}}
+   finally{busy=false}
+  }
+  function outcome(){
+   out.replaceChildren();form.hidden=false;
+   for(const n of [...form.children].slice(1))n.remove();
+   msg.textContent='引継ぎ済み・再作成不可。正式アドレスの送信済みで宛先、注文番号、対象拠点、本文を確認してください。';
+   form.onsubmit=e=>e.preventDefault();
+   for(const [k,label] of [['sent_checked','送信済みを目視確認'],['failed','失敗を確認'],['unknown','結果不明']]){
+    form.append(button(label,()=>run(async()=>{
+     if(!maker.value||!confirm(label+' として記録します。再作成はできません。'))return;
+     const v=await rpc(site.id,k,{maker:maker.value.trim(),number:g.number,reviewed:true});
+     if(v.state!==k)throw Error();
+     form.hidden=true;msg.textContent=label+' ／ 再送不可。配達は未確認です。';
+    })));
+   }
+  }
+  form.hidden=true;
+  root.ontoggle=()=>{if(root.open&&!root.dataset.loaded)run(async()=>{
+   const {state}=await rpc(site.id,'status',{});
+   root.dataset.loaded='yes';
+   if(state==='held')return outcome();
+   if(state!=='unchecked'){msg.textContent=({sent_checked:'送信済みを目視確認',failed:'失敗',unknown:'結果不明'}[state]||'未確認')+' ／ 再送不可';return}
+   if(!g.single&&(!g.active||!['confirmed','shipped'].includes(site.phase)||site.carrier!=='ヤマト運輸'||!dest.reference)){msg.textContent='メーカーの納品予定確定と配送業者の照合が必要です。';return}
+   form.hidden=false;
+   field('number','HP注文番号');field('postal','配送先郵便番号');field('address','メーカー履歴の住所');field('recipient','原文の宛先','email');
+   field('day','確定納品日','date');
+   const slot=el('select','');slot.name='slot';slot.required=true;slot.add(new Option('確定時間帯',''));
+   for(const [v,t] of Object.entries(slots))slot.add(new Option(t,v));form.append(slot);
+   field('checked','ヤマト運輸・メーカー受付・対象拠点・全明細一致','checkbox');
+   if(g.method==='bank')field('bank','BOSSの入金確認・ピット報告済み','checkbox');
+   field('unsent','正式メールの送信済み・送信トレイ・下書きに同じ案内なし','checkbox');
+   const go=el('button','原文と照合してプレビュー');go.type='submit';form.append(go);
+   form.oninput=()=>out.replaceChildren();
+   form.onsubmit=e=>{e.preventDefault();run(async()=>{
+    const data=Object.fromEntries(new FormData(form));
+    Object.assign(data,{checked:data.checked==='on',unsent:data.unsent==='on',bank:data.bank==='on',carrier:'ヤマト運輸'});
+    const check=async action=>{
+     const r=await rpc(site.id,action,data);
+     if(r.state!==action||!['body','subject','number','recipient','capture'].every(k=>r.original[k]===m[k]))throw Error();
+    };
+    await check('preview');
+    const [y,mo,dd]=data.day.split('-');
+    const text=[g.buyer+' 様','いつもお世話になります。\n外部相談窓口 運営局です。','この度は、健康食をご注文いただき、誠にありがとうございます。','ご注文いただいた商品の手配が完了いたしましたので、お届け予定をご案内いたします。','注文番号：'+g.number+(g.single?'':'\n対象拠点：'+site.id+'　'+site.label)+'\nお届け予定日：'+y+'年'+Number(mo)+'月'+Number(dd)+'日\nお届け時間帯：'+slots[data.slot]+'\n配送業者：ヤマト運輸','商品がお手元に届くまで、今しばらくお待ちくださいませ。\n日々のお食事を楽しんでいただけましたら幸いです。','外部相談窓口運営局\nhttps://www.tsunagari-jp.com/','---------- 元のメール ----------\n宛先：'+m.recipient+'\n件名：'+m.subject+'\n\n'+m.body.split(/\r?\n/).map(x=>'> '+x).join('\n')].join('\n\n');
+    const preview=el('pre',from+'\n'+m.recipient+'\n'+subject+'\n\n'+text);preview.style.whiteSpace='pre-wrap';preview.style.overflowWrap='anywhere';
+    const hold=button('BOSS用に引継ぎを記録',()=>run(async()=>{
+     if(!hold.isConnected||!confirm('この拠点の案内を1回分確保し、以後の再作成を止めます。送信はMacメールでBOSSが行います。'))return;
+     form.hidden=true;await check('hold');outcome();
+     out.append(el('p','正式差出人を選び、以下をMacメールに転記します。送信操作はBOSS限定です。'),preview);
+    }));
+    out.replaceChildren(preview,hold);
+   })};
+  })};
+ }
+}
