@@ -1646,7 +1646,7 @@ function positionPrioritySections() {
   if (!main) return;
   const ids = [
     "hero", "our-story", "juniku-preview", "news", "evidence", "chat-warning",
-    "field-topics", "diagnostics", "voice-behind", "evaluation-feature", "services", "achievements",
+    "field-topics", "ai-solution-feature", "diagnostics", "voice-behind", "evaluation-feature", "services", "achievements",
     "healthyfood", "certification", "flow", "business-guides"
   ];
   const sections = new Map(Array.from(main.children, node => [node.dataset.sectionId || node.id, node]));
