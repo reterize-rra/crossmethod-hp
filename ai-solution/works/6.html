@@ -1,0 +1,111 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none'">
+<title>MESA ｜ ビストロ 小麦と月　シフト管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#183c36;font:15px/1.6 "Hiragino Sans","Yu Gothic",sans-serif;--green:#104e43;--line:#dee5df;--muted:#536e68}header,.bar{background:#103f37;color:white}header>div,main,footer,.buttons{width:min(1320px,93%);margin:auto}header>div,.row,.buttons,.person{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}header>div{height:68px}header b{font:700 24px Georgia;letter-spacing:2px}header b:before{content:'◒';color:#ffc18c;margin-right:9px}header span{margin-left:auto}button{font:600 14px/1.5 inherit;font-family:inherit;font-weight:600;font-size:14px;border:1px solid #c7d7d0;background:white;color:var(--green);padding:11px 15px;cursor:pointer;border-radius:11px}button:hover,button:focus-visible{outline:3px solid #fcac74;outline-offset:1px}header button,.back{background:transparent;border:none;color:inherit}main{padding-top:22px;outline:none}nav{display:flex;gap:5px;margin-bottom:22px}nav span{flex:1;font-size:14px;padding:10px 14px;border-radius:8px;color:#58706b;background:#e5ebe4}nav .active,.selected,.primary{background:var(--green);color:white;border-color:var(--green)}nav b{margin-right:9px}.primary{padding:14px 28px;min-width:285px;font-size:16px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.4vw,35px);letter-spacing:-.045em}h2{font-size:21px}h3{font-size:17px}.muted,small{font-size:13px;color:var(--muted)}.muted{font-size:14px}.label{font-size:12px;font-weight:700;letter-spacing:.06em}.tag,.p{display:inline-block;padding:4px 10px;background:#d9f3e6;color:#146446;border-radius:20px;font-weight:700;font-size:12px}.panel,.dark,.phone,.warning,.good{padding:22px;background:white;border:1px solid var(--line);border-radius:18px;min-width:0}.dark{background:#123f38;color:white;border:none}.dark small{color:#c4ded4}.dark h2{color:#ffd2ac}.sp{margin-top:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.start{grid-template-columns:minmax(350px,420px) 1fr;align-items:center;max-width:1100px;margin:20px auto;gap:5%}.phone{border:8px solid #173f38;box-shadow:0 14px 30px #0c3c3515;border-radius:34px;padding:20px;background:#fcfcfa}.phone:before{content:"";display:block;width:60px;height:5px;background:#d3ded9;margin:0 auto 14px;border-radius:10px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:15px 0}.calendar div{padding:6px 0;border-radius:7px;font-size:12px;background:#eee}.calendar b{display:block;font-size:15px}.L{background:#ffebc9!important;color:#86410c}.D{background:#dbebfe!important;color:#25528d}.K{background:#e8defc!important;color:#5e4096}.G{background:#d7f1e7!important;color:#11634b}.R{background:#ffe1d7!important;color:#a33212}.off{color:#73837e;background:#edf1ef!important}.calendar .both{background:#d9f1e5}.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}.p{padding:4px 8px;border-radius:6px}.big{font:bold 44px Arial;letter-spacing:-2px}.metric{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.metric>div{background:white;padding:12px 16px;border:1px solid var(--line);border-radius:12px}.metric strong{display:block;font:bold clamp(20px,2vw,30px) Arial;margin:3px 0}.block{padding:15px 0;border-bottom:1px solid var(--line)}.block:last-child{border:none}.warning,.good{background:#fff0e6;border-color:#ffc5a3;color:#953112;padding:15px 19px}.good{background:#dff3e7;color:#155c43;border-color:#bddfca}.wrap{overflow:auto;max-height:63vh;margin-top:12px;border:1px solid var(--line);border-radius:10px;isolation:isolate}.wrap:focus-visible{outline:2px solid #23745b}table{width:100%;border-spacing:0;font-size:13px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e7ebe8;padding:5px 4px;height:37px}th{background:#f5f7f4}th:first-child{position:sticky;left:0;z-index:2;text-align:left;padding-left:12px;border-right:1px solid var(--line)}thead th{position:sticky;top:0;z-index:3}thead th:first-child{z-index:4}tbody th{background:white}tr:last-child>*{border-bottom:0}td span{display:block;min-width:38px;border-radius:5px;padding:4px;font-size:12px;font-weight:600}.fri{background:#fff2e7}thead .fri{background:#ffddbf}.sun{color:#bb4e2d}.scroll{display:none}.bar{position:sticky;bottom:0;z-index:6;background:white;color:#183c36;border-top:1px solid #d8e2dc;padding:12px 0 calc(12px + env(safe-area-inset-bottom))}.buttons{flex-wrap:nowrap}footer{font-size:12px;color:#56716a;padding:17px 0}.daypick{display:flex;gap:5px;overflow:auto;padding:5px}.daypick button{flex:1;min-width:52px;padding:5px}.tile{padding:13px 0;border-bottom:1px solid #dce7e1}.person{justify-content:flex-start}.avatar{display:grid;place-items:center;width:43px;height:43px;border-radius:100%;font-weight:bold;background:#f7c6a3;color:#754225}.person button{margin-left:auto}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.tabs button{flex:1;white-space:nowrap}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.slots>div{padding:13px;border-radius:12px;background:#edf6f2}.slots b{display:block;font-size:19px}.flow{padding:18px;background:#f5f6f2;border-radius:14px}.flow b{color:#af4819}.flow p{margin-top:4px}.gantt td{min-width:49px;border-right:1px solid #eff1ef}.gantt span{height:27px}.gantt td[colspan]{padding:3px}.focus{outline:2px solid #138568;outline-offset:-2px}.summary{background:#e7f4ec}.price{font-weight:bold;font-size:15px}.bar button[hidden]{display:none}header small{color:#cfe6dc}.tight{max-width:960px;margin:18px auto}
+@media(max-width:1120px){.scroll{display:block}.metric>div{padding:10px}.start{gap:14px}}
+@media(max-width:790px){body{font-size:14px}header>div{height:55px;gap:6px}header b{font-size:18px}header span{font-size:12px}header small,.buttons small{display:none}header button,.back{padding:5px;font-size:12px}main{padding-top:12px}nav{gap:3px;margin-bottom:12px}nav span{padding:6px 1px;font-size:11px;text-align:center}nav b{display:block;margin:0}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.panel,.dark,.good,.warning{padding:14px}.phone{width:100%;max-width:395px;margin:auto;padding:13px;border-width:5px}.calendar{margin:9px 0}.calendar div{padding:4px 0;font-size:11px}.calendar b{font-size:13px}.metric,.slots{grid-template-columns:1fr 1fr;gap:6px}.metric strong{font-size:21px}.metric small,small{font-size:12px}.primary{min-width:0;flex:1;padding:13px 6px;font-size:14px}.row,.person{gap:8px}.tabs button{font-size:12px;padding:10px 6px}.tabs{display:grid;grid-template-columns:1fr 1fr}.wrap{max-height:54vh}.slots>div{padding:8px}.slots b{font-size:16px}.muted{font-size:13px}h2{font-size:18px}.person button{padding:10px}.start{margin-top:13px}th:first-child{padding-left:7px}.big{font-size:32px}.sp{margin-top:12px}.flow{padding:13px}.legend{gap:5px}.buttons{gap:6px}.daypick button{min-width:44px}}
+@media(max-width:790px){
+main.final nav{display:none}main.final h1{font-size:20px}main.final>.row{gap:3px}main.final .tag{font-size:11px}
+main.final .metric{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:8px}main.final .metric>div{padding:6px 1px;text-align:center}main.final .metric small{font-size:10px}main.final .metric strong{font-size:clamp(11px,3.7vw,16px)}
+main.final>.tabs{display:flex;flex-wrap:nowrap;gap:4px;margin-top:9px}main.final>.tabs button{padding:9px 1px}
+main.final .good{padding:8px 10px;font-size:12px;margin-top:6px}main.final .panel{padding:10px}main.final .legend{margin-top:6px;gap:4px}main.final .legend .p{font-size:10px;padding:3px 5px}
+main.final .slots{display:flex;gap:3px;margin:5px 0}main.final .slots>div{flex:1;padding:5px 1px;text-align:center}main.final .slots small{font-size:10px}main.final .slots b{font-size:13px}
+main.final .daypick{margin-top:6px}main.final .wrap{margin-top:6px}
+}
+@media(min-width:791px){main.final .panel{padding:15px 20px}main.final .legend{margin-top:6px}main.final .muted{margin-top:6px}}
+</style>
+<header><div><b>MESA</b><small>シフト管理　／　体験版</small><span>ビストロ 小麦と月　中目黒店</span><button id="reset">↺ 最初から</button></div></header>
+<main id="app" tabindex="-1"></main>
+<footer>架空の店舗・スタッフによる体験版です。実際の提出、連絡、給与計算は行いません。</footer>
+<div class="bar"><div class="buttons"><button id="back" class="back">← 戻る</button><small id="info"></small><button class="primary" id="next"></button></div></div>
+<script>
+const names='水野 葵,林 直人,宮内 優,田辺 玲,原 夏帆,安田 陸,黒田 凛,北村 空,森 陽介,岩井 紬,中西 蓮,金井 杏,長谷 彩,東 海斗,大島 蘭'.split(',')
+const days=Array.from({length:15},(_,d)=>d),staff=days.map(i=>({i,name:names[i],pos:i<8?'ホール':'キッチン',wage:[1350,1420,1400,1300,1320,1450,1380,1500,1650,1550,1430,1490,1600,1580,1520][i]}))
+const wd=d=>'月火水木金土日'[d%7],period=['ランチ','ディナー'],hours=['11:00–15:00','17:00–22:00'],duration=[4,5]
+const need=(d,k)=>[[2,2,2,2,2,3,3],[2,2,2,2,4,3,3],[2,2,2,2,2,2,2],[2,2,2,2,3,3,2]][k][d%7]
+function wish(i,d){
+if(d===4&&i<8)return ['応援','応援','夜','夜','夜','昼','昼','休'][i]
+let local=i<8?i:i-8
+if((local+d*2)%7===0||(i===7&&d%7===2))return '休'
+return (d+i*3)%5===0?'昼':(d+i*3)%5===1?'夜':'両'}
+const sales=d=>[165000,170000,175000,180000,295000,310000,270000][d%7]
+function sum(arr,fn){return arr.reduce((a,x)=>a+fn(x),0)}
+const shifts=(i,d)=>roster[i][d],load=(i,d)=>sum(days.filter(t=>Math.floor(t/7)===Math.floor(d/7)),t=>shifts(i,t)===null?0:duration[shifts(i,t)%2])
+function fits(i,d,k,help=false){
+let w=wish(i,d)
+if((i<8)!==(k<2)||shifts(i,d)!==null||!(w==='両'||w===['昼','夜'][k%2]||help&&w==='応援'&&k===1))return false
+if(load(i,d)+duration[k%2]>30)return false
+let n=1
+for(let step of [-1,1])for(let t=d+step;t>=0&&t<15&&shifts(i,t)!==null;t+=step)n++
+return n<=6}
+function count(d,k){return staff.filter(s=>shifts(s.i,d)===k).length}
+function gaps(){return days.flatMap(d=>[0,1,2,3].map(k=>({d,k,missing:need(d,k)-count(d,k)}))).filter(x=>x.missing!==0)}
+let roster
+function generate(){
+roster=staff.map(()=>days.map(()=>null))
+for(let d of days)for(let k of [1,3,0,2]){
+let pool=days.filter(i=>fits(i,d,k))
+pool.sort((a,b)=>Number(wish(a,d)==='両')-Number(wish(b,d)==='両')||load(a,d)-load(b,d)||a-b)
+for(let i of pool.slice(0,need(d,k)))roster[i][d]=k}}
+const work=(i,d)=>shifts(i,d)===null?0:duration[shifts(i,d)%2],cost=d=>sum(staff,s=>s.wage*work(s.i,d)),total=()=>sum(days,cost)
+const $=s=>document.querySelector(s),money=n=>'¥'+n.toLocaleString('ja-JP'),date=d=>'2/'+(d+1)+'（'+wd(d)+'）',range='2027年2月1日〜15日',role=k=>(k<2?'ホール':'キッチン')+'・'+period[k%2]
+const styles=['L','D','G','K'],code=['ホ昼','ホ夜','キ昼','キ夜'],wc={昼:'L',夜:'D',応援:'R',休:'off',両:'both'}
+const titles=['スマホで希望を提出','配置条件を確認','半月分のシフト案','金曜夜の応援を調整','確定シフト']
+const steps=['希望回収','配置条件','自動作成','不足調整','確定表']
+let page=0,chosen=0,tab=0,day=4,person=0,approved=false
+const tag=(v,c='')=>'<span class="p '+c+'">'+v+'</span>'
+const btn=(a,v,on=false)=>'<button data-a="'+a+'" class="'+(on?'selected':'')+'" aria-pressed="'+on+'">'+v+'</button>'
+const metric=arr=>'<div class="metric">'+arr.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div>'
+const user=i=>'<div class="person"><div class="avatar">'+names[i][0]+'</div><div><h3>'+names[i]+'</h3><small>'+staff[i].pos+'　／　時給 '+money(staff[i].wage)+'</small></div></div>'
+const table=(name,head,rows,c='')=>'<div class="wrap" tabindex="0" role="region" aria-label="'+name+'"><table class="'+c+'"><thead><tr>'+head.map((v,i)=>'<th class="'+(i===head.indexOf('5<br>金')?'fri':'')+'">'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'
+const tr=(n,vs)=>'<tr><th scope="row">'+n+'</th>'+vs.map((v,i)=>'<td class="'+(i===(vs.length===17&&String(vs[0]).includes('ホール')||vs[0]==='キッチン'?6:4)&&vs.length>=15?'fri':'')+'">'+v+'</td>').join('')+'</tr>'
+const legend='<div class="legend sp">'+code.map((v,k)=>tag(v+' '+role(k),styles[k])).join('')+'</div>'
+const hoursNote='<p class="muted sp">昼 11:00–15:00（4h）　夜 17:00–22:00（5h）</p>'
+const hint='<small class="scroll">表を左右にスクロールできます。左列は固定です。</small>'
+function phone(i,final=false){
+return '<section class="phone"><div class="row"><b>'+(final?'あなたの勤務表':'シフト希望')+'</b><span class="tag">'+(final?'確定':'✓ 提出済み')+'</span></div><div class="sp">'+user(i)+'</div><div class="calendar">'+[...'月火水木金土日'].map(v=>'<small>'+v+'</small>').join('')+days.map(d=>{let k=final?shifts(i,d):null,w=wish(i,d);return '<div class="'+(final?styles[k]||'off':wc[w])+'"><b>'+(d+1)+'</b>'+(final?k===null?'休':k%2?'夜':'昼':w)+'</div>'}).join('')+'</div>'+hoursNote+(final?'<div class="good sp">'+sum(days,d=>+!!work(i,d))+'日勤務　／　実働 '+sum(days,d=>work(i,d))+'時間</div>':'<small>両＝昼か夜のどちらか　休＝休み希望<br>応援＝依頼があれば夜に勤務可能</small>')+'</section>'}
+function start(){return '<div class="grid start">'+phone(0)+'<div><div class="dark"><small>店長の回収状況　／　2月前半</small><div><span class="big">15</span> / 15 名　提出完了</div><p>ホール 8名　・　キッチン 7名</p></div><div class="panel sp"><h2>金曜の夜、誰に頼める？</h2><p class="sp">水野さんは2月5日の夜を「応援」で提出。普段の勤務には入れず、人が足りないときだけ声をかけられます。</p><div class="flow sp"><b>このあと店長として体験</b><p>希望をもとに15日分を自動作成し、足りない枠を調整。最後に全員の勤務表と人件費を確認します。</p></div></div></div></div>'}
+const head=days.map(d=>(d+1)+'<br>'+wd(d))
+function conditions(){return '<section class="panel sp"><h2>曜日ごとの必要人数</h2>'+hoursNote+table('必要人数',['持ち場',...'月火水木金土日'],[0,1,2,3].map(k=>tr(tag(code[k],styles[k]),days.slice(0,7).map(d=>need(d,k)+'名'))))+'<p class="muted sp">1日1枠・週30時間まで（月曜始まり）・最大6連勤。全枠は休憩なしの短時間勤務。期間内の店舗ルールです。</p></section><section class="panel sp"><h2>15名の勤務希望と担当</h2><p class="muted">昼・夜はその枠のみ。両はどちらか1枠。休み希望と応援枠は自動配置から除きます。</p>'+hint+table('勤務希望',['氏名','担当','時給',...head],staff.map(s=>tr(s.name,[s.pos,money(s.wage),...days.map(d=>tag(wish(s.i,d),wc[wish(s.i,d)]))])))+'</section>'}
+function stats(){return metric([['不足人数',sum(gaps(),x=>Math.max(0,x.missing))+' 名'],['延べ勤務',sum(days,d=>sum(days,i=>work(i,d)))+' h'],['予定人件費',money(total())],['人件費率',(total()/sum(days,sales)*100).toFixed(1)+'%']])}
+function board(){return '<section class="panel sp"><div class="row"><h2>全員の勤務表</h2><small>15名 × 15日　／　休＝非勤務</small></div>'+legend+hoursNote+hint+table('半月のシフト',['スタッフ',...head,'実働','人件費'],staff.map(s=>tr(s.name,[...days.map(d=>{let k=shifts(s.i,d);return k===null?'<small>休</small>':tag(code[k],styles[k]+(approved&&s.i===chosen&&d===4?' focus':''))}),sum(days,d=>work(s.i,d))+'h',money(sum(days,d=>work(s.i,d))*s.wage)] )).concat([0,1,2,3].map(k=>tr(code[k]+' 配置/必要',days.map(d=>tag(count(d,k)+'/'+need(d,k),count(d,k)===need(d,k)?'G':'R')).concat(['',''])))))+'</section>'}
+function status(){return gaps().length?gaps().map(x=>'<div class="warning sp"><b>'+date(x.d)+'　'+role(x.k)+'　'+(x.missing>0?x.missing+'名不足':'過剰')+'</b>　'+hours[x.k%2]+'　配置 '+count(x.d,x.k)+' / 必要 '+need(x.d,x.k)+'名</div>').join(''):'<div class="good sp"><b>✓ 全60枠が必要人数と一致</b>　2/5（金）夜のホールに'+names[chosen]+'さんを追加しました。</div>'}
+function candidates(){return days.filter(i=>wish(i,4)==='応援'&&fits(i,4,1,true))}
+function adjust(){return status()+'<div class="tight">'+(approved?'<section class="panel">'+user(chosen)+'<div class="flow sp">店長　2月5日のホール、17時から22時までお願いできますか？</div><div class="good sp">'+names[chosen]+'　はい、その時間で入れます。</div><p class="sp">承諾を反映しました（模擬）。人件費は5時間分 '+money(5*staff[chosen].wage)+' 増えます。</p></section>'+stats():'<div class="panel"><h2>応援できるスタッフ</h2><p class="muted">ホール担当・希望時間内・当日勤務なし・週30時間と連勤上限を確認済み。</p>'+candidates().map(i=>'<div class="tile"><div class="row">'+user(i)+btn('pick'+i,i===chosen?'✓ 選択中':'この人を選ぶ',i===chosen)+'</div><p class="sp">応援可　17:00–22:00　／　今週 '+load(i,4)+' → '+(load(i,4)+5)+'h　／　追加 '+money(staff[i].wage*5)+'</p></div>').join('')+'<div class="flow sp"><b>店長 → '+names[chosen]+'さん</b><p>2月5日のホール、17時から22時までお願いできますか？</p><small>依頼と本人の承諾を模擬します。実際には送信されません。</small></div></div>')+'</div>'}
+function gantt(){let d=day
+return '<section class="panel sp"><h2>時間帯別の配置　'+date(d)+'</h2><div class="daypick sp">'+days.map(x=>btn('day'+x,(x+1)+' '+wd(x),x===d)).join('')+'</div><div class="slots">'+[0,1,2,3].map(k=>'<div><small>'+role(k)+'</small><b>'+count(d,k)+' / '+need(d,k)+'名</b></div>').join('')+'</div><small>配置 / 必要　・　15時〜17時は中休み。各列は開始時刻から1時間です。</small>'+hint+table('時間帯別勤務',['担当',...days.slice(0,11).map(t=>(t+11)+'時')],staff.filter(s=>work(s.i,d)).sort((a,b)=>shifts(a.i,d)-shifts(b.i,d)).map(s=>{let k=shifts(s.i,d),bar='<td colspan="'+duration[k%2]+'">'+tag(code[k]+' '+hours[k%2],styles[k])+'</td>',blank='<td></td>';return '<tr><th scope="row">'+s.name+'</th>'+(k%2?blank.repeat(6)+bar:bar+blank.repeat(7))+'</tr>'}),'gantt')+'</section>'}
+function finance(){return '<section class="panel sp"><h2>人件費の内訳</h2><p>予測売上合計 '+money(sum(days,sales))+'　／　予定人件費 '+money(total())+'</p><small>各スタッフの時給 × 実働時間を合算した試算です。交通費・手当等は含みません。</small>'+hint+table('日別の人件費',['営業日','勤務人数','実働','人件費','予測売上','人件費率'],days.map(d=>tr(date(d),[sum(days,i=>+!!work(i,d))+'名',sum(days,i=>work(i,d))+'h',money(cost(d)),money(sales(d)),(cost(d)/sales(d)*100).toFixed(1)+'%'])))+'</section>'}
+function personal(){return '<div class="grid start">'+phone(person,true)+'<section class="panel"><h2>スタッフ別に確認</h2><div class="tabs">'+staff.map(s=>btn('user'+s.i,s.name,s.i===person)).join('')+'</div><p class="muted sp">各スタッフが自分のスマホで見る勤務表です。店舗全体の表と同じ配置を使っています。</p></section></div>'}
+const tabs=['全体表','時間別','人件費','個人表']
+function final(){return status()+stats()+'<div class="tabs">'+tabs.map((v,j)=>btn('tab'+j,v,j===tab)).join('')+'</div>'+[board,gantt,finance,personal][tab]()}
+function render(top=true){$('#app').classList.toggle('final',page===4)
+$('#app').innerHTML='<nav aria-label="進捗">'+steps.map((v,j)=>'<span class="'+(j===page?'active':'')+'"><b>'+(j<page?'✓':'0'+(j+1))+'</b>'+v+'</span>').join('')+'</nav><div class="row"><h1>'+titles[page]+'</h1><span class="tag">'+range+'</span></div>'+[start,conditions,()=>status()+stats()+board(),adjust,final][page]()
+$('#back').hidden=!page
+$('#info').textContent=['スタッフ画面　／　入力不要','店長　／　希望と必要人数を照合','店長　／　未確定',approved?'承諾済み　／　模擬':'実送信なし','確定済み　／　体験版'][page]
+$('#next').textContent=['店長として希望を確認 →','15日分を自動作成 →','金曜の不足を調整 →',approved?'シフトを確定する →':'応援依頼・承諾を体験 →',['時間別の配置を見る →','人件費を見る →','スタッフ勤務表を見る →','最初から体験する ↺'][tab]][page]
+if(top){$('#app').focus({preventScroll:true});window.scrollTo(0,0)}
+if(page===4&&tab===1){let b=$('[data-a="day'+day+'"]');b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.offsetLeft-80}
+}
+function reset(){page=chosen=person=tab=0;day=4;approved=false;roster=null;render()}
+$('#reset').onclick=reset
+$('#next').onclick=()=>{
+if(page===1){generate();chosen=candidates()[0]}
+if(page===3&&!approved){
+if(!candidates().includes(chosen)||gaps().length!==1||need(4,1)-count(4,1)!==1)return
+roster[chosen][4]=1;approved=true;person=chosen;return render()}
+if(page===3&&gaps().length)return
+if(page===4){if(tab===3)return reset();tab++}else page++
+render()}
+$('#back').onclick=()=>{
+if(page===4&&tab>0)tab--
+else if(page===3&&approved){roster[chosen][4]=null;approved=false}
+else if(page>0)page--
+render()}
+$('#app').onclick=e=>{let a=e.target.closest('[data-a]')?.dataset.a;if(!a)return
+if(a.startsWith('pick')&&candidates().includes(+a.slice(4)))chosen=+a.slice(4)
+if(a.startsWith('tab'))tab=+a.slice(3)
+if(a.startsWith('day'))day=+a.slice(3)
+if(a.startsWith('user'))person=+a.slice(4)
+render(false);$('[data-a="'+a+'"]').focus({preventScroll:true})}
+reset()
+</script></html>
