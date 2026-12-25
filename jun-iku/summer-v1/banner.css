@@ -39,3 +39,11 @@
 #mobile-bottom-nav .mobile-bottom-app .mobile-bottom-icon{padding:0;background:transparent}
 .mobile-bottom-app img{display:block;width:32px;height:32px;border-radius:7px}
 }
+/* Keep the homepage mobile heading overrides out of the banner. */
+#juniku-preview .ju-section h2{font-size:5.52vw!important;line-height:1.29!important;letter-spacing:-.025em!important;margin:0!important;white-space:nowrap!important}
+#juniku-preview .ju-nav>a{white-space:nowrap;line-height:1.35;font-size:1.76vw}
+@media(max-width:650px){
+  #juniku-preview .ju-section h2{font-size:6.7vw!important;line-height:1.24!important;letter-spacing:-.05em!important}
+  #juniku-preview .ju-section p{font-size:3.52vw!important;line-height:1.5!important;margin:2.3vw 0 0!important}
+  #juniku-preview .ju-nav>a{font-size:4.1vw;padding:3.6vw 4.3vw}
+}
