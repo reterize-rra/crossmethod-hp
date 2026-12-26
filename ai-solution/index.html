@@ -37,6 +37,7 @@ footer{position:absolute;bottom:4%;width:100%;padding:0 4vw;gap:12px}footer p{fo
 footer button+button{margin-left:10px}.cta{background:linear-gradient(115deg,#d9fcff,#a9dcff);color:#031838;font-weight:bold;border-color:#ebffff;box-shadow:0 0 20px #59cfff35}.cta:hover{color:#124680;background:white}
 #film{background:#01030a;z-index:10;display:grid;place-items:center}
 video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#playCM{position:relative;background:#fff;color:#07203f;border:2px solid #9befff;box-shadow:0 0 28px #138cc999;min-height:52px;font-size:16px}
 #tube{position:absolute;inset:0;width:100%;height:100%;z-index:2;background:#010713}#skip{z-index:4}
 #capt{position:absolute;bottom:0;width:100%;text-align:center;background:linear-gradient(transparent,#000a);padding:12vh 0 9vh;font:600 clamp(22px,3.6vw,82px) serif;letter-spacing:.07em;text-shadow:0 2px 12px #000}
 #skip{position:absolute;right:3vw;top:4vh}#bar{height:3px;background:white;position:absolute;bottom:0;left:0}
@@ -100,7 +101,7 @@ form{display:grid;gap:20px;margin-top:24px}form label{margin:0;min-width:0}form 
 <section id="hall" hidden><div class="side" id="left"></div><div id="stage"><div id="hint">制作事例を選んで、モニターから体験</div><button id="screen"><img alt="" id="shot"><span id="info"><small></small><strong></strong><em></em></span><span id="play">デモを体験</span></button><div id="dots"></div></div><div class="side" id="right"></div></section>
 <footer hidden><p>さあ、あなたは何をつくる？</p><div><button class="pill" id="learn">AIを学ぶ　↗</button><button class="cta" id="make">無料デモを作る　↗</button></div></footer>
 </main>
-<section id="film"><canvas id="tube" hidden aria-hidden="true"></canvas><video playsinline muted preload="auto"></video><div id="capt"></div><button id="skip" class="pill">CMをスキップ　→</button><button id="playCM" class="cta" style="z-index:5;max-width:90%;white-space:normal" hidden>▶　CMを再生</button><div id="bar"></div></section>
+<section id="film"><canvas id="tube" aria-hidden="true"></canvas><video autoplay muted playsinline webkit-playsinline preload="auto"><source media="(max-width: 767px), (pointer: coarse) and (max-width: 1024px)" src="media/intro-mobile.mp4" type="video/mp4"><source src="media/intro.mp4" type="video/mp4"></video><div id="capt"></div><button id="skip" class="pill">CMをスキップ　→</button><button id="playCM" class="cta" style="z-index:5;max-width:90%;white-space:normal" hidden>▶　CMを再生</button><div id="bar"></div></section>
 <section id="viewer" hidden><nav><button id="exit">← デモ一覧</button><span id="title"></span><button id="wide">全画面</button></nav></section>
 <section id="contact" hidden><button class="pill" id="return">← デモ一覧</button><article><span class="micro">AI SOLUTION　 /　 お問い合わせ・お申し込み</span><h2></h2><p id="lead"></p><div class="step"><span>01　お申し込み内容</span><span>02　入力内容の確認</span></div><form autocomplete="off"></form><div id="done" hidden><h3 tabindex="-1">お申し込み内容の確認　<small>未送信</small></h3><dl id="summary"></dl><div id="dispatch"><p>お申し込み内容は、ご相談への回答とご連絡に使用します。第三者の情報や機密事項は記載しないでください。</p><label><input type="checkbox" id="agree"> <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer">個人情報の取り扱い</a>を確認し、同意します</label><div id="challenge"></div><button class="cta" disabled id="commit" type="button">この内容で申し込む</button><p id="notice" role="status"></p></div><div class="actions"><button id="edit" class="pill">← 戻って修正</button><button class="cta" id="finish">デモ一覧に戻る</button></div></div></article></section>
 <script>
@@ -165,7 +166,7 @@ function offer(label){
  playButton.hidden=false
 }
 function failed(){
- offer('CMを読み込めません。フォルダごと展開して再読込 ↻')
+ offer('CMを読み込めません。タップして再読込 ↻')
 }
 function monitor(){
  clearTimeout(watchdog)
@@ -178,7 +179,7 @@ function monitor(){
 function startCM(){
  const id=++attempt
  playButton.hidden=true
- v.muted=true
+ v.defaultMuted=v.muted=v.playsInline=true
  monitor()
  v.play().catch(()=>{
   if(id!==attempt||mode!=='film')return
@@ -186,30 +187,33 @@ function startCM(){
   else offer('▶ タップしてCMを再生')
  })
 }
-function movie(first=false){
+function movie(){
  cancelAnimationFrame(raf);clearTimeout(watchdog);++attempt
  const id=++run;mode='film';film.hidden=false;home.hidden=true;prev=-1
  warming=true;playButton.hidden=true;$('#capt').textContent='';$('#bar').style.width='0'
- v.pause();v.muted=true;tube.hidden=reduced;v.style.visibility='hidden'
- if(!v.src||v.error){v.src='media/intro.mp4';v.load()}
- v.currentTime=0
+ // Keep the inline video visible under the opaque CRT while it starts.
+ v.defaultMuted=v.muted=v.playsInline=true
+ tube.hidden=reduced
+ if(v.error)v.load()
+ if(v.readyState&&v.currentTime>0)v.currentTime=0
+ if(!reduced&&v.paused)v.play().catch(()=>{})
  function begin(){
   if(id!==run||mode!=='film')return
-  warming=false;tube.hidden=true;v.style.visibility='visible';v.currentTime=0;titleFrame()
+  if(v.readyState&&v.currentTime>0)v.currentTime=0
+  warming=false;tube.hidden=true;titleFrame()
   if(v.error)return failed()
-  if(reduced&&first===true)return offer('▶ CMを再生')
   startCM()
  }
  if(reduced)begin();else warmup(begin)
 }
 v.onclick=()=>{if(warming)return;if(v.paused)playButton.click();else{v.pause();offer('▶ 続きを再生')}}
-v.onplaying=()=>{if(mode==='film'&&!warming){clearTimeout(watchdog);playButton.hidden=true}}
+v.onplaying=()=>{if(mode!=='film'){v.pause();return}if(!warming){clearTimeout(watchdog);playButton.hidden=true}}
 v.onwaiting=()=>{if(!warming&&mode==='film')monitor()}
 v.onpause=()=>{if(!warming&&v.paused&&!v.error&&!v.ended&&playButton.hidden)offer('▶ 続きを再生')}
 v.onended=()=>{if(mode==='film'&&!warming)cross()}
 v.onerror=failed
 playButton.onclick=()=>{
- if(v.error||v.readyState<2){v.load();v.currentTime=0}
+ if(v.error||v.networkState===3)v.load()
  startCM()
 }
 $('#skip').onclick=()=>cross();$('#replay').onclick=movie
@@ -225,7 +229,7 @@ function build(){
 function choose(i){selected=i;$('#shot').src='media/'+(i+1)+'.jpg';$('#info small').textContent=(i<8?'BUSINESS':'PERSONAL')+'   /   '+String(i+1).padStart(2,'0');$('#info strong').textContent=titles[i];$('#info em').textContent=sub[i];$('#screen').ariaLabel=titles[i]+'　デモを体験';switches.forEach((b,j)=>{b.classList.toggle('sel',j===i);$('#dots').children[j].classList.toggle('active',i===j)})}
 function cross(){
  ++run;++attempt;clearTimeout(watchdog);warming=false;
- ++run;tube.hidden=true;
+ v.autoplay=false;tube.hidden=true;
  cancelAnimationFrame(raf);v.pause();film.hidden=true;home.hidden=false;home.scrollTop=0;mode='cross';rail.hidden=$('#enter').hidden=false;hall.hidden=$('footer').hidden=true;build();choose(9);since=performance.now();moment=0;resize();if(reduced)openHall();else loop(since)
 }
 function openHall(){
@@ -424,5 +428,5 @@ submit.onclick=async()=>{
  }
 }
 
-movie(true)
+movie()
 </script></html>
