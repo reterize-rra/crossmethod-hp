@@ -72,7 +72,35 @@
   <link rel="stylesheet" href="/assets/managed/site-links.css">
   <link rel="stylesheet" href="/assets/healthy-food/quantity.css">
 <script src="/assets/brand/public-content.js?v=20261202-consultation"></script>
-<style>.hf-order-pair{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:100%}.hf-order-pair>button,.hf-order-pair>a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;width:auto;height:auto;max-width:100%;white-space:normal;border-radius:28px;padding:12px 17px;font-size:15px;font-weight:700;line-height:1.45}.hf-order-pair>a{background:#186456;color:white;text-decoration:none}.hf-order-pair>a:hover{background:#13453d}</style></head>
+<style>.hf-order-pair{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:100%}.hf-order-pair>button,.hf-order-pair>a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;width:auto;height:auto;max-width:100%;white-space:normal;border-radius:28px;padding:12px 17px;font-size:15px;font-weight:700;line-height:1.45}.hf-order-pair>a{background:#186456;color:white;text-decoration:none}.hf-order-pair>a:hover{background:#13453d}</style>
+<style>
+  .hf-delivery-highlights {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 510px;
+    margin: 0 0 16px;
+  }
+  .hf-delivery-highlights strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 10px 7px;
+    border-radius: 14px;
+    background: #102f47;
+    color: #fff;
+    font-size: clamp(17px, 3vw, 26px);
+    font-weight: 900;
+    line-height: 1.35;
+    text-align: center;
+    word-break: normal;
+    box-shadow: 0 8px 20px rgba(16, 47, 71, .15);
+  }
+  .hf-delivery-highlights strong + strong { background: #186456; }
+</style>
+</head>
 
 <body>
   <header class="hf-header">
@@ -97,6 +125,7 @@
       <div class="hf-shell hf-hero-grid">
         <div class="hf-hero-copy">
           <p class="hf-eyebrow">Healthy Company Cafeteria</p>
+          <div class="hf-delivery-highlights"><strong>1食から注文可能</strong><strong>全国配送可</strong></div>
           <h1 id="hero-title">
             <span>レンジで温めるだけ。</span>
             <span class="hf-hero-title-nowrap">冷凍庫1台から始める社食。</span>
