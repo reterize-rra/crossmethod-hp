@@ -56,6 +56,23 @@ main{background:#01040b}
 #screen video:not([hidden]){display:block;z-index:3}
 #mirror{position:absolute;inset:0;z-index:4;mix-blend-mode:normal;object-fit:contain;pointer-events:none;background:black}
 #screen video:fullscreen{object-fit:contain}
+@media(max-width:600px) and (max-aspect-ratio:11/10){
+ main{min-height:100svh;overflow:visible}
+ #deck{position:relative;min-height:100svh;gap:6px;padding:8px 0 max(12px,env(safe-area-inset-bottom));--extra:0px}
+ #deck>*{flex:none}
+ #deck:has(#strip:not([hidden]),#player:not([hidden])){--extra:52px}
+ /* Reserve space for controls, gaps and the 16:9 monitor. Allow scrolling below the minimum globe size. */
+ #core{width:auto;height:clamp(118px,calc(100svh - 248px - min(54vw,31.5svh) - var(--extra) - env(safe-area-inset-bottom)),70vw)}
+ #screen{width:min(96vw,56svh)}
+ #tools,#ask,#strip button,#player input{height:44px}
+ #tools button,#sound,#ops button,#player button{min-height:44px;min-width:44px}
+ #tools button,#player button{font-size:13px}
+ #ops button,#ops #next{padding:9px 12px}
+ #steps span{width:32%;letter-spacing:normal}
+ #strip button{flex:1}
+ #player input{flex:1;min-width:24px}
+ #note{font-size:12px;line-height:18px}
+}
 </style>
 <main>
 <div id="deck" hidden>
