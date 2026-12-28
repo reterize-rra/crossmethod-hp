@@ -450,7 +450,7 @@ submit.onclick=async()=>{
 (function(){
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const buttons=[document.getElementById('learn'),document.getElementById('make')];
-  const radius=220,maxPull=85;
+  const radius=125,maxPull=28;
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
   let lastTouch=-Infinity, lastPointer=-Infinity;
   const reset=button=>{
@@ -483,8 +483,8 @@ submit.onclick=async()=>{
     }).sort((a,b)=>a.distance-b.distance||a.centerDistance-b.centerDistance)[0];
     if(!near||near.distance>=radius){resetAll();return}
     buttons.forEach(button=>{if(button!==near.button)reset(button)});
-    const strength=Math.pow(1-near.distance/radius,.75);
-    let x=(event.clientX-near.cx)*.9*strength,y=(event.clientY-near.cy)*.9*strength;
+    const strength=Math.pow(1-near.distance/radius,.9);
+    let x=(event.clientX-near.cx)*.58*strength,y=(event.clientY-near.cy)*.58*strength;
     const magnitude=Math.hypot(x,y);
     if(magnitude>maxPull){x*=maxPull/magnitude;y*=maxPull/magnitude}
     x=clamp(x,Math.min(0,8-near.left),Math.max(0,document.documentElement.clientWidth-8-near.right));
