@@ -99,18 +99,17 @@ form{display:grid;gap:20px;margin-top:24px}form label{margin:0;min-width:0}form 
 .actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:690px){#contact form{grid-template-columns:minmax(0,1fr);gap:17px}#contact form .cta{font-size:13px;padding:14px 5px;width:100%}#contact form .cta:after{content:""}#contact .step{gap:10px;font-size:13px}#contact #lead{font-size:14px}#contact .actions button{padding:12px 14px}#contact h2{font-size:26px}}
 
-/* Inquiry CTAs: proximity magnet; native click/focus remain unchanged. */
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  footer :is(#learn,#make){transform:translate(var(--magnet-x,0px),var(--magnet-y,0px));transition:transform 280ms cubic-bezier(.2,.75,.3,1),box-shadow 200ms ease-out}
-  footer :is(#learn,#make)[data-magnet-active]{transition:transform 100ms cubic-bezier(.2,.75,.3,1),box-shadow 140ms ease-out;box-shadow:0 0 22px #59dfff66;position:relative;z-index:1}
-  footer :is(#learn,#make):focus-visible{transform:none}
-}
+/* Inquiry CTAs: actual pointer proximity moves the complete button. */
+#home footer{z-index:3}
+footer #learn,footer #make{position:relative;transform:translate(var(--magnet-x,0px),var(--magnet-y,0px));transition:transform 260ms cubic-bezier(.2,.75,.3,1),box-shadow 200ms ease-out}
+footer #learn[data-magnet-active],footer #make[data-magnet-active]{transition:transform 75ms linear,box-shadow 140ms ease-out;box-shadow:0 0 22px #59dfff66;z-index:1}
+footer #learn:focus-visible,footer #make:focus-visible{transform:none}
 @media (hover:none), (pointer:coarse){
-  footer :is(#learn,#make){min-height:44px}
-  footer :is(#learn,#make):active{box-shadow:inset 0 0 15px #4de5ff88,0 0 10px #4de5ff66}
+  footer #learn,footer #make{min-height:44px}
+  footer #learn:active,footer #make:active{box-shadow:inset 0 0 15px #4de5ff88,0 0 10px #4de5ff66}
 }
 @media (prefers-reduced-motion:reduce){
-  footer :is(#learn,#make){transform:none;scale:1;transition:none!important}
+  footer #learn,footer #make{transform:none;scale:1;transition:none!important}
 }
 </style>
 <main id="home" hidden>
@@ -447,13 +446,13 @@ submit.onclick=async()=>{
 }
 
 
-// Inquiry CTA magnet: approach detection outside each button; native clicks remain intact.
+// Inquiry CTA magnet: react before hover, including hybrid/WebView mouse input.
 (function(){
-  const fine=matchMedia('(hover:hover) and (pointer:fine)'),
-        motion=matchMedia('(prefers-reduced-motion: no-preference)');
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const buttons=[document.getElementById('learn'),document.getElementById('make')];
-  const radius=110,maxPull=36;
+  const radius=220,maxPull=85;
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+  let lastTouch=-Infinity, lastPointer=-Infinity;
   const reset=button=>{
     button.style.removeProperty('--magnet-x');
     button.style.removeProperty('--magnet-y');
@@ -462,30 +461,35 @@ submit.onclick=async()=>{
   const resetAll=()=>buttons.forEach(reset);
   function baseRect(button){
     if(!button.getClientRects().length)return null;
-    const rect=button.getBoundingClientRect(),matrix=getComputedStyle(button).transform;
-    const offset=matrix==='none'?{m41:0,m42:0}:new DOMMatrixReadOnly(matrix);
-    const left=rect.left-offset.m41,top=rect.top-offset.m42;
+    const rect=button.getBoundingClientRect();
+    // Transform is a pure translation; recover the unmoved geometry throughout a transition.
+    const values=getComputedStyle(button).transform.match(/^matrix(3d)?\((.+)\)$/);
+    const m=values?values[2].split(',').map(Number):[];
+    const left=rect.left-(m[values?.[1]?12:4]||0),top=rect.top-(m[values?.[1]?13:5]||0);
     return {button,left,top,right:left+rect.width,bottom:top+rect.height,
       cx:left+rect.width/2,cy:top+rect.height/2};
   }
+  function keyboardFocus(button){
+    try{return button.matches(':focus-visible')}catch(_){return false}
+  }
   function move(event){
-    if(!fine.matches||!motion.matches||event.pointerType!=='mouse'){resetAll();return}
-    if(event.buttons!==0)return; // don't move the hit target while it is being pressed
+    if(reducedMotion.matches){resetAll();return}
+    if(event.buttons>0)return; // Keep hit target still while pressed.
     const rects=buttons.map(baseRect).filter(Boolean);
-    const near=rects.filter(r=>!r.button.matches(':focus-visible')).map(r=>{
+    const near=rects.filter(r=>!keyboardFocus(r.button)).map(r=>{
       const dx=Math.max(r.left-event.clientX,0,event.clientX-r.right);
       const dy=Math.max(r.top-event.clientY,0,event.clientY-r.bottom);
       return {...r,distance:Math.hypot(dx,dy),centerDistance:Math.hypot(event.clientX-r.cx,event.clientY-r.cy)};
     }).sort((a,b)=>a.distance-b.distance||a.centerDistance-b.centerDistance)[0];
     if(!near||near.distance>=radius){resetAll();return}
     buttons.forEach(button=>{if(button!==near.button)reset(button)});
-    const strength=Math.pow(1-near.distance/radius,0.9);
-    let x=(event.clientX-near.cx)*.48*strength,y=(event.clientY-near.cy)*.54*strength;
+    const strength=Math.pow(1-near.distance/radius,.75);
+    let x=(event.clientX-near.cx)*.9*strength,y=(event.clientY-near.cy)*.9*strength;
     const magnitude=Math.hypot(x,y);
     if(magnitude>maxPull){x*=maxPull/magnitude;y*=maxPull/magnitude}
     x=clamp(x,Math.min(0,8-near.left),Math.max(0,document.documentElement.clientWidth-8-near.right));
     y=clamp(y,Math.min(0,8-near.top),Math.max(0,document.documentElement.clientHeight-8-near.bottom));
-    // Preserve a gap between the two actionable targets even when they approach.
+    // Never overlap the neighboring button.
     for(const other of rects){
       if(other.button===near.button)continue;
       if(near.top+y<other.bottom&&near.bottom+y>other.top){
@@ -497,18 +501,34 @@ submit.onclick=async()=>{
     near.button.style.setProperty('--magnet-y',y.toFixed(2)+'px');
     near.button.setAttribute('data-magnet-active','');
   }
-  document.addEventListener('pointermove',move,{passive:true});
+  document.addEventListener('pointermove',event=>{
+    if(event.pointerType==='touch'||event.pointerType==='pen'){lastTouch=performance.now();resetAll();return}
+    if(event.pointerType==='mouse'||event.pointerType===''){
+      lastPointer=performance.now();move(event)
+    }
+  },{passive:true});
+  document.addEventListener('mousemove',event=>{
+    // Compatibility fallback for desktop embedded browsers and older WebKit.
+    // Ignore synthetic mouse events generated by a touch.
+    if(event.sourceCapabilities?.firesTouchEvents||performance.now()-lastTouch<900||performance.now()-lastPointer<20)return;
+    move(event)
+  },{passive:true});
+  document.addEventListener('touchstart',()=>{lastTouch=performance.now();resetAll()},{passive:true});
   document.addEventListener('pointerout',event=>{if(!event.relatedTarget)resetAll()},{passive:true});
+  document.addEventListener('mouseout',event=>{if(!event.relatedTarget)resetAll()},{passive:true});
   document.addEventListener('pointercancel',resetAll,{passive:true});
   buttons.forEach(button=>{
     ['blur','click'].forEach(name=>button.addEventListener(name,resetAll,{passive:true}));
-    button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))resetAll()},{passive:true});
+    button.addEventListener('focus',()=>{if(keyboardFocus(button))resetAll()},{passive:true});
   });
-  fine.addEventListener('change',resetAll);motion.addEventListener('change',resetAll);
+  if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',resetAll);
+  else if(reducedMotion.addListener)reducedMotion.addListener(resetAll);
   window.addEventListener('blur',resetAll);
-  window.addEventListener('scroll',resetAll,{passive:true});
+  window.addEventListener('scroll',resetAll,{passive:true,capture:true});
+  window.addEventListener('resize',resetAll,{passive:true});
   document.addEventListener('visibilitychange',resetAll);
 })();
+
 
 movie()
 </script></html>
