@@ -398,7 +398,19 @@ if(live){
  const security=document.createElement('script')
  security.src='/assets/security/form-security.js?v=20261021-v1';document.head.append(security)
  const meter=document.createElement('iframe')
- meter.hidden=true;meter.title='アクセス集計';meter.referrerPolicy='no-referrer';meter.src='/ai-solution/measure.html';document.body.append(meter)
+ meter.hidden=true;meter.title='アクセス集計';meter.referrerPolicy='no-referrer';meter.src=(function campaignLocation(base, search) {
+  const safe = new URL(base);
+  const incoming = new URLSearchParams(search);
+  for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id']) {
+    const values = incoming.getAll(key);
+    if (values.length !== 1) continue;
+    const value = values[0];
+    if (/^[A-Za-z0-9_.-]{1,120}$/.test(value) && /[A-Za-z]/.test(value)) {
+      safe.searchParams.set(key, value);
+    }
+  }
+  return safe.href;
+})(location.origin + '/ai-solution/measure.html', location.search);document.body.append(meter)
 }
 function resetSend(){
  agree.checked=false;notice.textContent='';submit.disabled=true

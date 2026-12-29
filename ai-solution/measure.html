@@ -1,10 +1,23 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>AI SOLUTION</title>
 <script>
-if(location.href==='https://www.tsunagari-jp.com/ai-solution/measure.html'&&parent!==window){
+if(location.origin+location.pathname==='https://www.tsunagari-jp.com/ai-solution/measure.html'&&parent!==window){
+ const campaignPage=(function campaignLocation(base, search) {
+  const safe = new URL(base);
+  const incoming = new URLSearchParams(search);
+  for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id']) {
+    const values = incoming.getAll(key);
+    if (values.length !== 1) continue;
+    const value = values[0];
+    if (/^[A-Za-z0-9_.-]{1,120}$/.test(value) && /[A-Za-z]/.test(value)) {
+      safe.searchParams.set(key, value);
+    }
+  }
+  return safe.href;
+})('https://www.tsunagari-jp.com/ai-solution/', location.search);
  window.dataLayer=[];function gtag(){dataLayer.push(arguments)}
  gtag('js',new Date())
- gtag('config','G-10PPY54528',{page_location:'https://www.tsunagari-jp.com/ai-solution/',page_title:'AI SOLUTION',page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false})
- gtag('event','page_view',{page_location:'https://www.tsunagari-jp.com/ai-solution/',page_title:'AI SOLUTION',page_referrer:''})
+ gtag('config','G-10PPY54528',{page_location:campaignPage,page_title:'AI SOLUTION',page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false})
+ gtag('event','page_view',{page_location:campaignPage,page_title:'AI SOLUTION',page_referrer:''})
  const s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-10PPY54528';document.head.append(s)
 }
 </script>

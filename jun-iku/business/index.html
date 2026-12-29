@@ -8,7 +8,19 @@
     gtag('config', 'G-10PPY54528', {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname
+      page_location: (function campaignLocation(base, search) {
+  const safe = new URL(base);
+  const incoming = new URLSearchParams(search);
+  for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id']) {
+    const values = incoming.getAll(key);
+    if (values.length !== 1) continue;
+    const value = values[0];
+    if (/^[A-Za-z0-9_.-]{1,120}$/.test(value) && /[A-Za-z]/.test(value)) {
+      safe.searchParams.set(key, value);
+    }
+  }
+  return safe.href;
+})(location.origin + location.pathname, location.search)
     });
   </script>
 <title>JUN-IKU｜企業向け従業員の声・職場環境の可視化・拠点別集計</title>
