@@ -66,6 +66,22 @@ function hpTopics(form, enterprise=false) {
 const topics=hpTopics(form,true);
 const statusText = document.querySelector('#status');
 let requestId, previous;
+let contactStarted = false;
+let contactSucceeded = false;
+function trackCorporateContact(name) {
+  if (typeof gtag !== 'function') return;
+  gtag('event',name,{
+    audience:'business',
+    page_path:'/jun-iku/enterprise-contact/',
+    placement:'enterprise_contact_form',
+    send_to:'G-10PPY54528'
+  });
+}
+form.addEventListener('input',() => {
+  if (contactStarted) return;
+  contactStarted = true;
+  trackCorporateContact('juniku_contact_form_start');
+});
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const button = form.querySelector('button');
@@ -81,6 +97,10 @@ form.addEventListener('submit', async event => {
     const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json',Authorization:'Bearer '+publicKey,apikey:publicKey},body:JSON.stringify({...payload,requestId})});
     const result = await response.json();
     if (response.ok && result.code === 'sent') {
+      if (!contactSucceeded) {
+        contactSucceeded = true;
+        trackCorporateContact('juniku_contact_submit_success');
+      }
       form.reset(); form.hidden = true;
       const done = document.querySelector('#done'); done.hidden = false; done.focus();
     } else {
