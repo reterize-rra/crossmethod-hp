@@ -1,0 +1,12 @@
+.registration-summary{margin:1rem 0;background:#fffdf6;border:1px solid #dacba9;border-radius:18px;padding:clamp(12px,3vw,24px);color:#163e38}
+.registration-summary h2{font-size:1.15rem;margin:0 0 12px}
+.registration-summary table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(.82rem,2vw,1rem)}
+.registration-summary :is(th,td){text-align:right;padding:10px 2px;border-bottom:1px solid #deded1}
+.registration-summary th:first-child{text-align:left}
+.registration-summary tbody tr:last-child{color:#136455;background:#edf6ee;font-weight:700}
+.registration-summary p{font-size:.86rem;line-height:1.65;margin:12px 0 0}
+
+.registration-summary h3,.registration-summary summary{font-size:1rem;font-weight:700;margin:1em 0 .5em}
+.registration-summary ul{font-size:.91rem;line-height:1.8;padding-left:1.25em}
+.registration-summary summary{cursor:pointer;color:#14584f;padding:12px 0;border-top:1px solid #d9cba9}
+.registration-summary details a{display:inline-block;color:white;background:#155b50;padding:12px 14px;border-radius:12px;font-weight:700;text-decoration:underline}
